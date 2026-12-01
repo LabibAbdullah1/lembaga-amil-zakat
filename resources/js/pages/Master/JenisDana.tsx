@@ -342,8 +342,8 @@ export default function MasterJenisDana({
                             </Select>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-3">
-                            <div className="space-y-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="kode_dana">Kode Dana Zakat (Otomatis)</Label>
                                 <Input
                                     id="kode_dana"
@@ -354,7 +354,7 @@ export default function MasterJenisDana({
                                 />
                             </div>
 
-                            <div className="space-y-1.5">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label>Kategori Syariat</Label>
                                 <div className="flex h-11 items-center rounded-md border bg-muted/40 px-3 text-xs font-semibold text-primary">
                                     Zakat Wajib (8 Asnaf)

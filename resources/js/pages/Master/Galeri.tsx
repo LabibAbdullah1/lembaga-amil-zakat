@@ -247,42 +247,46 @@ export default function MasterGaleri({ galeri, filters }: MasterGaleriProps) {
             title="Galeri Dokumentasi Penyaluran"
             subtitle="Kelola bukti foto kegiatan nyata, penyaluran sembako, dan santunan untuk transparansi publik"
         >
-            <Head title="Kelola Galeri Dokumentasi — Panel Admin" />
+            <Head title="Kelola Galeri Dokumentasi | Panel Admin" />
 
             <div className="space-y-6">
                 {/* Header Filter & Tombol Tambah */}
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <form onSubmit={handleSearch} className="flex flex-1 flex-wrap items-center gap-2 max-w-2xl">
-                        <div className="relative flex-1 min-w-[200px]">
-                            <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                    <form onSubmit={handleSearch} className="grid grid-cols-1 gap-2.5 sm:grid-cols-12 flex-1 max-w-2xl">
+                        <div className="relative sm:col-span-6 min-w-0">
+                            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                             <Input
                                 placeholder="Cari judul, lokasi, atau deskripsi..."
                                 value={cariInput}
                                 onChange={(e) => setCariInput(e.target.value)}
-                                className="pl-9 h-10 border-border bg-card"
+                                className="pl-9 min-h-[44px] sm:h-10 border-border bg-card"
                             />
                         </div>
-                        <Select value={kategoriFilter} onValueChange={handleKategoriChange}>
-                            <SelectTrigger className="w-[180px] h-10 border-border bg-card">
-                                <Filter className="h-3.5 w-3.5 mr-1.5 text-primary" aria-hidden="true" />
-                                <SelectValue placeholder="Kategori" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="SEMUA">Semua Kategori</SelectItem>
-                                <SelectItem value="Zakat_Fitrah">Zakat Fitrah</SelectItem>
-                                <SelectItem value="Zakat_Mal">Zakat Mal &amp; Profesi</SelectItem>
-                                <SelectItem value="Santunan_Dhuafa">Santunan Yatim</SelectItem>
-                                <SelectItem value="Pemberdayaan">Pemberdayaan</SelectItem>
-                                <SelectItem value="Tanggap_Bencana">Tanggap Bencana</SelectItem>
-                                <SelectItem value="Kegiatan_Amil">Layanan Amil</SelectItem>
-                            </SelectContent>
-                        </Select>
-                        <Button type="submit" variant="secondary" size="sm" className="h-10">
-                            Cari
-                        </Button>
+                        <div className="sm:col-span-4">
+                            <Select value={kategoriFilter} onValueChange={handleKategoriChange}>
+                                <SelectTrigger className="w-full min-h-[44px] sm:h-10 border-border bg-card">
+                                    <Filter className="h-3.5 w-3.5 mr-1.5 text-primary" aria-hidden="true" />
+                                    <SelectValue placeholder="Kategori" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="SEMUA">Semua Kategori</SelectItem>
+                                    <SelectItem value="Zakat_Fitrah">Zakat Fitrah</SelectItem>
+                                    <SelectItem value="Zakat_Mal">Zakat Mal &amp; Profesi</SelectItem>
+                                    <SelectItem value="Santunan_Dhuafa">Santunan Yatim</SelectItem>
+                                    <SelectItem value="Pemberdayaan">Pemberdayaan</SelectItem>
+                                    <SelectItem value="Tanggap_Bencana">Tanggap Bencana</SelectItem>
+                                    <SelectItem value="Kegiatan_Amil">Layanan Amil</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <div className="sm:col-span-2">
+                            <Button type="submit" variant="secondary" size="sm" className="w-full min-h-[44px] sm:h-10">
+                                Cari
+                            </Button>
+                        </div>
                     </form>
 
-                    <Button onClick={openTambahDialog} size="default" className="h-10 gap-2 shrink-0">
+                    <Button onClick={openTambahDialog} size="default" className="min-h-[44px] sm:h-10 w-full lg:w-auto gap-2 shrink-0">
                         <Plus className="h-4 w-4" aria-hidden="true" />
                         <span>Tambah Dokumentasi</span>
                     </Button>

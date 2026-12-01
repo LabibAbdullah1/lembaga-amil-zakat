@@ -10,7 +10,6 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response;
-use Throwable;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -57,17 +56,22 @@ return Application::configure(basePath: dirname(__DIR__))
                 ])->toResponse($request)->setStatusCode(419);
             }
 
-            // Tangani 404 & 403 & 401 selalu
+            // Tangani 400, 401, 403, 404, 405 selalu
             // Dan tangani 500, 502, 503 saat di production atau ketika APP_DEBUG=false
-            $handledStatuses = [401, 403, 404];
+            $handledStatuses = [400, 401, 403, 404, 405];
             if (! config('app.debug')) {
                 $handledStatuses = array_merge($handledStatuses, [500, 502, 503]);
             }
 
             if (in_array($statusCode, $handledStatuses, true)) {
+                // Jangan pantulkan pesan exception mentah pada 400/404/405 agar input URL mencurigakan tidak ikut ditampilkan
+                $safeMessage = in_array($statusCode, [401, 403], true)
+                    ? ($exception->getMessage() ?: null)
+                    : null;
+
                 return Inertia::render('Error', [
                     'status' => $statusCode,
-                    'pesan' => $exception->getMessage() ?: null,
+                    'pesan' => $safeMessage,
                 ])->toResponse($request)->setStatusCode($statusCode);
             }
 

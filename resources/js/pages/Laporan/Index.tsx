@@ -237,7 +237,7 @@ export default function LaporanIndex({
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    <Button asChild size="sm" className="shrink-0">
+                                    <Button asChild size="sm" className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto shrink-0">
                                         <a
                                             href={`/laporan/pdf/periode-ramadhan${selectedPeriodeId ? `?periode_id=${selectedPeriodeId}` : ''}`}
                                             target="_blank"
@@ -275,7 +275,7 @@ export default function LaporanIndex({
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    <Button asChild size="sm" variant="outline" className="shrink-0">
+                                    <Button asChild size="sm" variant="outline" className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto shrink-0">
                                         <a
                                             href={`/laporan/pdf/tahunan${selectedTahun ? `?tahun=${selectedTahun}` : ''}`}
                                             target="_blank"
@@ -306,25 +306,25 @@ export default function LaporanIndex({
 
                     <CardContent>
                         <Tabs defaultValue="hierarki">
-                            <TabsList className="flex flex-wrap h-auto gap-1">
-                                <TabsTrigger value="hierarki">
+                            <TabsList className="flex flex-wrap h-auto gap-1.5">
+                                <TabsTrigger value="hierarki" className="min-h-[40px] sm:min-h-[36px]">
                                     1. Hierarki Kantong Dana
                                 </TabsTrigger>
-                                <TabsTrigger value="yoy">
+                                <TabsTrigger value="yoy" className="min-h-[40px] sm:min-h-[36px]">
                                     2. Pertumbuhan Tahunan (YoY)
                                 </TabsTrigger>
-                                <TabsTrigger value="asnaf">
+                                <TabsTrigger value="asnaf" className="min-h-[40px] sm:min-h-[36px]">
                                     3. Proporsi 8 Asnaf
                                 </TabsTrigger>
-                                <TabsTrigger value="muzaki">
+                                <TabsTrigger value="muzaki" className="min-h-[40px] sm:min-h-[36px]">
                                     4. Peringkat Donatur (Muzaki)
                                 </TabsTrigger>
                             </TabsList>
 
                             <TabsContent value="hierarki" className="space-y-4 pt-4">
-                                <div className="flex items-center justify-between gap-2">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
                                     <div className="flex items-center gap-2">
-                                        <FolderTree className="h-4 w-4 text-primary" aria-hidden="true" />
+                                        <FolderTree className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
                                         <h2 className="text-sm font-bold">
                                             Penghimpunan, Penyaluran, dan Sisa Saldo Berjenjang
                                         </h2>
@@ -338,7 +338,7 @@ export default function LaporanIndex({
                                     </div>
                                 ) : (
                                     <>
-                                        <div className="hidden md:block rounded-lg border">
+                                        <div className="hidden md:block rounded-lg border overflow-x-auto">
                                             <Table>
                                                 <TableHeader>
                                                     <TableRow>
@@ -488,7 +488,60 @@ export default function LaporanIndex({
                                             </div>
                                         </div>
 
-                                        <div className="rounded-lg border">
+                                        {/* Kartu Mobile YoY (< 768px) */}
+                                        <div className="grid gap-3 md:hidden">
+                                            {pertumbuhanYoy.map((row) => {
+                                                const yoyNum =
+                                                    row.pertumbuhan_yoy_persen !== null
+                                                        ? Number(row.pertumbuhan_yoy_persen)
+                                                        : null;
+                                                return (
+                                                    <div
+                                                        key={`${row.tahun}-${row.bulan}`}
+                                                        className="rounded-lg border bg-card p-4 space-y-2.5"
+                                                    >
+                                                        <div className="flex items-center justify-between gap-2">
+                                                            <p className="text-sm font-semibold">
+                                                                {NAMA_BULAN[row.bulan] ?? row.bulan} {row.tahun}
+                                                            </p>
+                                                            {yoyNum === null ? (
+                                                                <Badge variant="secondary">Baseline</Badge>
+                                                            ) : (
+                                                                <Badge
+                                                                    variant={yoyNum >= 0 ? 'success' : 'destructive'}
+                                                                    className="tabular-nums"
+                                                                >
+                                                                    {yoyNum >= 0 ? '+' : ''}
+                                                                    {formatPercentage(yoyNum)}
+                                                                </Badge>
+                                                            )}
+                                                        </div>
+                                                        <div className="grid grid-cols-2 gap-2 rounded bg-muted/40 p-2.5 text-xs">
+                                                            <div>
+                                                                <p className="text-muted-foreground">Nominal Bulan Ini</p>
+                                                                <p className="font-bold tabular-nums text-primary mt-0.5">
+                                                                    {formatRupiah(row.total_nominal_bulan)}
+                                                                </p>
+                                                            </div>
+                                                            <div className="text-right">
+                                                                <p className="text-muted-foreground">Tahun Lalu (LAG)</p>
+                                                                <p className="font-medium tabular-nums mt-0.5">
+                                                                    {row.nominal_tahun_lalu !== null
+                                                                        ? formatRupiah(row.nominal_tahun_lalu)
+                                                                        : '-'}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        <p className="text-xs text-muted-foreground tabular-nums">
+                                                            Kwitansi sah: {row.jumlah_transaksi} transaksi
+                                                        </p>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+
+                                        {/* Tabel Desktop YoY (>= 768px) */}
+                                        <div className="hidden md:block rounded-lg border overflow-x-auto">
                                             <Table>
                                                 <TableHeader>
                                                     <TableRow>
@@ -661,7 +714,47 @@ export default function LaporanIndex({
                                             </div>
                                         </div>
 
-                                        <div className="rounded-lg border">
+                                        {/* Kartu Mobile Asnaf (< 768px) */}
+                                        <div className="grid gap-3 md:hidden">
+                                            {distribusiAsnaf.map((row) => (
+                                                <div
+                                                    key={row.kode_asnaf}
+                                                    className="rounded-lg border bg-card p-4 space-y-2.5"
+                                                >
+                                                    <div className="flex items-start justify-between gap-2">
+                                                        <div>
+                                                            <p className="font-mono text-xs text-muted-foreground">
+                                                                {row.kode_asnaf}
+                                                            </p>
+                                                            <p className="text-sm font-semibold">{row.nama_asnaf}</p>
+                                                        </div>
+                                                        <Badge variant="success" className="tabular-nums shrink-0">
+                                                            {formatPercentage(row.porsi_nominal_persen)}
+                                                        </Badge>
+                                                    </div>
+                                                    <div className="grid grid-cols-2 gap-2 rounded bg-muted/40 p-2.5 text-xs">
+                                                        <div>
+                                                            <p className="text-muted-foreground">Total Uang</p>
+                                                            <p className="font-bold tabular-nums text-primary mt-0.5">
+                                                                {formatRupiah(row.total_nominal)}
+                                                            </p>
+                                                        </div>
+                                                        <div className="text-right">
+                                                            <p className="text-muted-foreground">Total Beras</p>
+                                                            <p className="font-medium tabular-nums mt-0.5">
+                                                                {formatBerasKg(row.total_beras_kg)}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <p className="text-xs text-muted-foreground tabular-nums">
+                                                        Mustahik terbantu: {row.jumlah_mustahik} jiwa
+                                                    </p>
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                        {/* Tabel Desktop Asnaf (>= 768px) */}
+                                        <div className="hidden md:block rounded-lg border overflow-x-auto">
                                             <Table>
                                                 <TableHeader>
                                                     <TableRow>
@@ -708,7 +801,7 @@ export default function LaporanIndex({
                             <TabsContent value="muzaki" className="space-y-4 pt-4">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                     <div className="flex items-center gap-2">
-                                        <Medal className="h-4 w-4 text-primary" aria-hidden="true" />
+                                        <Medal className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
                                         <h2 className="text-sm font-bold">
                                             Peringkat Kontribusi Muzaki{' '}
                                             {periodeAktif
@@ -716,7 +809,7 @@ export default function LaporanIndex({
                                                 : '(Semua Periode)'}
                                         </h2>
                                     </div>
-                                    <Badge variant="outline">Akumulasi Kontribusi</Badge>
+                                    <Badge variant="outline">30 Kontributor Teratas</Badge>
                                 </div>
 
                                 {peringkatMuzaki.length === 0 ? (
@@ -724,64 +817,112 @@ export default function LaporanIndex({
                                         Belum ada data kontribusi muzaki pada periode aktif.
                                     </div>
                                 ) : (
-                                    <div className="rounded-lg border">
-                                        <Table>
-                                            <TableHeader>
-                                                <TableRow>
-                                                    <TableHead>Peringkat</TableHead>
-                                                    <TableHead>Nama Muzaki & NIK Tersamar</TableHead>
-                                                    <TableHead>Jenis</TableHead>
-                                                    <TableHead className="text-right">Frekuensi</TableHead>
-                                                    <TableHead className="text-right">Total Donasi Uang</TableHead>
-                                                    <TableHead className="text-right">Total Beras</TableHead>
-                                                    <TableHead className="text-right">
-                                                        Running Total Akumulasi
-                                                    </TableHead>
-                                                </TableRow>
-                                            </TableHeader>
-                                            <TableBody>
-                                                {peringkatMuzaki.map((row) => (
-                                                    <TableRow key={row.muzaki_id}>
-                                                        <TableCell>
-                                                            <Badge
-                                                                variant={
-                                                                    Number(row.peringkat) <= 3
-                                                                        ? 'success'
-                                                                        : 'outline'
-                                                                }
-                                                                className="tabular-nums"
-                                                            >
-                                                                #{row.peringkat}
-                                                            </Badge>
-                                                        </TableCell>
-                                                        <TableCell>
-                                                            <p className="font-semibold text-sm">
+                                    <>
+                                        {/* Kartu Mobile Peringkat Muzaki (< 768px) */}
+                                        <div className="grid gap-3 md:hidden">
+                                            {peringkatMuzaki.map((row) => (
+                                                <div
+                                                    key={row.muzaki_id}
+                                                    className="rounded-lg border bg-card p-4 space-y-2.5"
+                                                >
+                                                    <div className="flex items-start justify-between gap-2">
+                                                        <div className="min-w-0">
+                                                            <p className="text-sm font-semibold truncate">
                                                                 {row.nama_lengkap}
                                                             </p>
                                                             <p className="font-mono text-xs text-muted-foreground">
-                                                                NIK: {row.nik_masked}
+                                                                NIK: {row.nik_masked} · {row.jenis_muzaki.replace('_', ' ')}
                                                             </p>
-                                                        </TableCell>
-                                                        <TableCell className="text-xs">
-                                                            {row.jenis_muzaki.replace('_', ' ')}
-                                                        </TableCell>
-                                                        <TableCell className="text-right tabular-nums">
-                                                            {row.frekuensi_setoran}x
-                                                        </TableCell>
-                                                        <TableCell className="text-right font-bold tabular-nums text-primary">
-                                                            {formatRupiah(row.total_donasi_uang)}
-                                                        </TableCell>
-                                                        <TableCell className="text-right tabular-nums">
-                                                            {formatBerasKg(row.total_donasi_beras_kg)}
-                                                        </TableCell>
-                                                        <TableCell className="text-right font-semibold tabular-nums">
-                                                            {formatRupiah(row.running_total_uang)}
-                                                        </TableCell>
+                                                        </div>
+                                                        <Badge
+                                                            variant={Number(row.peringkat) <= 3 ? 'success' : 'outline'}
+                                                            className="tabular-nums shrink-0"
+                                                        >
+                                                            #{row.peringkat}
+                                                        </Badge>
+                                                    </div>
+                                                    <div className="grid grid-cols-2 gap-2 rounded bg-muted/40 p-2.5 text-xs">
+                                                        <div>
+                                                            <p className="text-muted-foreground">Donasi Uang</p>
+                                                            <p className="font-bold tabular-nums text-primary mt-0.5">
+                                                                {formatRupiah(row.total_donasi_uang)}
+                                                            </p>
+                                                        </div>
+                                                        <div className="text-right">
+                                                            <p className="text-muted-foreground">Donasi Beras</p>
+                                                            <p className="font-medium tabular-nums mt-0.5">
+                                                                {formatBerasKg(row.total_donasi_beras_kg)}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <div className="flex items-center justify-between text-xs text-muted-foreground tabular-nums">
+                                                        <span>Frekuensi: {row.frekuensi_setoran}x</span>
+                                                        <span>Akumulasi: {formatRupiah(row.running_total_uang)}</span>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                        {/* Tabel Desktop Peringkat Muzaki (>= 768px) */}
+                                        <div className="hidden md:block rounded-lg border overflow-x-auto">
+                                            <Table>
+                                                <TableHeader>
+                                                    <TableRow>
+                                                        <TableHead>Peringkat</TableHead>
+                                                        <TableHead>Nama Muzaki & NIK Tersamar</TableHead>
+                                                        <TableHead>Jenis</TableHead>
+                                                        <TableHead className="text-right">Frekuensi</TableHead>
+                                                        <TableHead className="text-right">Total Donasi Uang</TableHead>
+                                                        <TableHead className="text-right">Total Beras</TableHead>
+                                                        <TableHead className="text-right">
+                                                            Running Total Akumulasi
+                                                        </TableHead>
                                                     </TableRow>
-                                                ))}
-                                            </TableBody>
-                                        </Table>
-                                    </div>
+                                                </TableHeader>
+                                                <TableBody>
+                                                    {peringkatMuzaki.map((row) => (
+                                                        <TableRow key={row.muzaki_id}>
+                                                            <TableCell>
+                                                                <Badge
+                                                                    variant={
+                                                                        Number(row.peringkat) <= 3
+                                                                            ? 'success'
+                                                                            : 'outline'
+                                                                    }
+                                                                    className="tabular-nums"
+                                                                >
+                                                                    #{row.peringkat}
+                                                                </Badge>
+                                                            </TableCell>
+                                                            <TableCell>
+                                                                <p className="font-semibold text-sm">
+                                                                    {row.nama_lengkap}
+                                                                </p>
+                                                                <p className="font-mono text-xs text-muted-foreground">
+                                                                    NIK: {row.nik_masked}
+                                                                </p>
+                                                            </TableCell>
+                                                            <TableCell className="text-xs">
+                                                                {row.jenis_muzaki.replace('_', ' ')}
+                                                            </TableCell>
+                                                            <TableCell className="text-right tabular-nums">
+                                                                {row.frekuensi_setoran}x
+                                                            </TableCell>
+                                                            <TableCell className="text-right font-bold tabular-nums text-primary">
+                                                                {formatRupiah(row.total_donasi_uang)}
+                                                            </TableCell>
+                                                            <TableCell className="text-right tabular-nums">
+                                                                {formatBerasKg(row.total_donasi_beras_kg)}
+                                                            </TableCell>
+                                                            <TableCell className="text-right font-semibold tabular-nums">
+                                                                {formatRupiah(row.running_total_uang)}
+                                                            </TableCell>
+                                                        </TableRow>
+                                                    ))}
+                                                </TableBody>
+                                            </Table>
+                                        </div>
+                                    </>
                                 )}
                             </TabsContent>
                         </Tabs>

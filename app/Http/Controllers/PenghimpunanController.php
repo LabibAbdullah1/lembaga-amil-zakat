@@ -8,6 +8,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -131,7 +132,9 @@ class PenghimpunanController extends Controller
             foreach ($riwayatKwitansi as $row) {
                 $row->wa_url = null;
                 if (! empty($row->hp_muzaki) && $row->status_transaksi === 'Sah') {
-                    $pdfDownloadUrl = url('/kwitansi/unduh/' . rawurlencode($row->no_kwitansi));
+                    $pdfDownloadUrl = URL::signedRoute('kwitansi.public', [
+                        'noKwitansi' => $row->no_kwitansi,
+                    ]);
                     $pesanWa = WhatsAppNotificationService::buildReceiptMessage($row, $pdfDownloadUrl);
                     $row->wa_url = WhatsAppNotificationService::buildWhatsAppUrl((string) $row->hp_muzaki, $pesanWa);
                 }
@@ -228,7 +231,9 @@ class PenghimpunanController extends Controller
             $waMessage = null;
 
             if ($trxBaru && ! empty($trxBaru->hp_muzaki)) {
-                $pdfDownloadUrl = url('/kwitansi/unduh/' . rawurlencode($trxBaru->no_kwitansi));
+                $pdfDownloadUrl = URL::signedRoute('kwitansi.public', [
+                    'noKwitansi' => $trxBaru->no_kwitansi,
+                ]);
                 $waMessage = WhatsAppNotificationService::buildReceiptMessage($trxBaru, $pdfDownloadUrl);
                 $waUrl = WhatsAppNotificationService::buildWhatsAppUrl((string) $trxBaru->hp_muzaki, $waMessage);
 
@@ -335,6 +340,14 @@ class PenghimpunanController extends Controller
 
         if (! $transaksi) {
             abort(404, 'Kwitansi zakat resmi tidak ditemukan atau nomor kwitansi tidak valid.');
+        }
+
+        // Samarkan digit tengah NIK pada PDF publik agar privasi muzaki tetap terjaga bila tautan diteruskan
+        $rawNik = (string) ($transaksi->nik_muzaki ?? '');
+        if (strlen($rawNik) >= 10) {
+            $transaksi->nik_muzaki = substr($rawNik, 0, 6)
+                . str_repeat('*', max(4, strlen($rawNik) - 10))
+                . substr($rawNik, -4);
         }
 
         $detailItems = DB::connection('mysql')->select(

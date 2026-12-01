@@ -224,6 +224,7 @@ export interface ViewRekapPenghimpunanMuzaki {
     nik_muzaki_masked?: string;
     nik_masked?: string;
     nama_muzaki_masked?: string;
+    kode_anonim?: string;
     nama_lengkap?: string;
     jenis_muzaki?: string;
     tahun_hijriah?: string;

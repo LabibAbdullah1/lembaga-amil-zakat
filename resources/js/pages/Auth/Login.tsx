@@ -109,7 +109,7 @@ export default function Login() {
                     </Link>
 
                     <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                        <ThemeToggle className="h-9 w-9" />
+                        <ThemeToggle className="h-10 w-10 sm:h-9 sm:w-9" />
                         <div className="hidden sm:block">
                             <UserGuideDialog
                                 currentRole="Amil_Penerima"
@@ -123,7 +123,7 @@ export default function Login() {
                                 <span className="hidden sm:inline">Pasang di HP</span>
                             </Button>
                         )}
-                        <Button asChild variant="outline" size="sm" className="h-9 px-2.5 sm:px-3">
+                        <Button asChild variant="outline" size="sm" className="h-10 sm:h-9 px-3">
                             <Link href="/transparansi">
                                 <ArrowLeft className="h-4 w-4 sm:mr-1.5" aria-hidden="true" />
                                 <span className="hidden sm:inline">Transparansi Publik</span>
@@ -134,8 +134,8 @@ export default function Login() {
                 </div>
             </header>
 
-            <main className="mx-auto flex flex-1 w-full max-w-7xl items-center justify-center px-4 py-12 sm:px-6 laz-page-enter">
-                <div className="grid w-full gap-12 lg:grid-cols-12 lg:items-center">
+            <main className="mx-auto flex flex-1 w-full max-w-7xl items-center justify-center px-4 py-8 sm:px-6 sm:py-12 laz-page-enter">
+                <div className="grid w-full gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center">
                     <section className="lg:col-span-6 space-y-6">
                         <div className="space-y-4 max-w-xl">
                             <p className="text-sm font-medium text-primary">
@@ -217,7 +217,7 @@ export default function Login() {
                                                 value={data.password}
                                                 onChange={(e) => setData('password', e.target.value)}
                                                 aria-invalid={Boolean(errors.password)}
-                                                className="pr-11"
+                                                className="pr-12"
                                             />
                                             <button
                                                 type="button"
@@ -227,7 +227,7 @@ export default function Login() {
                                                         : 'Tampilkan kata sandi'
                                                 }
                                                 onClick={() => setShowPassword((prev) => !prev)}
-                                                className="absolute right-2.5 top-2.5 inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                                                className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                                             >
                                                 {showPassword ? (
                                                     <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -246,7 +246,7 @@ export default function Login() {
                                     <div className="flex items-center justify-between pt-1">
                                         <label
                                             htmlFor="remember"
-                                            className="flex items-center gap-2 text-xs font-medium text-foreground select-none"
+                                            className="flex min-h-[44px] sm:min-h-[32px] items-center gap-2.5 text-xs font-medium text-foreground select-none cursor-pointer"
                                         >
                                             <input
                                                 id="remember"
@@ -267,7 +267,7 @@ export default function Login() {
                                 <CardFooter className="pt-5">
                                     <Button
                                         type="submit"
-                                        className="w-full"
+                                        className="w-full min-h-[44px]"
                                         disabled={processing || lockoutRemaining > 0}
                                     >
                                         <KeyRound className="h-4 w-4" aria-hidden="true" />

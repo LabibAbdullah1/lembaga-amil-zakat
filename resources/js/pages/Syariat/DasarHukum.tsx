@@ -168,7 +168,7 @@ function DasarHukumBody({ daftarAsnaf }: DasarHukumProps) {
                                             </span>
                                         </div>
                                         <Separator />
-                                        <div className="grid grid-cols-2 gap-4 text-xs tabular-nums">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs tabular-nums">
                                             <div className="space-y-0.5">
                                                 <span className="text-muted-foreground block">
                                                     Sisa kuota Amil (12,5%)
@@ -275,25 +275,26 @@ export default function DasarHukumPage({ daftarAsnaf = [] }: DasarHukumProps) {
                             </p>
                         </div>
                     </Link>
-                    <div className="flex items-center gap-2 shrink-0">
-                        <ThemeToggle className="h-9 w-9" />
-                        <Button asChild variant="outline" size="sm">
+                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <ThemeToggle className="h-10 w-10 sm:h-9 sm:w-9" />
+                        <Button asChild variant="outline" size="sm" className="h-10 sm:h-9 px-2.5 sm:px-3">
                             <Link href="/">
                                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                                 <span className="hidden sm:inline">Transparansi publik</span>
                                 <span className="sm:hidden">Beranda</span>
                             </Link>
                         </Button>
-                        <Button asChild size="sm">
+                        <Button asChild size="sm" className="h-10 sm:h-9 px-2.5 sm:px-3">
                             <Link href="/login">
-                                <span>Masuk panitia</span>
+                                <span className="hidden sm:inline">Masuk panitia</span>
+                                <span className="sm:hidden">Masuk</span>
                             </Link>
                         </Button>
                     </div>
                 </div>
             </header>
 
-            <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+            <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
                 <DasarHukumBody daftarAsnaf={daftarAsnaf} />
             </main>
         </div>

@@ -326,7 +326,7 @@ export default function MustahikIndex({
                                                 </button>
                                             )}
                                         </div>
-                                        <div className="flex flex-wrap gap-1.5">
+                                        <div className="flex flex-wrap gap-2">
                                             <Button
                                                 type="button"
                                                 size="sm"
@@ -335,7 +335,7 @@ export default function MustahikIndex({
                                                     setRtRwFilter('SEMUA');
                                                     applyFilters(searchQuery, asnafFilter, statusFilter, 'SEMUA');
                                                 }}
-                                                className="h-7 px-2.5 text-xs"
+                                                className="min-h-[40px] sm:min-h-[34px] h-auto px-3 py-1.5 text-xs"
                                             >
                                                 Semua Wilayah ({indeksRtRw.reduce((acc, r) => acc + Number(r.jumlah_kk), 0)} KK)
                                             </Button>
@@ -349,7 +349,7 @@ export default function MustahikIndex({
                                                         setRtRwFilter(rt.wilayah_rt_rw);
                                                         applyFilters(searchQuery, asnafFilter, statusFilter, rt.wilayah_rt_rw);
                                                     }}
-                                                    className="h-7 px-2.5 text-xs tabular-nums"
+                                                    className="min-h-[40px] sm:min-h-[34px] h-auto px-3 py-1.5 text-xs tabular-nums"
                                                 >
                                                     {rt.wilayah_rt_rw} ({rt.jumlah_kk} KK • {rt.jumlah_layak} Layak)
                                                 </Button>
@@ -358,8 +358,8 @@ export default function MustahikIndex({
                                     </div>
                                 )}
 
-                                <div className="grid gap-3 sm:grid-cols-12">
-                                    <div className="sm:col-span-4">
+                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
+                                    <div className="sm:col-span-2 lg:col-span-4">
                                         <Label htmlFor="cari-mustahik" className="sr-only">
                                             Cari NIK, Nama, atau Alamat
                                         </Label>
@@ -383,7 +383,7 @@ export default function MustahikIndex({
                                         </div>
                                     </div>
 
-                                    <div className="sm:col-span-2">
+                                    <div className="lg:col-span-2">
                                         <Select
                                             value={asnafFilter}
                                             onValueChange={(val) => {
@@ -405,7 +405,7 @@ export default function MustahikIndex({
                                         </Select>
                                     </div>
 
-                                    <div className="sm:col-span-2">
+                                    <div className="lg:col-span-2">
                                         <Select
                                             value={statusFilter}
                                             onValueChange={(val) => {
@@ -426,7 +426,7 @@ export default function MustahikIndex({
                                         </Select>
                                     </div>
 
-                                    <div className="sm:col-span-2">
+                                    <div className="lg:col-span-2">
                                         <Select
                                             value={penerimaanFilter}
                                             onValueChange={(val) => {
@@ -445,7 +445,7 @@ export default function MustahikIndex({
                                         </Select>
                                     </div>
 
-                                    <div className="sm:col-span-2">
+                                    <div className="lg:col-span-2">
                                         <Select
                                             value={String(limitMustahik)}
                                             onValueChange={(val) => {
@@ -475,7 +475,7 @@ export default function MustahikIndex({
                                     </div>
                                 ) : (
                                     <>
-                                        <div className="hidden md:block max-h-[540px] overflow-y-auto rounded-lg border">
+                                        <div className="hidden md:block max-h-[540px] overflow-y-auto overflow-x-auto rounded-lg border">
                                             <Table>
                                                 <TableHeader className="sticky top-0 z-10 bg-card shadow-2xs">
                                                     <TableRow>

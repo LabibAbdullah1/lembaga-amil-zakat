@@ -177,4 +177,11 @@ class ExampleTest extends TestCase
             ->where('status', 404)
         );
     }
+
+    public function test_public_kwitansi_pdf_rejects_unsigned_url(): void
+    {
+        $response = $this->get('/kwitansi/unduh/KWZ-202612-TEST01');
+
+        $response->assertStatus(403);
+    }
 }

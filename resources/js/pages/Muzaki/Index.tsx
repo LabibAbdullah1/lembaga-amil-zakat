@@ -186,7 +186,7 @@ export default function MuzakiIndex({
                                 <span className="text-xs font-semibold text-foreground block">
                                     Indeks Wilayah per RT / RW (Muzaki):
                                 </span>
-                                <div className="flex flex-wrap gap-1.5">
+                                <div className="flex flex-wrap gap-2">
                                     <Button
                                         type="button"
                                         size="sm"
@@ -195,7 +195,7 @@ export default function MuzakiIndex({
                                             setRtRwFilter('SEMUA');
                                             applyMuzakiFilters(searchQuery, jenisFilter, 'SEMUA');
                                         }}
-                                        className="h-7 px-2.5 text-xs"
+                                        className="min-h-[40px] sm:min-h-[34px] h-auto px-3 py-1.5 text-xs"
                                     >
                                         Semua Wilayah ({indeksRtRw.reduce((acc, r) => acc + Number(r.jumlah_kk), 0)})
                                     </Button>
@@ -209,7 +209,7 @@ export default function MuzakiIndex({
                                                 setRtRwFilter(rt.wilayah_rt_rw);
                                                 applyMuzakiFilters(searchQuery, jenisFilter, rt.wilayah_rt_rw);
                                             }}
-                                            className="h-7 px-2.5 text-xs tabular-nums"
+                                            className="min-h-[40px] sm:min-h-[34px] h-auto px-3 py-1.5 text-xs tabular-nums"
                                         >
                                             {rt.wilayah_rt_rw} ({rt.jumlah_kk})
                                         </Button>
@@ -218,8 +218,8 @@ export default function MuzakiIndex({
                             </div>
                         )}
 
-                        <div className="grid gap-3 sm:grid-cols-12">
-                            <div className="sm:col-span-6">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
+                            <div className="sm:col-span-2 lg:col-span-6">
                                 <Label htmlFor="cari-muzaki" className="sr-only">
                                     Cari NIK, Nama, atau No. HP
                                 </Label>
@@ -243,7 +243,7 @@ export default function MuzakiIndex({
                                 </div>
                             </div>
 
-                            <div className="sm:col-span-4">
+                            <div className="lg:col-span-4">
                                 <Label htmlFor="filter-jenis-muzaki" className="sr-only">
                                     Filter Jenis Muzaki
                                 </Label>
@@ -265,7 +265,7 @@ export default function MuzakiIndex({
                                 </Select>
                             </div>
 
-                            <div className="sm:col-span-2">
+                            <div className="lg:col-span-2">
                                 <Select
                                     value={String(limitMuzaki)}
                                     onValueChange={(val) => {
@@ -385,7 +385,7 @@ export default function MuzakiIndex({
                                             </div>
 
                                             <div className="flex items-center gap-2 pt-1">
-                                                <Button asChild variant="default" size="sm" className="flex-1">
+                                                <Button asChild variant="default" size="sm" className="flex-1 min-h-[44px]">
                                                     <Link href={`/muzaki/${row.id}`}>
                                                         <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                                                         <span>
@@ -399,6 +399,7 @@ export default function MuzakiIndex({
                                                     type="button"
                                                     variant="outline"
                                                     size="sm"
+                                                    className="min-h-[44px]"
                                                     onClick={() => openEditModal(row)}
                                                 >
                                                     <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -489,8 +490,8 @@ export default function MuzakiIndex({
                             )}
                         </div>
 
-                        <div className="grid grid-cols-2 gap-3">
-                            <div className="space-y-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="jenis_muzaki_select">Jenis Muzaki</Label>
                                 <Select
                                     value={data.jenis_muzaki}
@@ -506,7 +507,7 @@ export default function MuzakiIndex({
                                 </Select>
                             </div>
 
-                            <div className="space-y-1.5">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="no_hp_muzaki">Nomor HP / WhatsApp</Label>
                                 <Input
                                     id="no_hp_muzaki"

@@ -21,7 +21,19 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [TransparansiPublikController::class, 'index'])->name('home');
 Route::get('/transparansi', [TransparansiPublikController::class, 'index'])->name('transparansi.index');
 Route::get('/dasar-hukum', [DasarHukumController::class, 'index'])->name('dasar-hukum.index');
-Route::get('/kwitansi/unduh/{noKwitansi}', [PenghimpunanController::class, 'publicPdf'])->name('kwitansi.public');
+Route::get('/kwitansi/unduh/{noKwitansi}', [PenghimpunanController::class, 'publicPdf'])
+    ->middleware(['signed', 'throttle:20,1'])
+    ->name('kwitansi.public');
+
+// Endpoint ErrorDocument Web Server (mis. URL berisi karakter ilegal seperti '*' pada percobaan SQLi)
+Route::get('/error/{status}', function (string $status) {
+    $code = (int) $status;
+
+    return \Inertia\Inertia::render('Error', [
+        'status' => $code,
+        'pesan' => null,
+    ])->toResponse(request())->setStatusCode($code);
+})->where('status', '400|403|404')->name('error.page');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])

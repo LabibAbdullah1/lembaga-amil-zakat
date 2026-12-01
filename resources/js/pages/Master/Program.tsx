@@ -485,8 +485,8 @@ export default function MasterProgram({
                     </DialogHeader>
 
                     <form onSubmit={handleSubmit} className="space-y-4">
-                        <div className="grid grid-cols-2 gap-3">
-                            <div className="space-y-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="kode_program">Kode Program (Otomatis)</Label>
                                 <Input
                                     id="kode_program"
@@ -497,7 +497,7 @@ export default function MasterProgram({
                                 />
                             </div>
 
-                            <div className="space-y-1.5">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="status_program_select">Status Program</Label>
                                 <Select
                                     value={data.status_program}
@@ -535,7 +535,7 @@ export default function MasterProgram({
                                 value={String(data.jenis_dana_id)}
                                 onValueChange={(val) => setData('jenis_dana_id', Number.parseInt(val, 10))}
                             >
-                                <SelectTrigger id="jenis_dana_program_select">
+                                <SelectTrigger id="jenis_dana_program_select" className="w-full min-w-0 [&>span]:truncate">
                                     <SelectValue placeholder="Pilih kantong dana" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -548,8 +548,8 @@ export default function MasterProgram({
                             </Select>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-3">
-                            <div className="space-y-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="periode_program_select">Periode Ramadhan</Label>
                                 <Select
                                     value={String(data.periode_id)}
@@ -568,7 +568,7 @@ export default function MasterProgram({
                                 </Select>
                             </div>
 
-                            <div className="space-y-1.5">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="anggaran_rencana">Target Dana Uang (Rp)</Label>
                                 <Input
                                     id="anggaran_rencana"
@@ -582,8 +582,8 @@ export default function MasterProgram({
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-3">
-                            <div className="space-y-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="target_beras_kg">Target Beras (kg)</Label>
                                 <Input
                                     id="target_beras_kg"
@@ -596,7 +596,7 @@ export default function MasterProgram({
                                 />
                             </div>
 
-                            <div className="space-y-1.5">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="target_penerima_kk">Target Penerima (KK)</Label>
                                 <Input
                                     id="target_penerima_kk"

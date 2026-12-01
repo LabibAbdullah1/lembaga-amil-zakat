@@ -584,20 +584,20 @@ export default function TransparansiPublik({
                         )}
                     </div>
 
-                    {/* Tampilan Mobile & Tablet (< lg): ThemeToggle + Hamburger Drawer */}
-                    <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
-                        <ThemeToggle className="h-9 w-9" />
+                    {/* Tampilan Mobile & Tablet (< lg): ThemeToggle + Tombol Menu berlabel */}
+                    <div className="flex lg:hidden items-center gap-2">
+                        <ThemeToggle className="h-11 w-11 sm:h-10 sm:w-10" />
 
                         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
                             <SheetTrigger asChild>
                                 <Button
                                     type="button"
                                     variant="outline"
-                                    size="icon"
                                     aria-label="Buka Menu Navigasi"
-                                    className="h-10 w-10 border-border"
+                                    className="min-h-[44px] px-3 gap-2 border-border text-sm font-medium"
                                 >
-                                    <Menu className="h-5 w-5" aria-hidden="true" />
+                                    <Menu className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                    <span>Menu</span>
                                 </Button>
                             </SheetTrigger>
                             <SheetContent
@@ -764,17 +764,17 @@ export default function TransparansiPublik({
                 </div>
             </header>
 
-            <main className="mx-auto flex-1 w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 space-y-24 laz-page-enter">
+            <main className="mx-auto flex-1 w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-14 lg:py-20 space-y-14 sm:space-y-20 lg:space-y-24 laz-page-enter">
                 <RdbmsAlert message={rdbmsError} />
 
                 {/* Hero & Ringkasan Saldo */}
-                <section className="grid gap-12 lg:grid-cols-12 lg:items-center">
-                    <div className="lg:col-span-7 space-y-6 laz-stagger-1">
+                <section className="grid gap-8 sm:gap-10 lg:gap-12 lg:grid-cols-12 lg:items-center">
+                    <div className="lg:col-span-7 space-y-5 sm:space-y-6 laz-stagger-1">
                         <p className="text-sm text-muted-foreground">
                             LAZ Masjid Istiqamah Rumbai · Periode {tahunHijriahLabel} ({tahunMasehiLabel} M)
                         </p>
 
-                        <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-medium leading-[1.08] tracking-[-0.025em] text-foreground max-w-2xl">
+                        <h1 className="font-serif text-3xl sm:text-5xl lg:text-[56px] font-medium leading-[1.1] tracking-[-0.025em] text-foreground max-w-2xl">
                             Transparansi dan layanan <span className="text-primary">zakat</span> Masjid Istiqamah Rumbai
                         </h1>
 
@@ -782,11 +782,11 @@ export default function TransparansiPublik({
                             Pantau saldo kas dan stok beras, hitung kewajiban zakat keluarga, dan lihat bukti penyaluran untuk delapan golongan penerima di Rumbai.
                         </p>
 
-                        <div className="flex flex-wrap items-center gap-3 pt-2">
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
                             <a
                                 href="#kalkulator"
                                 onClick={(e) => scrollToSection(e, 'kalkulator')}
-                                className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
+                                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
                             >
                                 <Calculator className="h-4 w-4" aria-hidden="true" />
                                 <span>Hitung zakat</span>
@@ -794,7 +794,7 @@ export default function TransparansiPublik({
                             <a
                                 href="#transparansi"
                                 onClick={(e) => scrollToSection(e, 'transparansi')}
-                                className="inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/70 active:scale-[0.98]"
+                                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border bg-card px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/70 active:scale-[0.98]"
                             >
                                 <span>Lihat laporan kas</span>
                             </a>
@@ -953,7 +953,7 @@ export default function TransparansiPublik({
                                     key={kat.key}
                                     type="button"
                                     onClick={() => setGaleriKategori(kat.key)}
-                                    className={`inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-xs font-medium transition-colors ${
+                                    className={`inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-2 rounded-lg px-3.5 text-xs font-medium transition-colors active:scale-[0.98] ${
                                         galeriKategori === kat.key
                                             ? 'bg-primary text-primary-foreground'
                                             : 'border border-border bg-card text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
@@ -979,13 +979,13 @@ export default function TransparansiPublik({
                             </p>
                         </div>
                     ) : (
-                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <div className="grid gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
                             {filteredGaleri.map((item) => (
                                 <button
                                     key={item.id}
                                     type="button"
                                     onClick={() => openLightbox(item)}
-                                    className="group relative overflow-hidden rounded-xl border border-border bg-card text-left transition-colors hover:border-primary/60 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-ring"
+                                    className="group relative overflow-hidden rounded-xl border border-border bg-card text-left transition-colors hover:border-primary/60 active:scale-[0.99] flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-ring"
                                 >
                                     <div className="w-full">
                                         <div className="relative aspect-video w-full overflow-hidden bg-muted">
@@ -997,7 +997,7 @@ export default function TransparansiPublik({
                                                 loading="lazy"
                                                 className="h-full w-full object-cover"
                                             />
-                                            <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex items-end justify-between p-3 text-white">
+                                            <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100 hidden sm:flex items-end justify-between p-3 text-white">
                                                 <span className="text-xs font-medium flex items-center gap-1.5">
                                                     <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                                                     Lihat foto
@@ -1008,10 +1008,15 @@ export default function TransparansiPublik({
                                             </div>
                                         </div>
 
-                                        <div className="p-5 space-y-2">
-                                            <p className="text-xs text-muted-foreground">
-                                                {KATEGORI_LABEL_MAP[item.kategori] ?? item.kategori}
-                                            </p>
+                                        <div className="p-4 sm:p-5 space-y-2">
+                                            <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                                                <span className="truncate">
+                                                    {KATEGORI_LABEL_MAP[item.kategori] ?? item.kategori}
+                                                </span>
+                                                <span className="font-mono text-[11px] shrink-0">
+                                                    {formatTanggalIndonesia(item.tanggal_kegiatan)}
+                                                </span>
+                                            </div>
                                             <h3 className="font-serif text-base font-medium text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
                                                 {item.judul}
                                             </h3>
@@ -1023,7 +1028,7 @@ export default function TransparansiPublik({
                                         </div>
                                     </div>
 
-                                    <div className="w-full px-5 py-3.5 border-t border-border text-xs text-muted-foreground flex items-center justify-between gap-2">
+                                    <div className="w-full px-4 sm:px-5 py-3.5 border-t border-border text-xs text-muted-foreground flex items-center justify-between gap-2">
                                         <span className="truncate">{item.lokasi ?? 'Masjid Istiqamah'}</span>
                                         {Number(item.jumlah_penerima) > 0 && (
                                             <span className="font-mono text-foreground shrink-0 tabular-nums">
@@ -1067,7 +1072,7 @@ export default function TransparansiPublik({
                                     <button
                                         type="button"
                                         onClick={() => setModeFitrah('uang')}
-                                        className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${modeFitrah === 'uang'
+                                        className={`min-h-[40px] sm:min-h-[34px] rounded-md px-3.5 text-xs font-medium transition-colors ${modeFitrah === 'uang'
                                             ? 'bg-primary text-primary-foreground'
                                             : 'text-muted-foreground hover:text-foreground'
                                             }`}
@@ -1077,7 +1082,7 @@ export default function TransparansiPublik({
                                     <button
                                         type="button"
                                         onClick={() => setModeFitrah('beras')}
-                                        className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${modeFitrah === 'beras'
+                                        className={`min-h-[40px] sm:min-h-[34px] rounded-md px-3.5 text-xs font-medium transition-colors ${modeFitrah === 'beras'
                                             ? 'bg-primary text-primary-foreground'
                                             : 'text-muted-foreground hover:text-foreground'
                                             }`}
@@ -1088,7 +1093,7 @@ export default function TransparansiPublik({
                             </div>
 
                             <div className="space-y-4">
-                                <div className="flex items-center justify-between">
+                                <div className="flex flex-wrap items-center justify-between gap-3">
                                     <Label htmlFor="kalk_jiwa" className="text-sm text-foreground">
                                         Jumlah jiwa dalam keluarga
                                     </Label>
@@ -1097,7 +1102,7 @@ export default function TransparansiPublik({
                                             type="button"
                                             aria-label="Kurangi jumlah jiwa"
                                             onClick={() => setJiwaKalkulator((v) => Math.max(1, v - 1))}
-                                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground hover:bg-secondary/70"
+                                            className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground hover:bg-secondary/70 active:scale-95"
                                         >
                                             <Minus className="h-4 w-4" aria-hidden="true" />
                                         </button>
@@ -1112,13 +1117,13 @@ export default function TransparansiPublik({
                                                     Math.max(1, Math.min(30, Number.parseInt(e.target.value, 10) || 1))
                                                 )
                                             }
-                                            className="h-9 w-16 rounded-lg border-border bg-background text-center font-mono text-sm text-foreground"
+                                            className="h-11 sm:h-9 w-16 rounded-lg border-border bg-background text-center font-mono text-sm text-foreground"
                                         />
                                         <button
                                             type="button"
                                             aria-label="Tambah jumlah jiwa"
                                             onClick={() => setJiwaKalkulator((v) => Math.min(30, v + 1))}
-                                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground hover:bg-secondary/70"
+                                            className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground hover:bg-secondary/70 active:scale-95"
                                         >
                                             <Plus className="h-4 w-4" aria-hidden="true" />
                                         </button>
@@ -1233,7 +1238,7 @@ export default function TransparansiPublik({
                             size="sm"
                             disabled={isRefreshing}
                             onClick={handleRefreshData}
-                            className="h-10 shrink-0"
+                            className="min-h-[44px] sm:min-h-[40px] w-full sm:w-auto shrink-0"
                         >
                             <RefreshCw
                                 className={isRefreshing ? 'h-4 w-4 animate-spin' : 'h-4 w-4'}
@@ -1243,30 +1248,30 @@ export default function TransparansiPublik({
                         </Button>
                     </div>
 
-                    <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
+                    <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
                         <Tabs defaultValue="saldo">
-                            <TabsList className="flex flex-wrap h-auto gap-1 bg-background p-1 border border-border rounded-lg">
+                            <TabsList className="flex flex-wrap h-auto gap-1.5 bg-background p-1.5 border border-border rounded-lg">
                                 <TabsTrigger
                                     value="saldo"
-                                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground rounded-md"
+                                    className="min-h-[40px] sm:min-h-[36px] data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground rounded-md"
                                 >
                                     Saldo dana ({saldoDana.length})
                                 </TabsTrigger>
                                 <TabsTrigger
                                     value="asnaf"
-                                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground rounded-md"
+                                    className="min-h-[40px] sm:min-h-[36px] data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground rounded-md"
                                 >
                                     8 Asnaf ({rekapAsnaf.length})
                                 </TabsTrigger>
                                 <TabsTrigger
                                     value="penyaluran"
-                                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground rounded-md"
+                                    className="min-h-[40px] sm:min-h-[36px] data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground rounded-md"
                                 >
                                     Riwayat penyaluran ({laporanPenyaluranPublik.length})
                                 </TabsTrigger>
                                 <TabsTrigger
                                     value="muzaki"
-                                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground rounded-md"
+                                    className="min-h-[40px] sm:min-h-[36px] data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground rounded-md"
                                 >
                                     Kontribusi muzaki ({rekapMuzaki.length})
                                 </TabsTrigger>
@@ -1320,52 +1325,97 @@ export default function TransparansiPublik({
                                         Tidak ada kantong dana yang cocok dengan pencarian.
                                     </div>
                                 ) : (
-                                    <div className="rounded-lg border border-border overflow-x-auto">
-                                        <Table>
-                                            <TableHeader className="bg-background">
-                                                <TableRow className="border-border hover:bg-transparent">
-                                                    <TableHead className="text-muted-foreground">Kantong dana</TableHead>
-                                                    <TableHead className="text-muted-foreground">Induk dan sifat</TableHead>
-                                                    <TableHead className="text-muted-foreground">Kategori</TableHead>
-                                                    <TableHead className="text-right text-muted-foreground">Saldo uang</TableHead>
-                                                    <TableHead className="text-right text-muted-foreground">Saldo beras</TableHead>
-                                                </TableRow>
-                                            </TableHeader>
-                                            <TableBody>
-                                                {filteredSaldoDana.map((row, idx) => (
-                                                    <TableRow key={row.id ?? `${row.kode_dana}-${idx}`} className="border-border hover:bg-muted/50">
-                                                        <TableCell>
-                                                            <span className="font-mono text-xs text-primary">
+                                    <>
+                                        {/* Kartu Mobile (< 768px) */}
+                                        <div className="grid gap-3 md:hidden">
+                                            {filteredSaldoDana.map((row, idx) => (
+                                                <div
+                                                    key={row.id ?? `${row.kode_dana}-${idx}`}
+                                                    className="rounded-lg border border-border bg-background p-4 space-y-3"
+                                                >
+                                                    <div className="flex items-start justify-between gap-2">
+                                                        <div className="min-w-0">
+                                                            <p className="font-mono text-xs text-primary">
                                                                 {row.kode_dana}
-                                                            </span>
+                                                            </p>
                                                             <p className="text-sm font-medium text-foreground">
                                                                 {row.nama_dana}
                                                             </p>
-                                                        </TableCell>
-                                                        <TableCell className="text-xs text-muted-foreground">
-                                                            <p>{row.induk_dana ?? 'Induk utama'}</p>
-                                                            {row.sifat_dana && (
-                                                                <span className="font-mono text-[11px] text-muted-foreground">
-                                                                    {row.sifat_dana}
-                                                                </span>
-                                                            )}
-                                                        </TableCell>
-                                                        <TableCell>
-                                                            <span className="inline-block rounded-md border border-border bg-background px-2.5 py-0.5 text-xs text-foreground">
-                                                                {(row.kategori_utama as KategoriUtamaDana).replace('_', ' ')}
-                                                            </span>
-                                                        </TableCell>
-                                                        <TableCell className="text-right font-mono text-xs font-medium tabular-nums text-primary">
-                                                            {formatRupiah(row.saldo_tersedia)}
-                                                        </TableCell>
-                                                        <TableCell className="text-right font-mono text-xs tabular-nums text-foreground">
-                                                            {formatBerasKg(row.saldo_beras_kg)}
-                                                        </TableCell>
+                                                            <p className="text-xs text-muted-foreground mt-0.5">
+                                                                {row.induk_dana ?? 'Induk utama'}
+                                                                {row.sifat_dana ? ` · ${row.sifat_dana}` : ''}
+                                                            </p>
+                                                        </div>
+                                                        <span className="shrink-0 rounded-md border border-border bg-card px-2 py-0.5 text-[11px] text-foreground">
+                                                            {(row.kategori_utama as KategoriUtamaDana).replace('_', ' ')}
+                                                        </span>
+                                                    </div>
+                                                    <div className="grid grid-cols-2 gap-2 border-t border-border pt-2.5 text-xs">
+                                                        <div>
+                                                            <p className="text-muted-foreground">Saldo uang</p>
+                                                            <p className="font-mono font-medium tabular-nums text-primary mt-0.5">
+                                                                {formatRupiah(row.saldo_tersedia)}
+                                                            </p>
+                                                        </div>
+                                                        <div className="text-right">
+                                                            <p className="text-muted-foreground">Saldo beras</p>
+                                                            <p className="font-mono tabular-nums text-foreground mt-0.5">
+                                                                {formatBerasKg(row.saldo_beras_kg)}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                        {/* Tabel Desktop (>= 768px) */}
+                                        <div className="hidden md:block rounded-lg border border-border overflow-x-auto">
+                                            <Table>
+                                                <TableHeader className="bg-background">
+                                                    <TableRow className="border-border hover:bg-transparent">
+                                                        <TableHead className="text-muted-foreground">Kantong dana</TableHead>
+                                                        <TableHead className="text-muted-foreground">Induk dan sifat</TableHead>
+                                                        <TableHead className="text-muted-foreground">Kategori</TableHead>
+                                                        <TableHead className="text-right text-muted-foreground">Saldo uang</TableHead>
+                                                        <TableHead className="text-right text-muted-foreground">Saldo beras</TableHead>
                                                     </TableRow>
-                                                ))}
-                                            </TableBody>
-                                        </Table>
-                                    </div>
+                                                </TableHeader>
+                                                <TableBody>
+                                                    {filteredSaldoDana.map((row, idx) => (
+                                                        <TableRow key={row.id ?? `${row.kode_dana}-${idx}`} className="border-border hover:bg-muted/50">
+                                                            <TableCell>
+                                                                <span className="font-mono text-xs text-primary">
+                                                                    {row.kode_dana}
+                                                                </span>
+                                                                <p className="text-sm font-medium text-foreground">
+                                                                    {row.nama_dana}
+                                                                </p>
+                                                            </TableCell>
+                                                            <TableCell className="text-xs text-muted-foreground">
+                                                                <p>{row.induk_dana ?? 'Induk utama'}</p>
+                                                                {row.sifat_dana && (
+                                                                    <span className="font-mono text-[11px] text-muted-foreground">
+                                                                        {row.sifat_dana}
+                                                                    </span>
+                                                                )}
+                                                            </TableCell>
+                                                            <TableCell>
+                                                                <span className="inline-block rounded-md border border-border bg-background px-2.5 py-0.5 text-xs text-foreground">
+                                                                    {(row.kategori_utama as KategoriUtamaDana).replace('_', ' ')}
+                                                                </span>
+                                                            </TableCell>
+                                                            <TableCell className="text-right font-mono text-xs font-medium tabular-nums text-primary">
+                                                                {formatRupiah(row.saldo_tersedia)}
+                                                            </TableCell>
+                                                            <TableCell className="text-right font-mono text-xs tabular-nums text-foreground">
+                                                                {formatBerasKg(row.saldo_beras_kg)}
+                                                            </TableCell>
+                                                        </TableRow>
+                                                    ))}
+                                                </TableBody>
+                                            </Table>
+                                        </div>
+                                    </>
                                 )}
                             </TabsContent>
 
@@ -1455,100 +1505,196 @@ export default function TransparansiPublik({
                                         Belum ada riwayat penyaluran yang cocok dengan pencarian.
                                     </div>
                                 ) : (
-                                    <div className="max-h-96 overflow-y-auto rounded-lg border border-border">
-                                        <Table>
-                                            <TableHeader className="sticky top-0 z-10 bg-background">
-                                                <TableRow className="border-border hover:bg-transparent">
-                                                    <TableHead className="text-muted-foreground">Dokumen dan tanggal</TableHead>
-                                                    <TableHead className="text-muted-foreground">Program dan dana</TableHead>
-                                                    <TableHead className="text-muted-foreground">Penerima</TableHead>
-                                                    <TableHead className="text-right text-muted-foreground">Uang</TableHead>
-                                                    <TableHead className="text-right text-muted-foreground">Beras</TableHead>
-                                                </TableRow>
-                                            </TableHeader>
-                                            <TableBody>
-                                                {filteredPenyaluran.map((row, idx) => (
-                                                    <TableRow key={`${row.no_bkk}-${idx}`} className="border-border hover:bg-muted/50">
-                                                        <TableCell>
-                                                            <p className="font-mono text-xs text-primary">
-                                                                {row.no_bkk}
+                                    <>
+                                        {/* Kartu Mobile (< 768px) */}
+                                        <div className="grid gap-3 md:hidden max-h-[28rem] overflow-y-auto pr-0.5">
+                                            {filteredPenyaluran.map((row, idx) => (
+                                                <div
+                                                    key={`${row.no_bkk}-${idx}`}
+                                                    className="rounded-lg border border-border bg-background p-4 space-y-2.5"
+                                                >
+                                                    <div className="flex items-start justify-between gap-2">
+                                                        <p className="font-mono text-xs font-medium text-primary">
+                                                            {row.no_bkk}
+                                                        </p>
+                                                        <p className="text-[11px] text-muted-foreground shrink-0">
+                                                            {formatTanggalIndonesia(row.tanggal_penyaluran)}
+                                                        </p>
+                                                    </div>
+                                                    <div>
+                                                        <p className="text-sm font-medium text-foreground">
+                                                            {row.nama_program}
+                                                        </p>
+                                                        <p className="text-xs text-muted-foreground">
+                                                            {row.sumber_dana ?? row.nama_dana ?? '-'} · {row.golongan_asnaf ?? row.nama_asnaf ?? '-'}
+                                                        </p>
+                                                    </div>
+                                                    <div className="text-xs">
+                                                        <p className="font-medium text-foreground">
+                                                            {row.nama_mustahik_masked}
+                                                        </p>
+                                                        <p className="font-mono text-[11px] text-muted-foreground">
+                                                            {row.nik_mustahik_masked} · {row.alamat_rt_rw || '-'}
+                                                        </p>
+                                                    </div>
+                                                    <div className="grid grid-cols-2 gap-2 border-t border-border pt-2.5 text-xs">
+                                                        <div>
+                                                            <p className="text-muted-foreground">Uang</p>
+                                                            <p className="font-mono font-medium tabular-nums text-primary mt-0.5">
+                                                                {formatRupiah(row.nominal_diterima)}
                                                             </p>
-                                                            <p className="text-xs text-muted-foreground">
-                                                                {formatTanggalIndonesia(row.tanggal_penyaluran)}
+                                                        </div>
+                                                        <div className="text-right">
+                                                            <p className="text-muted-foreground">Beras</p>
+                                                            <p className="font-mono tabular-nums text-foreground mt-0.5">
+                                                                {formatBerasKg(row.beras_diterima_kg)}
                                                             </p>
-                                                        </TableCell>
-                                                        <TableCell>
-                                                            <p className="text-xs font-medium text-foreground">
-                                                                {row.nama_program}
-                                                            </p>
-                                                            <p className="text-xs text-muted-foreground">
-                                                                {row.sumber_dana ?? row.nama_dana ?? '-'} · {row.golongan_asnaf ?? row.nama_asnaf ?? '-'}
-                                                            </p>
-                                                        </TableCell>
-                                                        <TableCell>
-                                                            <p className="text-xs font-medium text-foreground">
-                                                                {row.nama_mustahik_masked}
-                                                            </p>
-                                                            <p className="font-mono text-xs text-muted-foreground">
-                                                                {row.nik_mustahik_masked} · {row.alamat_rt_rw || '-'}
-                                                            </p>
-                                                        </TableCell>
-                                                        <TableCell className="text-right font-mono text-xs tabular-nums text-primary">
-                                                            {formatRupiah(row.nominal_diterima)}
-                                                        </TableCell>
-                                                        <TableCell className="text-right font-mono text-xs tabular-nums text-foreground">
-                                                            {formatBerasKg(row.beras_diterima_kg)}
-                                                        </TableCell>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                        {/* Tabel Desktop (>= 768px) */}
+                                        <div className="hidden md:block max-h-96 overflow-y-auto overflow-x-auto rounded-lg border border-border">
+                                            <Table>
+                                                <TableHeader className="sticky top-0 z-10 bg-background">
+                                                    <TableRow className="border-border hover:bg-transparent">
+                                                        <TableHead className="text-muted-foreground">Dokumen dan tanggal</TableHead>
+                                                        <TableHead className="text-muted-foreground">Program dan dana</TableHead>
+                                                        <TableHead className="text-muted-foreground">Penerima</TableHead>
+                                                        <TableHead className="text-right text-muted-foreground">Uang</TableHead>
+                                                        <TableHead className="text-right text-muted-foreground">Beras</TableHead>
                                                     </TableRow>
-                                                ))}
-                                            </TableBody>
-                                        </Table>
-                                    </div>
+                                                </TableHeader>
+                                                <TableBody>
+                                                    {filteredPenyaluran.map((row, idx) => (
+                                                        <TableRow key={`${row.no_bkk}-${idx}`} className="border-border hover:bg-muted/50">
+                                                            <TableCell>
+                                                                <p className="font-mono text-xs text-primary">
+                                                                    {row.no_bkk}
+                                                                </p>
+                                                                <p className="text-xs text-muted-foreground">
+                                                                    {formatTanggalIndonesia(row.tanggal_penyaluran)}
+                                                                </p>
+                                                            </TableCell>
+                                                            <TableCell>
+                                                                <p className="text-xs font-medium text-foreground">
+                                                                    {row.nama_program}
+                                                                </p>
+                                                                <p className="text-xs text-muted-foreground">
+                                                                    {row.sumber_dana ?? row.nama_dana ?? '-'} · {row.golongan_asnaf ?? row.nama_asnaf ?? '-'}
+                                                                </p>
+                                                            </TableCell>
+                                                            <TableCell>
+                                                                <p className="text-xs font-medium text-foreground">
+                                                                    {row.nama_mustahik_masked}
+                                                                </p>
+                                                                <p className="font-mono text-xs text-muted-foreground">
+                                                                    {row.nik_mustahik_masked} · {row.alamat_rt_rw || '-'}
+                                                                </p>
+                                                            </TableCell>
+                                                            <TableCell className="text-right font-mono text-xs tabular-nums text-primary">
+                                                                {formatRupiah(row.nominal_diterima)}
+                                                            </TableCell>
+                                                            <TableCell className="text-right font-mono text-xs tabular-nums text-foreground">
+                                                                {formatBerasKg(row.beras_diterima_kg)}
+                                                            </TableCell>
+                                                        </TableRow>
+                                                    ))}
+                                                </TableBody>
+                                            </Table>
+                                        </div>
+                                    </>
                                 )}
                             </TabsContent>
 
-                            {/* TAB 4: Rekap Kontribusi Muzaki */}
-                            <TabsContent value="muzaki" className="pt-6">
+                            {/* TAB 4: Rekap Kontribusi Muzaki (Anonim) */}
+                            <TabsContent value="muzaki" className="space-y-4 pt-6">
+                                <p className="text-xs text-muted-foreground">
+                                    Nama muzaki disamarkan menjadi Hamba Allah untuk menjaga privasi dan keikhlasan ibadah.
+                                </p>
                                 {rekapMuzaki.length === 0 ? (
                                     <div className="rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
                                         Belum ada rekap penghimpunan muzaki pada periode berjalan.
                                     </div>
                                 ) : (
-                                    <div className="max-h-96 overflow-y-auto rounded-lg border border-border">
-                                        <Table>
-                                            <TableHeader className="sticky top-0 z-10 bg-background">
-                                                <TableRow className="border-border hover:bg-transparent">
-                                                    <TableHead className="text-muted-foreground">Periode</TableHead>
-                                                    <TableHead className="text-muted-foreground">Muzaki</TableHead>
-                                                    <TableHead className="text-right text-muted-foreground">Total uang</TableHead>
-                                                    <TableHead className="text-right text-muted-foreground">Total beras</TableHead>
-                                                </TableRow>
-                                            </TableHeader>
-                                            <TableBody>
-                                                {rekapMuzaki.map((m, idx) => (
-                                                    <TableRow key={idx} className="border-border hover:bg-muted/50">
-                                                        <TableCell className="font-mono text-xs text-muted-foreground">
-                                                            {m.tahun_hijriah} ({m.tahun_masehi})
-                                                        </TableCell>
-                                                        <TableCell>
-                                                            <p className="text-xs font-medium text-foreground">
-                                                                {String(m.nama_muzaki_masked ?? m.nama_muzaki ?? m.nama_lengkap ?? 'Muzaki')}
+                                    <>
+                                        {/* Kartu Mobile (< 768px) */}
+                                        <div className="grid gap-3 md:hidden max-h-[28rem] overflow-y-auto pr-0.5">
+                                            {rekapMuzaki.map((m, idx) => (
+                                                <div
+                                                    key={idx}
+                                                    className="rounded-lg border border-border bg-background p-4 space-y-2.5"
+                                                >
+                                                    <div className="flex items-start justify-between gap-2">
+                                                        <div>
+                                                            <p className="text-sm font-medium text-foreground">
+                                                                {m.nama_muzaki_masked ?? 'Hamba Allah'}
                                                             </p>
                                                             <p className="font-mono text-xs text-muted-foreground">
-                                                                {m.nik_muzaki_masked ?? m.nik_masked ?? '-'}
+                                                                {m.kode_anonim ?? `Muzaki #${String(idx + 1).padStart(3, '0')}`}
                                                             </p>
-                                                        </TableCell>
-                                                        <TableCell className="text-right font-mono text-xs tabular-nums text-primary">
-                                                            {formatRupiah(Number(m.total_donasi_uang ?? m.total_nominal ?? 0))}
-                                                        </TableCell>
-                                                        <TableCell className="text-right font-mono text-xs tabular-nums text-foreground">
-                                                            {formatBerasKg(Number(m.total_donasi_beras_kg ?? m.total_beras_kg ?? 0))}
-                                                        </TableCell>
+                                                        </div>
+                                                        <span className="font-mono text-[11px] text-muted-foreground shrink-0">
+                                                            {m.tahun_hijriah} ({m.tahun_masehi})
+                                                        </span>
+                                                    </div>
+                                                    <div className="grid grid-cols-2 gap-2 border-t border-border pt-2.5 text-xs">
+                                                        <div>
+                                                            <p className="text-muted-foreground">Total uang</p>
+                                                            <p className="font-mono font-medium tabular-nums text-primary mt-0.5">
+                                                                {formatRupiah(Number(m.total_donasi_uang ?? m.total_nominal ?? 0))}
+                                                            </p>
+                                                        </div>
+                                                        <div className="text-right">
+                                                            <p className="text-muted-foreground">Total beras</p>
+                                                            <p className="font-mono tabular-nums text-foreground mt-0.5">
+                                                                {formatBerasKg(Number(m.total_donasi_beras_kg ?? m.total_beras_kg ?? 0))}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                        {/* Tabel Desktop (>= 768px) */}
+                                        <div className="hidden md:block max-h-96 overflow-y-auto overflow-x-auto rounded-lg border border-border">
+                                            <Table>
+                                                <TableHeader className="sticky top-0 z-10 bg-background">
+                                                    <TableRow className="border-border hover:bg-transparent">
+                                                        <TableHead className="text-muted-foreground">Periode</TableHead>
+                                                        <TableHead className="text-muted-foreground">Muzaki (Anonim)</TableHead>
+                                                        <TableHead className="text-right text-muted-foreground">Total uang</TableHead>
+                                                        <TableHead className="text-right text-muted-foreground">Total beras</TableHead>
                                                     </TableRow>
-                                                ))}
-                                            </TableBody>
-                                        </Table>
-                                    </div>
+                                                </TableHeader>
+                                                <TableBody>
+                                                    {rekapMuzaki.map((m, idx) => (
+                                                        <TableRow key={idx} className="border-border hover:bg-muted/50">
+                                                            <TableCell className="font-mono text-xs text-muted-foreground">
+                                                                {m.tahun_hijriah} ({m.tahun_masehi})
+                                                            </TableCell>
+                                                            <TableCell>
+                                                                <p className="text-xs font-medium text-foreground">
+                                                                    {m.nama_muzaki_masked ?? 'Hamba Allah'}
+                                                                </p>
+                                                                <p className="font-mono text-xs text-muted-foreground">
+                                                                    {m.kode_anonim ?? `Muzaki #${String(idx + 1).padStart(3, '0')}`}
+                                                                </p>
+                                                            </TableCell>
+                                                            <TableCell className="text-right font-mono text-xs tabular-nums text-primary">
+                                                                {formatRupiah(Number(m.total_donasi_uang ?? m.total_nominal ?? 0))}
+                                                            </TableCell>
+                                                            <TableCell className="text-right font-mono text-xs tabular-nums text-foreground">
+                                                                {formatBerasKg(Number(m.total_donasi_beras_kg ?? m.total_beras_kg ?? 0))}
+                                                            </TableCell>
+                                                        </TableRow>
+                                                    ))}
+                                                </TableBody>
+                                            </Table>
+                                        </div>
+                                    </>
                                 )}
                             </TabsContent>
                         </Tabs>
@@ -1681,7 +1827,7 @@ export default function TransparansiPublik({
                                             type="button"
                                             onClick={prevFoto}
                                             aria-label="Lihat foto sebelumnya"
-                                            className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg bg-black/65 text-white hover:bg-black/90 focus:outline-none focus:ring-2 focus:ring-primary transition-colors"
+                                            className="absolute left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-lg bg-black/65 text-white hover:bg-black/90 focus:outline-none focus:ring-2 focus:ring-primary transition-colors"
                                         >
                                             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                                         </button>
@@ -1692,7 +1838,7 @@ export default function TransparansiPublik({
                                             type="button"
                                             onClick={nextFoto}
                                             aria-label="Lihat foto berikutnya"
-                                            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg bg-black/65 text-white hover:bg-black/90 focus:outline-none focus:ring-2 focus:ring-primary transition-colors"
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-lg bg-black/65 text-white hover:bg-black/90 focus:outline-none focus:ring-2 focus:ring-primary transition-colors"
                                         >
                                             <ChevronRight className="h-5 w-5" aria-hidden="true" />
                                         </button>
@@ -1832,7 +1978,7 @@ export default function TransparansiPublik({
                     type="button"
                     aria-label="Kembali ke atas halaman"
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    className="fixed bottom-6 right-6 z-40 flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card text-foreground shadow-xs transition-colors hover:bg-secondary"
+                    className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 sm:bottom-6 sm:right-6 z-40 flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-card text-foreground shadow-xs transition-colors hover:bg-secondary active:scale-95"
                 >
                     <ArrowUp className="h-4 w-4" aria-hidden="true" />
                 </button>

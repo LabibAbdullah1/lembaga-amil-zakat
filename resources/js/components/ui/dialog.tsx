@@ -30,7 +30,7 @@ export function DialogContent({
             <DialogOverlay />
             <DialogPrimitive.Content
                 className={cn(
-                    'fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border bg-card p-6 shadow-lg',
+                    'fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] overflow-y-auto -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border bg-card p-5 sm:p-6 shadow-lg',
                     className
                 )}
                 {...props}
@@ -38,7 +38,7 @@ export function DialogContent({
                 {children}
                 <DialogPrimitive.Close
                     aria-label="Tutup dialog"
-                    className="absolute right-4 top-4 rounded-sm p-1 text-muted-foreground hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:bg-muted/70 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
                     <X className="h-4 w-4" aria-hidden="true" />
                 </DialogPrimitive.Close>
@@ -48,7 +48,7 @@ export function DialogContent({
 }
 
 export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-    return <div className={cn('flex flex-col space-y-1.5 text-left', className)} {...props} />;
+    return <div className={cn('flex flex-col space-y-1.5 pr-9 text-left', className)} {...props} />;
 }
 
 export function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
@@ -66,7 +66,7 @@ export function DialogTitle({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>) {
     return (
         <DialogPrimitive.Title
-            className={cn('text-lg font-semibold leading-none tracking-tight', className)}
+            className={cn('text-lg font-semibold leading-snug tracking-tight', className)}
             {...props}
         />
     );

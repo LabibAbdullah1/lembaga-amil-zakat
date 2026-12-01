@@ -178,8 +178,8 @@ export default function AuditIndex({
                     </CardHeader>
 
                     <CardContent className="space-y-4">
-                        <form onSubmit={handleFilterSubmit} className="grid gap-3 sm:grid-cols-12">
-                            <div className="sm:col-span-3 space-y-1">
+                        <form onSubmit={handleFilterSubmit} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
+                            <div className="lg:col-span-3 space-y-1">
                                 <Label htmlFor="filter-tabel-audit">Modul Data</Label>
                                 <Select
                                     value={tabelFilter}
@@ -205,7 +205,7 @@ export default function AuditIndex({
                                 </Select>
                             </div>
 
-                            <div className="sm:col-span-3 space-y-1">
+                            <div className="lg:col-span-3 space-y-1">
                                 <Label htmlFor="filter-aksi-audit">Jenis Perubahan</Label>
                                 <Select
                                     value={aksiFilter}
@@ -226,7 +226,7 @@ export default function AuditIndex({
                                 </Select>
                             </div>
 
-                            <div className="sm:col-span-3 space-y-1">
+                            <div className="lg:col-span-2 space-y-1">
                                 <Label htmlFor="dari-tanggal">Dari Tanggal</Label>
                                 <Input
                                     id="dari-tanggal"
@@ -236,7 +236,7 @@ export default function AuditIndex({
                                 />
                             </div>
 
-                            <div className="sm:col-span-3 space-y-">
+                            <div className="lg:col-span-2 space-y-1">
                                 <Label htmlFor="sampai-tanggal">Sampai Tanggal</Label>
                                 <Input
                                     id="sampai-tanggal"
@@ -246,13 +246,14 @@ export default function AuditIndex({
                                 />
                             </div>
 
-                            <div className="sm:col-span-1 flex items-end">
+                            <div className="sm:col-span-2 lg:col-span-2 flex items-end">
                                 <Button
                                     type="submit"
-                                    className="w-full"
+                                    className="w-full min-h-[44px] sm:min-h-[40px]"
                                     aria-label="Terapkan filter log audit"
                                 >
-                                    <Search className="h-4 w-4" aria-hidden="true" />
+                                    <Search className="h-4 w-4 mr-1.5" aria-hidden="true" />
+                                    <span>Cari</span>
                                 </Button>
                             </div>
                         </form>
@@ -268,8 +269,107 @@ export default function AuditIndex({
                             </div>
                         ) : (
                             <>
-                                {/* Kontainer Tabel dengan Batas Tinggi & Scroll Internal agar Halaman Tidak Memanjang */}
-                                <div className="max-h-[540px] overflow-y-auto rounded-lg border">
+                                {/* Kartu Mobile Audit (< 768px) */}
+                                <div className="grid gap-3 md:hidden">
+                                    {daftarLog.map((log) => {
+                                        const lamaObj = parseAuditJson(log.data_lama);
+                                        const baruObj = parseAuditJson(log.data_baru);
+                                        const allKeys = Array.from(
+                                            new Set([
+                                                ...Object.keys(lamaObj),
+                                                ...Object.keys(baruObj),
+                                            ])
+                                        );
+                                        const changedKeys = allKeys.filter(
+                                            (k) => String(lamaObj[k] ?? '') !== String(baruObj[k] ?? '')
+                                        );
+                                        const previewKeys = (
+                                            changedKeys.length > 0 ? changedKeys : allKeys
+                                        ).slice(0, 2);
+
+                                        return (
+                                            <div
+                                                key={`${log.id}-${log.waktu_kejadian}`}
+                                                className="rounded-lg border bg-card p-4 space-y-3"
+                                            >
+                                                <div className="flex items-start justify-between gap-2">
+                                                    <div className="min-w-0">
+                                                        <p className="font-mono text-xs font-bold truncate">
+                                                            {log.nama_tabel} #{log.record_id}
+                                                        </p>
+                                                        <p className="font-mono text-[11px] text-muted-foreground mt-0.5">
+                                                            {log.waktu_kejadian}
+                                                        </p>
+                                                        <p className="text-xs font-medium text-primary truncate mt-0.5">
+                                                            {log.dilakukan_oleh}
+                                                        </p>
+                                                    </div>
+                                                    <Badge variant={getAksiBadgeVariant(log.aksi)} className="shrink-0">
+                                                        {log.aksi}
+                                                    </Badge>
+                                                </div>
+
+                                                {previewKeys.length > 0 && (
+                                                    <div className="space-y-1 text-xs font-mono">
+                                                        {previewKeys.map((key) => {
+                                                            const valLama =
+                                                                lamaObj[key] !== undefined ? String(lamaObj[key]) : null;
+                                                            const valBaru =
+                                                                baruObj[key] !== undefined ? String(baruObj[key]) : null;
+                                                            const changed = valLama !== valBaru;
+                                                            return (
+                                                                <div
+                                                                    key={key}
+                                                                    className="flex flex-wrap items-center gap-1 rounded border bg-muted/30 px-2 py-1 break-all"
+                                                                >
+                                                                    <span className="font-bold text-foreground">{key}:</span>
+                                                                    {valLama !== null && (
+                                                                        <span
+                                                                            className={
+                                                                                changed
+                                                                                    ? 'rounded bg-rose-100 px-1 text-rose-950 line-through dark:bg-rose-950 dark:text-rose-200'
+                                                                                    : 'text-foreground/80'
+                                                                            }
+                                                                        >
+                                                                            {valLama}
+                                                                        </span>
+                                                                    )}
+                                                                    {valLama !== null && valBaru !== null && (
+                                                                        <span className="text-foreground/70 font-bold">-&gt;</span>
+                                                                    )}
+                                                                    {valBaru !== null && (
+                                                                        <span
+                                                                            className={
+                                                                                changed
+                                                                                    ? 'rounded bg-emerald-100 px-1 font-bold text-emerald-950 dark:bg-emerald-950 dark:text-emerald-200'
+                                                                                    : 'text-foreground'
+                                                                            }
+                                                                        >
+                                                                            {valBaru}
+                                                                        </span>
+                                                                    )}
+                                                                </div>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                )}
+
+                                                <Button
+                                                    type="button"
+                                                    variant="outline"
+                                                    className="w-full min-h-[44px]"
+                                                    onClick={() => setSelectedLog(log)}
+                                                >
+                                                    <Eye className="h-4 w-4 mr-1.5" aria-hidden="true" />
+                                                    <span>Lihat rincian</span>
+                                                </Button>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+
+                                {/* Kontainer Tabel Desktop (>= 768px) dengan Batas Tinggi & Scroll Internal */}
+                                <div className="hidden md:block max-h-[540px] overflow-y-auto overflow-x-auto rounded-lg border">
                                     <Table>
                                         <TableHeader className="sticky top-0 z-10 bg-card shadow-2xs">
                                             <TableRow>
@@ -420,11 +520,12 @@ export default function AuditIndex({
                                         {pagination.current_page} / {pagination.last_page})
                                     </span>
 
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex items-center gap-2 w-full sm:w-auto">
                                         <Button
                                             type="button"
                                             variant="outline"
                                             size="sm"
+                                            className="flex-1 sm:flex-none min-h-[44px] sm:min-h-[36px]"
                                             disabled={pagination.current_page <= 1}
                                             onClick={() => applyFilter(pagination.current_page - 1)}
                                         >
@@ -435,6 +536,7 @@ export default function AuditIndex({
                                             type="button"
                                             variant="outline"
                                             size="sm"
+                                            className="flex-1 sm:flex-none min-h-[44px] sm:min-h-[36px]"
                                             disabled={pagination.current_page >= pagination.last_page}
                                             onClick={() => applyFilter(pagination.current_page + 1)}
                                         >

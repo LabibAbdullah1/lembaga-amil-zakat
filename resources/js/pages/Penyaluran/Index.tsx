@@ -153,8 +153,8 @@ export default function PenyaluranIndex({
                                 )}
                             </div>
                         )}
-                        <div className="grid gap-3 sm:grid-cols-12">
-                            <div className="sm:col-span-6">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
+                            <div className="sm:col-span-2 lg:col-span-6">
                                 <Label htmlFor="cari-bkk" className="sr-only">
                                     Cari Nomor BKK atau Program
                                 </Label>
@@ -178,7 +178,7 @@ export default function PenyaluranIndex({
                                 </div>
                             </div>
 
-                            <div className="sm:col-span-4">
+                            <div className="lg:col-span-4">
                                 <Select
                                     value={statusFilter}
                                     onValueChange={(val) => {
@@ -199,7 +199,7 @@ export default function PenyaluranIndex({
                                 </Select>
                             </div>
 
-                            <div className="sm:col-span-2">
+                            <div className="lg:col-span-2">
                                 <Select
                                     value={String(perPage)}
                                     onValueChange={(val) => {
@@ -328,13 +328,13 @@ export default function PenyaluranIndex({
                                             </div>
 
                                             <div className="flex items-center gap-2 pt-1">
-                                                <Button asChild variant="default" size="sm" className="flex-1">
+                                                <Button asChild variant="default" size="sm" className="flex-1 min-h-[44px]">
                                                     <Link href={`/penyaluran/${row.id}`}>
                                                         <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                                                         <span>Kelola & Persetujuan</span>
                                                     </Link>
                                                 </Button>
-                                                <Button asChild variant="outline" size="sm">
+                                                <Button asChild variant="outline" size="sm" className="min-h-[44px]">
                                                     <a
                                                         href={`/penyaluran/${row.id}/pdf`}
                                                         target="_blank"

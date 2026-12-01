@@ -218,10 +218,13 @@ class LaporanController extends Controller
                     frekuensi_setoran,
                     total_donasi_uang,
                     total_donasi_beras_kg,
-                    SUM(total_donasi_uang) OVER (ORDER BY total_donasi_uang DESC, muzaki_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total_uang
+                    SUM(total_donasi_uang) OVER (
+                        ORDER BY total_donasi_uang DESC, total_donasi_beras_kg DESC, nama_lengkap ASC, muzaki_id ASC
+                        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+                    ) AS running_total_uang
                 FROM cte_kontribusi_muzaki
-                ORDER BY peringkat ASC, nama_lengkap ASC
-                LIMIT 50",
+                ORDER BY total_donasi_uang DESC, total_donasi_beras_kg DESC, nama_lengkap ASC, muzaki_id ASC
+                LIMIT 30",
                 $periodeIdBinding
             );
         } catch (Throwable) {

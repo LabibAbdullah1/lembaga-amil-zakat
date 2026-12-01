@@ -368,10 +368,10 @@ export default function AuthenticatedLayout({
                 </aside>
 
                 {/* Konten Utama + Header Bar */}
-                <div className="flex flex-1 flex-col min-w-0 pb-20 md:pb-0">
+                <div className="flex flex-1 flex-col min-w-0 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
                     <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-xs">
-                        <div className="flex h-16 w-full items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-                            <div className="flex items-center gap-3 min-w-0">
+                        <div className="flex h-16 w-full items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6 lg:px-8">
+                            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                                 <img
                                     src="/icons/icon-192x192.png"
                                     alt="Logo Yayasan Istiqamah Rumbai Pesisir"
@@ -392,11 +392,11 @@ export default function AuthenticatedLayout({
                             </div>
 
                             {/* Indikator Periode Ramadhan Aktif & Realisasi Hak Amil */}
-                            <div className="flex items-center gap-2 shrink-0">
+                            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                                 {periodeAktif ? (
                                     <div
                                         title={`Tarif Fitrah: ${formatRupiah(periodeAktif.nominal_fitrah_per_jiwa)} / ${formatBerasKg(periodeAktif.beras_per_jiwa_kg)}`}
-                                        className="flex h-9 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5 text-xs text-foreground"
+                                        className="hidden md:flex h-9 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5 text-xs text-foreground"
                                     >
                                         <CalendarClock className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
                                         <span className="font-medium">
@@ -404,7 +404,7 @@ export default function AuthenticatedLayout({
                                         </span>
                                     </div>
                                 ) : (
-                                    <Badge variant="warning" className="h-9 inline-flex items-center px-2.5 text-xs font-normal">
+                                    <Badge variant="warning" className="hidden md:inline-flex h-9 items-center px-2.5 text-xs font-normal">
                                         Belum Ada Periode Ramadhan Aktif
                                     </Badge>
                                 )}
@@ -414,7 +414,7 @@ export default function AuthenticatedLayout({
                                         <button
                                             type="button"
                                             title="Klik untuk melihat rincian Hak Amil (Maks 12,50%) per Kategori Zakat"
-                                            className="flex h-9 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-xs text-foreground hover:bg-muted/70 transition-colors"
+                                            className="flex h-10 sm:h-9 items-center gap-1.5 rounded-md border border-border bg-card px-2 sm:px-2.5 text-xs text-foreground hover:bg-muted/70 transition-colors"
                                         >
                                             <Scale className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
                                             <span className="text-muted-foreground hidden lg:inline">
@@ -430,11 +430,12 @@ export default function AuthenticatedLayout({
                                                 }
                                                 className="tabular-nums"
                                             >
-                                                {formatPercentage(amilNumeric)} / 12,50%
+                                                {formatPercentage(amilNumeric)}
+                                                <span className="hidden sm:inline"> / 12,50%</span>
                                             </Badge>
                                         </button>
                                     </DropdownMenuTrigger>
-                                    <DropdownMenuContent align="end" className="w-80 p-3 space-y-2.5">
+                                    <DropdownMenuContent align="end" className="w-[min(20rem,calc(100vw-2rem))] p-3 space-y-2.5">
                                         <div>
                                             <p className="text-xs font-medium text-foreground">
                                                 Realisasi Hak Amil per kategori zakat
@@ -491,60 +492,65 @@ export default function AuthenticatedLayout({
                                         type="button"
                                         variant="outline"
                                         size="sm"
+                                        className="hidden md:inline-flex"
                                         onClick={handleInstallPwa}
                                     >
                                         <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-                                        <span className="hidden sm:inline">Pasang aplikasi</span>
+                                        <span className="hidden lg:inline">Pasang aplikasi</span>
                                     </Button>
                                 )}
 
-                                <ThemeToggle className="h-9 w-9" />
+                                <ThemeToggle className="h-10 w-10 sm:h-9 sm:w-9" />
 
-                                <UserGuideDialog
-                                    currentRole={user?.peran ?? 'Admin'}
-                                    triggerVariant="outline"
-                                    triggerLabel="Panduan"
-                                />
+                                <div className="hidden md:block">
+                                    <UserGuideDialog
+                                        currentRole={user?.peran ?? 'Admin'}
+                                        triggerVariant="outline"
+                                        triggerLabel="Panduan"
+                                    />
+                                </div>
 
-                                <DropdownMenu>
-                                    <DropdownMenuTrigger asChild>
-                                        <Button
-                                            type="button"
-                                            variant="outline"
-                                            size="sm"
-                                            className="h-9 gap-2 px-2.5 sm:px-3"
-                                            aria-label="Menu Akun Pengguna"
-                                        >
-                                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
-                                                {(user?.nama_lengkap ?? 'P').charAt(0).toUpperCase()}
-                                            </div>
-                                            <span className="max-w-28 truncate font-medium text-xs sm:text-sm">
-                                                {user?.nama_lengkap ?? 'Panitia'}
-                                            </span>
-                                            <ChevronDown className="h-3 w-3 text-muted-foreground shrink-0" aria-hidden="true" />
-                                        </Button>
-                                    </DropdownMenuTrigger>
-                                    <DropdownMenuContent align="end" className="w-56">
-                                        <DropdownMenuLabel>
-                                            <p className="text-xs font-semibold text-foreground">
-                                                {user?.nama_lengkap}
-                                            </p>
-                                            <p className="font-mono text-[11px] text-muted-foreground">
-                                                {user?.username} ({user?.peran})
-                                            </p>
-                                        </DropdownMenuLabel>
-                                        <DropdownMenuSeparator />
-                                        <DropdownMenuItem onSelect={handleLogout}>
-                                            <LogOut className="h-4 w-4" aria-hidden="true" />
-                                            <span>Keluar Sesi</span>
-                                        </DropdownMenuItem>
-                                    </DropdownMenuContent>
-                                </DropdownMenu>
+                                <div className="hidden md:block">
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button
+                                                type="button"
+                                                variant="outline"
+                                                size="sm"
+                                                className="h-9 gap-2 px-2.5 sm:px-3"
+                                                aria-label="Menu Akun Pengguna"
+                                            >
+                                                <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
+                                                    {(user?.nama_lengkap ?? 'P').charAt(0).toUpperCase()}
+                                                </div>
+                                                <span className="max-w-28 truncate font-medium text-xs sm:text-sm">
+                                                    {user?.nama_lengkap ?? 'Panitia'}
+                                                </span>
+                                                <ChevronDown className="h-3 w-3 text-muted-foreground shrink-0" aria-hidden="true" />
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end" className="w-56">
+                                            <DropdownMenuLabel>
+                                                <p className="text-xs font-semibold text-foreground">
+                                                    {user?.nama_lengkap}
+                                                </p>
+                                                <p className="font-mono text-[11px] text-muted-foreground">
+                                                    {user?.username} ({user?.peran})
+                                                </p>
+                                            </DropdownMenuLabel>
+                                            <DropdownMenuSeparator />
+                                            <DropdownMenuItem onSelect={handleLogout}>
+                                                <LogOut className="h-4 w-4" aria-hidden="true" />
+                                                <span>Keluar Sesi</span>
+                                            </DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </div>
                             </div>
                         </div>
                     </header>
 
-                    <main className="mx-auto flex-1 w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 space-y-8 laz-page-enter">
+                    <main className="mx-auto flex-1 w-full max-w-[1440px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 space-y-6 sm:space-y-8 laz-page-enter">
                         <RdbmsAlert message={errors?.rdbms} />
                         {children}
                     </main>
@@ -554,7 +560,7 @@ export default function AuthenticatedLayout({
             {/* Bottom Navigation Bar Mobile (< 768px) + Sheet Menu Drawer */}
             <nav
                 aria-label="Navigasi Bawah Mobile"
-                className="fixed bottom-0 inset-x-0 z-40 flex h-16 items-center justify-around border-t border-border bg-card px-2 md:hidden"
+                className="fixed bottom-0 inset-x-0 z-40 flex min-h-16 items-center justify-around border-t border-border bg-card/95 backdrop-blur-xs px-2 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] md:hidden"
             >
                 {mobilePrimaryItems.map((item) => {
                     const Icon = item.icon;

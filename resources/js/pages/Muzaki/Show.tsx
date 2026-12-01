@@ -284,7 +284,7 @@ export default function MuzakiShow({
                         </Card>
                     </section>
 
-                    <section className="lg:col-span-7 space-y-6">
+                    <section className="min-w-0 lg:col-span-7 space-y-6">
                         <Card>
                             <CardHeader>
                                 <div className="flex items-center justify-between gap-2">
@@ -317,7 +317,7 @@ export default function MuzakiShow({
                                         </p>
                                     </div>
                                 ) : (
-                                    <div className="max-h-80 overflow-y-auto rounded-lg border">
+                                    <div className="max-h-80 overflow-y-auto overflow-x-auto rounded-lg border">
                                         <Table>
                                             <TableHeader className="sticky top-0 z-10 bg-card shadow-2xs">
                                                 <TableRow>
@@ -372,7 +372,7 @@ export default function MuzakiShow({
                                         Belum ada riwayat setoran zakat untuk Muzaki ini.
                                     </div>
                                 ) : (
-                                    <div className="max-h-96 overflow-y-auto rounded-lg border">
+                                    <div className="max-h-96 overflow-y-auto overflow-x-auto rounded-lg border">
                                         <Table>
                                             <TableHeader className="sticky top-0 z-10 bg-card shadow-2xs">
                                                 <TableRow>

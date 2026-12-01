@@ -404,8 +404,8 @@ export default function MasterPeriode({
                     </DialogHeader>
 
                     <form onSubmit={handleSubmit} className="space-y-4">
-                        <div className="grid grid-cols-2 gap-3">
-                            <div className="space-y-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="tahun_hijriah">Tahun Hijriah</Label>
                                 <Input
                                     id="tahun_hijriah"
@@ -419,7 +419,7 @@ export default function MasterPeriode({
                                 )}
                             </div>
 
-                            <div className="space-y-1.5">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="tahun_masehi">Tahun Masehi</Label>
                                 <Input
                                     id="tahun_masehi"
@@ -436,7 +436,7 @@ export default function MasterPeriode({
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div className="space-y-1.5">
                                 <Label htmlFor="beras_per_jiwa_kg">Beras per Jiwa (Kg)</Label>
                                 <Input

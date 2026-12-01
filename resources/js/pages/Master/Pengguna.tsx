@@ -164,8 +164,8 @@ export default function MasterPengguna({
                     </CardHeader>
 
                     <CardContent className="space-y-4">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                            <div className="relative flex-1 min-w-60 max-w-md">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                            <div className="relative w-full min-w-0 sm:flex-1 sm:max-w-md">
                                 <Search
                                     className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground"
                                     aria-hidden="true"
@@ -193,7 +193,7 @@ export default function MasterPengguna({
                                         setPageUser(1);
                                     }}
                                 >
-                                    <SelectTrigger id="limit-user-select" className="h-9 w-28 text-xs">
+                                    <SelectTrigger id="limit-user-select" className="h-10 sm:h-9 w-28 text-xs">
                                         <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -214,7 +214,7 @@ export default function MasterPengguna({
                             </div>
                         ) : (
                             <>
-                                <div className="hidden md:block max-h-[520px] overflow-y-auto rounded-lg border">
+                                <div className="hidden md:block max-h-[520px] overflow-y-auto overflow-x-auto rounded-lg border">
                                     <Table>
                                         <TableHeader className="sticky top-0 z-10 bg-card shadow-2xs">
                                             <TableRow>
@@ -396,8 +396,8 @@ export default function MasterPengguna({
                             )}
                         </div>
 
-                        <div className="grid grid-cols-2 gap-3">
-                            <div className="space-y-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="username_user">Username</Label>
                                 <Input
                                     id="username_user"
@@ -411,7 +411,7 @@ export default function MasterPengguna({
                                 )}
                             </div>
 
-                            <div className="space-y-1.5">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="peran_select">Peran Sistem (RBAC)</Label>
                                 <Select
                                     value={data.peran}
@@ -431,8 +431,8 @@ export default function MasterPengguna({
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-3">
-                            <div className="space-y-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="email_user">Alamat Email</Label>
                                 <Input
                                     id="email_user"
@@ -447,7 +447,7 @@ export default function MasterPengguna({
                                 )}
                             </div>
 
-                            <div className="space-y-1.5">
+                            <div className="space-y-1.5 min-w-0">
                                 <Label htmlFor="no_hp_user">Nomor HP (Opsional)</Label>
                                 <Input
                                     id="no_hp_user"

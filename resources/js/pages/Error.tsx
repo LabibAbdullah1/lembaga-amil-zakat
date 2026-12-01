@@ -36,6 +36,15 @@ interface ErrorDetail {
 
 export default function ErrorPage({ status = 404, pesan }: ErrorProps) {
     const errorDetails: Record<number, ErrorDetail> = {
+        400: {
+            kode: '400',
+            labelBadge: 'Permintaan Tidak Valid',
+            judul: 'Format Tautan Tidak Dikenali',
+            deskripsi:
+                pesan ||
+                'Alamat URL yang Anda masukkan mengandung karakter atau format yang tidak valid sehingga ditolak oleh sistem keamanan portal SI-LAZ Masjid Istiqamah.',
+            ikon: <ShieldAlert className="h-10 w-10 text-amber-600 dark:text-amber-400" aria-hidden="true" />,
+        },
         404: {
             kode: '404',
             labelBadge: 'Halaman Tidak Ditemukan',
@@ -44,6 +53,15 @@ export default function ErrorPage({ status = 404, pesan }: ErrorProps) {
                 pesan ||
                 'Halaman yang Anda cari mungkin telah dipindahkan, tautan yang diketik keliru, atau alamat web tersebut belum pernah didaftarkan pada portal SI-LAZ Masjid Istiqamah.',
             ikon: <Compass className="h-10 w-10 text-primary" aria-hidden="true" />,
+        },
+        405: {
+            kode: '405',
+            labelBadge: 'Metode Tidak Diizinkan',
+            judul: 'Permintaan Tidak Dapat Diproses',
+            deskripsi:
+                pesan ||
+                'Metode permintaan yang digunakan untuk membuka alamat ini tidak diizinkan. Silakan akses halaman melalui menu navigasi resmi.',
+            ikon: <ShieldAlert className="h-10 w-10 text-amber-600 dark:text-amber-400" aria-hidden="true" />,
         },
         403: {
             kode: '403',
@@ -146,18 +164,19 @@ export default function ErrorPage({ status = 404, pesan }: ErrorProps) {
                         </div>
                     </Link>
 
-                    <div className="flex items-center gap-2 shrink-0">
-                        <ThemeToggle className="h-9 w-9" />
+                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <ThemeToggle className="h-10 w-10 sm:h-9 sm:w-9" />
                         <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex h-9">
                             <Link href="/">
                                 <Home className="h-4 w-4 mr-1.5" aria-hidden="true" />
                                 <span>Beranda Publik</span>
                             </Link>
                         </Button>
-                        <Button asChild size="sm" className="h-9">
+                        <Button asChild size="sm" className="h-10 sm:h-9 px-3">
                             <Link href="/login">
-                                <KeyRound className="h-4 w-4 mr-1.5" aria-hidden="true" />
-                                <span>Masuk Panitia</span>
+                                <KeyRound className="h-4 w-4 sm:mr-1.5" aria-hidden="true" />
+                                <span className="hidden sm:inline">Masuk Panitia</span>
+                                <span className="sm:hidden">Masuk</span>
                             </Link>
                         </Button>
                     </div>
@@ -165,7 +184,7 @@ export default function ErrorPage({ status = 404, pesan }: ErrorProps) {
             </header>
 
             {/* Konten Utama Pesan Error */}
-            <main className="mx-auto flex-1 w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20 flex flex-col justify-center laz-page-enter space-y-12">
+            <main className="mx-auto flex-1 w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-16 lg:py-20 flex flex-col justify-center laz-page-enter space-y-10 sm:space-y-12">
                 <div className="rounded-xl border border-border bg-card p-6 sm:p-10 space-y-8">
                     <div className="flex items-start gap-4 border-b border-border pb-6">
                         <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-border bg-background shrink-0">
@@ -180,7 +199,7 @@ export default function ErrorPage({ status = 404, pesan }: ErrorProps) {
                                     variant={
                                         status === 404
                                             ? 'outline'
-                                            : status === 403 || status === 401
+                                            : status === 400 || status === 401 || status === 403 || status === 405
                                               ? 'warning'
                                               : 'destructive'
                                     }
@@ -198,8 +217,8 @@ export default function ErrorPage({ status = 404, pesan }: ErrorProps) {
                         {currentError.deskripsi}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-3 pt-1">
-                        <Button asChild size="lg">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                        <Button asChild size="lg" className="w-full sm:w-auto min-h-[44px]">
                             <Link href="/">
                                 <Home className="h-4 w-4" aria-hidden="true" />
                                 <span>Kembali ke beranda</span>
@@ -210,6 +229,7 @@ export default function ErrorPage({ status = 404, pesan }: ErrorProps) {
                             type="button"
                             variant="outline"
                             size="lg"
+                            className="w-full sm:w-auto min-h-[44px]"
                             onClick={handleGoBack}
                         >
                             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -221,6 +241,7 @@ export default function ErrorPage({ status = 404, pesan }: ErrorProps) {
                                 type="button"
                                 variant="secondary"
                                 size="lg"
+                                className="w-full sm:w-auto min-h-[44px]"
                                 onClick={handleReload}
                             >
                                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
@@ -229,7 +250,7 @@ export default function ErrorPage({ status = 404, pesan }: ErrorProps) {
                         )}
 
                         {(status === 403 || status === 401) && (
-                            <Button asChild variant="secondary" size="lg">
+                            <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto min-h-[44px]">
                                 <Link href="/login">
                                     <KeyRound className="h-4 w-4" aria-hidden="true" />
                                     <span>Ganti akun</span>

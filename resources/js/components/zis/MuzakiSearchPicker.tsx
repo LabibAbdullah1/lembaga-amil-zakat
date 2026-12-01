@@ -95,7 +95,7 @@ export function MuzakiSearchPicker({
                         setQuery(e.target.value);
                         setOpenList(true);
                     }}
-                    className="pl-9 pr-9"
+                    className="pl-9 pr-12"
                 />
                 {query !== '' && (
                     <button
@@ -105,9 +105,9 @@ export function MuzakiSearchPicker({
                             setQuery('');
                             setOpenList(true);
                         }}
-                        className="absolute right-2.5 top-2.5 inline-flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+                        className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
                     >
-                        <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                 )}
             </div>
@@ -147,7 +147,7 @@ export function MuzakiSearchPicker({
                                         setOpenList(false);
                                     }}
                                     className={cn(
-                                        'flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-xs transition-colors',
+                                        'flex min-h-[44px] w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-xs transition-colors',
                                         isSelected
                                             ? 'bg-accent text-accent-foreground font-semibold'
                                             : 'hover:bg-muted'
@@ -191,12 +191,12 @@ export function MuzakiSearchPicker({
 
             {/* Kartu Muzaki yang Sedang Terpilih */}
             {selectedMuzaki && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-accent/40 px-3 py-2.5 text-xs">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                        <UserCheck className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-                        <div className="min-w-0">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 rounded-lg border bg-accent/40 p-3 text-xs min-w-0">
+                    <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                        <UserCheck className="mt-0.5 h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                        <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-1.5">
-                                <p className="font-bold text-foreground truncate">
+                                <p className="font-bold text-foreground break-words">
                                     Terpilih: {selectedMuzaki.nama_lengkap}
                                 </p>
                                 <Badge
@@ -213,13 +213,13 @@ export function MuzakiSearchPicker({
                                     {selectedMuzaki.jumlah_jiwa} jiwa
                                 </Badge>
                             </div>
-                            <p className="font-mono text-[11px] text-muted-foreground truncate">
+                            <p className="font-mono text-[11px] text-muted-foreground break-all mt-0.5">
                                 NIK: {selectedMuzaki.nik} • {selectedMuzaki.alamat_rt_rw || '-'}
                             </p>
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2 w-full sm:w-auto">
                         <Button
                             type="button"
                             variant="outline"
@@ -228,13 +228,13 @@ export function MuzakiSearchPicker({
                                 setQuery('');
                                 setOpenList(true);
                             }}
-                            className="h-7 px-2 text-[11px]"
+                            className="flex-1 sm:flex-none min-h-[40px] sm:min-h-[32px] px-3 text-xs"
                         >
                             Ganti Muzaki
                         </Button>
-                        <Button asChild variant="ghost" size="sm" className="h-7 px-2 text-[11px]">
+                        <Button asChild variant="ghost" size="sm" className="flex-1 sm:flex-none min-h-[40px] sm:min-h-[32px] px-3 text-xs">
                             <Link href={`/muzaki/${selectedMuzaki.id}`}>
-                                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                                 <span>Detail</span>
                             </Link>
                         </Button>

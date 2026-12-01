@@ -349,25 +349,25 @@ export default function LoketIndex({
 
                 {/* Banner Notifikasi & Tautan Cepat WhatsApp */}
                 {flash?.notif_wa && (
-                    <div className="rounded-xl border border-emerald-600/30 bg-emerald-50/70 dark:bg-emerald-950/30 p-5 space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                            <div className="flex items-center gap-3">
+                    <div className="rounded-xl border border-emerald-600/30 bg-emerald-50/70 dark:bg-emerald-950/30 p-4 sm:p-5 space-y-3">
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
+                            <div className="flex items-center gap-3 min-w-0">
                                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white">
                                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                                 </div>
-                                <div>
-                                    <p className="text-sm font-medium text-foreground">
+                                <div className="min-w-0">
+                                    <p className="text-sm font-medium text-foreground truncate">
                                         Kwitansi {flash.notif_wa.no_kwitansi} tersimpan
                                     </p>
-                                    <p className="text-xs text-muted-foreground">
+                                    <p className="text-xs text-muted-foreground break-words">
                                         {flash.notif_wa.nama_muzaki}{' '}
                                         {flash.notif_wa.hp_muzaki ? `(${flash.notif_wa.hp_muzaki})` : '(tanpa nomor HP)'}
                                     </p>
                                 </div>
                             </div>
-                            <div className="flex flex-wrap items-center gap-2">
+                            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
                                 {flash.notif_wa.wa_url && (
-                                    <Button asChild size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white">
+                                    <Button asChild size="sm" className="min-h-[44px] sm:min-h-[36px] bg-emerald-600 hover:bg-emerald-700 text-white">
                                         <a href={flash.notif_wa.wa_url} target="_blank" rel="noopener noreferrer">
                                             <MessageSquare className="h-4 w-4" aria-hidden="true" />
                                             <span>Buka WhatsApp</span>
@@ -375,7 +375,7 @@ export default function LoketIndex({
                                     </Button>
                                 )}
                                 {flash.notif_wa.id && (
-                                    <Button asChild variant="outline" size="sm">
+                                    <Button asChild variant="outline" size="sm" className="min-h-[44px] sm:min-h-[36px]">
                                         <a href={`/loket/${flash.notif_wa.id}/pdf`} target="_blank" rel="noopener noreferrer">
                                             <FileDown className="h-4 w-4" aria-hidden="true" />
                                             <span>Cetak PDF</span>
@@ -385,17 +385,17 @@ export default function LoketIndex({
                             </div>
                         </div>
                         {flash.notif_wa.wa_status?.message && (
-                            <p className="text-xs text-muted-foreground border-t border-emerald-200/50 dark:border-emerald-900/50 pt-2">
+                            <p className="text-xs text-muted-foreground border-t border-emerald-200/50 dark:border-emerald-900/50 pt-2 break-words">
                                 Status WhatsApp: <span className="text-foreground">{flash.notif_wa.wa_status.message}</span>
                             </p>
                         )}
                     </div>
                 )}
 
-                <div className="grid gap-6 lg:grid-cols-12">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                     {/* Form Entri Cepat Loket */}
-                    <section className="lg:col-span-5">
-                        <Card>
+                    <section className="min-w-0 lg:col-span-5">
+                        <Card className="overflow-hidden">
                             <CardHeader>
                                 <CardTitle className="text-lg">
                                     Catat setoran zakat
@@ -417,8 +417,8 @@ export default function LoketIndex({
                                     </div>
                                 ) : (
                                     <form onSubmit={handleSubmitSetoran} className="space-y-4">
-                                        <div className="grid grid-cols-2 gap-3">
-                                            <div className="space-y-1.5">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div className="space-y-1.5 min-w-0">
                                                 <Label htmlFor="no_kwitansi">Nomor Kwitansi (Otomatis)</Label>
                                                 <Input
                                                     id="no_kwitansi"
@@ -432,15 +432,15 @@ export default function LoketIndex({
                                                 </p>
                                             </div>
 
-                                            <div className="space-y-1.5">
+                                            <div className="space-y-1.5 min-w-0">
                                                 <Label>Periode Aktif</Label>
-                                                <div className="flex h-11 items-center rounded-md border bg-muted/50 px-3 text-xs font-semibold">
+                                                <div className="flex h-11 items-center rounded-md border bg-muted/50 px-3 text-xs font-semibold truncate">
                                                     {periodeAktif.tahun_hijriah} H ({periodeAktif.tahun_masehi})
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <div className="space-y-1.5">
+                                        <div className="space-y-1.5 min-w-0">
                                             <MuzakiSearchPicker
                                                 id="muzaki_search_loket"
                                                 label="Pilih Muzaki / Kepala Keluarga"
@@ -457,7 +457,7 @@ export default function LoketIndex({
                                             )}
                                         </div>
 
-                                        <div className="space-y-1.5">
+                                        <div className="space-y-1.5 min-w-0">
                                             <Label htmlFor="dana_loket_select">
                                                 Kantong Jenis Dana (Sub-Dana Operasional / Leaf)
                                             </Label>
@@ -475,7 +475,7 @@ export default function LoketIndex({
                                                     applySaranKalkulasi(data.jumlah_jiwa, data.metode_bayar, fitrah);
                                                 }}
                                             >
-                                                <SelectTrigger id="dana_loket_select">
+                                                <SelectTrigger id="dana_loket_select" className="w-full min-w-0 [&>span]:truncate">
                                                     <SelectValue placeholder="Pilih kantong dana" />
                                                 </SelectTrigger>
                                                 <SelectContent>
@@ -488,14 +488,14 @@ export default function LoketIndex({
                                             </Select>
                                         </div>
 
-                                        <div className="grid grid-cols-2 gap-3">
-                                            <div className="space-y-1.5">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div className="space-y-1.5 min-w-0">
                                                 <Label htmlFor="metode_bayar_select">Metode Pembayaran</Label>
                                                 <Select
                                                     value={data.metode_bayar}
                                                     onValueChange={(val) => handleSelectMetode(val as MetodeBayar)}
                                                 >
-                                                    <SelectTrigger id="metode_bayar_select">
+                                                    <SelectTrigger id="metode_bayar_select" className="w-full min-w-0">
                                                         <SelectValue />
                                                     </SelectTrigger>
                                                     <SelectContent>
@@ -508,9 +508,9 @@ export default function LoketIndex({
                                                 </Select>
                                             </div>
 
-                                            <div className="space-y-1.5">
+                                            <div className="space-y-1.5 min-w-0">
                                                 <Label htmlFor="jumlah_jiwa_loket">Jumlah Jiwa</Label>
-                                                <div className="flex gap-1.5">
+                                                <div className="flex gap-2">
                                                     <Input
                                                         id="jumlah_jiwa_loket"
                                                         type="number"
@@ -526,11 +526,13 @@ export default function LoketIndex({
                                                                 applySaranKalkulasi(parsed, data.metode_bayar, true);
                                                             }
                                                         }}
+                                                        className="min-w-0 flex-1"
                                                     />
                                                     <Button
                                                         type="button"
                                                         variant="outline"
                                                         size="icon"
+                                                        className="h-11 w-11 shrink-0"
                                                         title="Hitung saran nominal/beras otomatis sesuai tarif periode aktif"
                                                         aria-label="Hitung saran nominal atau beras"
                                                         onClick={() =>
@@ -547,8 +549,8 @@ export default function LoketIndex({
                                             </div>
                                         </div>
 
-                                        <div className="grid grid-cols-2 gap-3">
-                                            <div className="space-y-1.5">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div className="space-y-1.5 min-w-0">
                                                 <Label htmlFor="nominal_loket">Nominal Uang (Rp)</Label>
                                                 <Input
                                                     id="nominal_loket"
@@ -565,7 +567,7 @@ export default function LoketIndex({
                                                 )}
                                             </div>
 
-                                            <div className="space-y-1.5">
+                                            <div className="space-y-1.5 min-w-0">
                                                 <Label htmlFor="beras_loket">Berat Beras (Kg)</Label>
                                                 <Input
                                                     id="beras_loket"
@@ -584,14 +586,14 @@ export default function LoketIndex({
                                             </div>
                                         </div>
 
-                                        <div className="rounded-lg border bg-accent/50 p-3 text-xs space-y-1">
-                                            <div className="flex items-center justify-between">
+                                        <div className="rounded-lg border bg-accent/50 p-3 text-xs space-y-1.5">
+                                            <div className="flex flex-wrap items-center justify-between gap-1">
                                                 <span className="text-muted-foreground">Ringkasan Setoran:</span>
                                                 <span className="font-semibold">
                                                     {Number.parseInt(String(data.jumlah_jiwa), 10) || 1} jiwa
                                                 </span>
                                             </div>
-                                            <div className="flex items-center justify-between">
+                                            <div className="flex flex-wrap items-center justify-between gap-1">
                                                 <span className="text-muted-foreground">Total Uang & Beras:</span>
                                                 <span className="font-bold tabular-nums text-accent-foreground">
                                                     {formatRupiah(data.nominal)} + {formatBerasKg(data.berat_beras_kg)}
@@ -600,19 +602,19 @@ export default function LoketIndex({
                                         </div>
 
                                         <div className="rounded-lg border border-border/80 bg-muted/20 p-3 space-y-1.5">
-                                            <label className="flex items-center gap-2.5 cursor-pointer text-xs font-medium">
+                                            <label className="flex min-h-[40px] items-center gap-2.5 cursor-pointer text-xs font-medium">
                                                 <input
                                                     type="checkbox"
                                                     checked={data.kirim_wa}
                                                     onChange={(e) => setData('kirim_wa', e.target.checked)}
-                                                    className="h-4 w-4 rounded border-border text-emerald-600 focus:ring-emerald-500"
+                                                    className="h-4 w-4 shrink-0 rounded border-border text-emerald-600 focus:ring-emerald-500"
                                                 />
-                                                <span className="flex items-center gap-1.5 font-semibold text-foreground">
-                                                    <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                                                    Kirim Tanda Terima via WhatsApp ke Muzaki
+                                                <span className="flex items-center gap-1.5 font-semibold text-foreground leading-snug">
+                                                    <MessageSquare className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                                                    <span>Kirim Tanda Terima via WhatsApp ke Muzaki</span>
                                                 </span>
                                             </label>
-                                            <p className="text-[11px] text-muted-foreground pl-6">
+                                            <p className="text-[11px] text-muted-foreground pl-6 leading-relaxed">
                                                 {selectedMuzaki?.no_hp
                                                     ? `Nomor HP Muzaki: ${selectedMuzaki.no_hp} (Format doa syar'i & link unduh PDF resmi).`
                                                     : 'Muzaki belum memiliki nomor HP. Masukkan nomor HP di data Muzaki untuk pengiriman via WA.'}
@@ -621,7 +623,7 @@ export default function LoketIndex({
 
                                         <Button
                                             type="submit"
-                                            className="w-full"
+                                            className="w-full min-h-[44px]"
                                             disabled={processing || !isOnline || daftarMuzaki.length === 0}
                                         >
                                             <HandCoins className="h-4 w-4" aria-hidden="true" />
@@ -640,8 +642,8 @@ export default function LoketIndex({
                     </section>
 
                     {/* Riwayat Kwitansi Penghimpunan + Cetak PDF + Void */}
-                    <section className="lg:col-span-7">
-                        <Card>
+                    <section className="min-w-0 lg:col-span-7">
+                        <Card className="overflow-hidden">
                             <CardHeader>
                                 <CardTitle className="text-lg">
                                     Riwayat kwitansi ({pagination?.total ?? 0})
@@ -652,8 +654,8 @@ export default function LoketIndex({
                             </CardHeader>
 
                             <CardContent className="space-y-4">
-                                <div className="grid gap-3 sm:grid-cols-12">
-                                    <div className="sm:col-span-6">
+                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
+                                    <div className="sm:col-span-2 lg:col-span-6">
                                         <Label htmlFor="cari-kwitansi" className="sr-only">
                                             Cari nomor kwitansi atau nama muzaki
                                         </Label>
@@ -677,7 +679,7 @@ export default function LoketIndex({
                                         </div>
                                     </div>
 
-                                    <div className="sm:col-span-4">
+                                    <div className="lg:col-span-4">
                                         <Select
                                             value={statusFilter}
                                             onValueChange={(val) => {
@@ -706,7 +708,7 @@ export default function LoketIndex({
                                         </Select>
                                     </div>
 
-                                    <div className="sm:col-span-2">
+                                    <div className="lg:col-span-2">
                                         <Select
                                             value={String(perPageLimit)}
                                             onValueChange={(val) => {
@@ -748,7 +750,7 @@ export default function LoketIndex({
                                     </div>
                                 ) : (
                                     <>
-                                        <div className="hidden md:block max-h-[540px] overflow-y-auto rounded-lg border">
+                                        <div className="hidden md:block max-h-[540px] overflow-y-auto overflow-x-auto rounded-lg border">
                                             <Table>
                                                 <TableHeader className="sticky top-0 z-10 bg-card shadow-2xs">
                                                     <TableRow>
@@ -857,14 +859,14 @@ export default function LoketIndex({
                                             {riwayatKwitansi.map((row) => (
                                                 <div
                                                     key={row.id}
-                                                    className="rounded-lg border bg-card p-4 space-y-2.5"
+                                                    className="rounded-lg border bg-card p-4 space-y-3 min-w-0"
                                                 >
                                                     <div className="flex items-start justify-between gap-2">
-                                                        <div>
-                                                            <p className="font-mono text-xs font-bold">
+                                                        <div className="min-w-0 flex-1">
+                                                            <p className="font-mono text-xs font-bold truncate">
                                                                 {row.no_kwitansi}
                                                             </p>
-                                                            <p className="text-sm font-bold">{row.nama_muzaki}</p>
+                                                            <p className="text-sm font-bold truncate">{row.nama_muzaki}</p>
                                                             <p className="text-xs text-muted-foreground">
                                                                 {formatTanggalIndonesia(row.tanggal_transaksi)} • {row.metode_bayar}
                                                             </p>
@@ -875,32 +877,33 @@ export default function LoketIndex({
                                                                     ? 'success'
                                                                     : 'destructive'
                                                             }
+                                                            className="shrink-0"
                                                         >
                                                             {row.status_transaksi}
                                                         </Badge>
                                                     </div>
 
-                                                    <div className="flex items-center justify-between rounded bg-muted/40 p-2 text-xs">
-                                                        <span>{row.nama_dana ?? 'Setoran ZIS'}</span>
-                                                        <span className="font-bold tabular-nums">
+                                                    <div className="flex flex-wrap items-center justify-between gap-1.5 rounded bg-muted/40 p-2.5 text-xs">
+                                                        <span className="text-muted-foreground">{row.nama_dana ?? 'Setoran ZIS'}</span>
+                                                        <span className="font-bold tabular-nums text-foreground">
                                                             {formatRupiah(row.total_nominal)} / {formatBerasKg(row.total_beras_kg)}
                                                         </span>
                                                     </div>
 
                                                     {row.status_transaksi === 'Dibatalkan' && row.alasan_batal && (
-                                                        <p className="text-xs text-destructive font-medium">
+                                                        <p className="text-xs text-destructive font-medium break-words">
                                                             Alasan Void: {row.alasan_batal}
                                                         </p>
                                                     )}
 
-                                                    <div className="flex flex-wrap items-center gap-2 pt-1">
-                                                        <Button asChild variant="outline" size="sm" className="flex-1">
+                                                    <div className="grid grid-cols-2 gap-2 pt-1">
+                                                        <Button asChild variant="outline" size="sm" className="min-h-[44px] w-full">
                                                             <a
                                                                 href={`/loket/${row.id}/pdf`}
                                                                 target="_blank"
                                                                 rel="noreferrer"
                                                             >
-                                                                <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                                                                <FileDown className="h-4 w-4" aria-hidden="true" />
                                                                 <span>Unduh PDF</span>
                                                             </a>
                                                         </Button>
@@ -909,14 +912,14 @@ export default function LoketIndex({
                                                                 asChild
                                                                 variant="outline"
                                                                 size="sm"
-                                                                className="flex-1 text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 border-emerald-600/30 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+                                                                className="min-h-[44px] w-full text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 border-emerald-600/30 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
                                                             >
                                                                 <a
                                                                     href={row.wa_url}
                                                                     target="_blank"
                                                                     rel="noopener noreferrer"
                                                                 >
-                                                                    <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                                                                    <MessageSquare className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                                                                     <span>WhatsApp</span>
                                                                 </a>
                                                             </Button>
@@ -926,14 +929,14 @@ export default function LoketIndex({
                                                                 type="button"
                                                                 variant="destructive"
                                                                 size="sm"
-                                                                className="flex-1"
+                                                                className={`min-h-[44px] w-full ${row.wa_url ? 'col-span-2' : ''}`}
                                                                 disabled={!isOnline}
                                                                 onClick={() => {
                                                                     voidForm.reset();
                                                                     setVoidTarget(row);
                                                                 }}
                                                             >
-                                                                <Ban className="h-3.5 w-3.5" aria-hidden="true" />
+                                                                <Ban className="h-4 w-4" aria-hidden="true" />
                                                                 <span>Batalkan (Void)</span>
                                                             </Button>
                                                         )}
@@ -943,15 +946,16 @@ export default function LoketIndex({
                                         </div>
 
                                         {pagination && pagination.last_page > 1 && (
-                                            <div className="flex items-center justify-between pt-2 text-xs">
+                                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 text-xs">
                                                 <span className="text-muted-foreground tabular-nums">
                                                     Halaman {pagination.current_page} dari {pagination.last_page}
                                                 </span>
-                                                <div className="flex items-center gap-2">
+                                                <div className="flex items-center gap-2 w-full sm:w-auto">
                                                     <Button
                                                         type="button"
                                                         variant="outline"
                                                         size="sm"
+                                                        className="flex-1 sm:flex-none min-h-[44px] sm:min-h-[36px]"
                                                         disabled={pagination.current_page <= 1}
                                                         onClick={() =>
                                                             handlePageChange(pagination.current_page - 1)
@@ -964,6 +968,7 @@ export default function LoketIndex({
                                                         type="button"
                                                         variant="outline"
                                                         size="sm"
+                                                        className="flex-1 sm:flex-none min-h-[44px] sm:min-h-[36px]"
                                                         disabled={pagination.current_page >= pagination.last_page}
                                                         onClick={() =>
                                                             handlePageChange(pagination.current_page + 1)
