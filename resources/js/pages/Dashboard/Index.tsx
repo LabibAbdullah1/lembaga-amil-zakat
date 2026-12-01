@@ -1,13 +1,8 @@
 import * as React from 'react';
 import { Head, router } from '@inertiajs/react';
 import {
-    CalendarClock,
-    Database,
     RefreshCw,
-    Scale,
     Search,
-    ShieldCheck,
-    Users,
     Wallet,
     Wheat,
 } from 'lucide-react';
@@ -135,149 +130,143 @@ export default function DashboardIndex({
 
     return (
         <AuthenticatedLayout
-            title="Beranda Saldo & Ringkasan Operasional ZIS"
-            subtitle="Ringkasan posisi saldo dana umat, penghimpunan zakat fitrah, dan penyaluran 8 golongan asnaf"
+            title="Beranda Saldo ZIS"
+            subtitle="Posisi saldo kas, penghimpunan zakat fitrah, dan penyaluran delapan golongan Asnaf"
         >
-            <Head title="Beranda Saldo & Periode Aktif" />
+            <Head title="Beranda Saldo" />
 
-            <div className="space-y-6">
+            <div className="space-y-8">
                 <RdbmsAlert message={rdbmsError} />
 
                 {/* Panel Ringkasan Periode Ramadhan Aktif & Batas Hak Amil */}
-                <section className="grid gap-4 lg:grid-cols-12 laz-stagger-1">
-                    <Card className="lg:col-span-7 laz-card-lift">
-                        <CardHeader className="pb-3">
+                <section className="grid gap-6 lg:grid-cols-12 laz-stagger-1">
+                    <Card className="lg:col-span-7">
+                        <CardHeader className="pb-4">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div className="flex items-center gap-2">
-                                    <CalendarClock className="h-5 w-5 text-primary" aria-hidden="true" />
-                                    <CardTitle className="text-base">
-                                        Status Periode Ramadhan Aktif
-                                    </CardTitle>
-                                </div>
+                                <CardTitle className="text-lg">
+                                    Periode Ramadhan aktif
+                                </CardTitle>
                                 {periodeAktif ? (
                                     <Badge variant="success">
                                         {periodeAktif.tahun_hijriah} H / {periodeAktif.tahun_masehi} M
                                     </Badge>
                                 ) : (
-                                    <Badge variant="warning">Tidak Ada Periode Aktif</Badge>
+                                    <Badge variant="warning">Belum ada periode aktif</Badge>
                                 )}
                             </div>
                             <CardDescription>
-                                Parameter konversi Zakat Fitrah dan akumulasi transaksi sah pada periode berjalan.
+                                Ketetapan zakat fitrah dan ringkasan transaksi periode berjalan
                             </CardDescription>
                         </CardHeader>
-                        <CardContent className="space-y-4">
+                        <CardContent className="space-y-5">
                             {periodeAktif ? (
                                 <>
-                                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                                        <div className="rounded-lg border bg-muted/30 p-3">
-                                            <p className="text-xs text-muted-foreground">Takaran Beras / Jiwa</p>
-                                            <p className="mt-1 text-sm font-bold tabular-nums">
+                                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                                        <div className="rounded-lg border border-border bg-background p-4 space-y-1">
+                                            <p className="text-xs text-muted-foreground">Takaran beras</p>
+                                            <p className="font-mono text-sm font-medium tabular-nums text-foreground">
                                                 {formatBerasKg(periodeAktif.beras_per_jiwa_kg)}
                                             </p>
                                         </div>
-                                        <div className="rounded-lg border bg-muted/30 p-3">
-                                            <p className="text-xs text-muted-foreground">Tarif Fitrah / Jiwa</p>
-                                            <p className="mt-1 text-sm font-bold tabular-nums">
+                                        <div className="rounded-lg border border-border bg-background p-4 space-y-1">
+                                            <p className="text-xs text-muted-foreground">Tarif fitrah</p>
+                                            <p className="font-mono text-sm font-medium tabular-nums text-foreground">
                                                 {formatRupiah(periodeAktif.nominal_fitrah_per_jiwa)}
                                             </p>
                                         </div>
-                                        <div className="rounded-lg border bg-muted/30 p-3">
-                                            <p className="text-xs text-muted-foreground">Kwitansi Sah</p>
-                                            <p className="mt-1 text-sm font-bold tabular-nums">
-                                                {ringkasanPeriode.jumlah_kwitansi_sah} transaksi
+                                        <div className="rounded-lg border border-border bg-background p-4 space-y-1">
+                                            <p className="text-xs text-muted-foreground">Kwitansi sah</p>
+                                            <p className="font-mono text-sm font-medium tabular-nums text-foreground">
+                                                {ringkasanPeriode.jumlah_kwitansi_sah}
                                             </p>
                                         </div>
-                                        <div className="rounded-lg border bg-muted/30 p-3">
-                                            <p className="text-xs text-muted-foreground">BKK Disalurkan</p>
-                                            <p className="mt-1 text-sm font-bold tabular-nums">
-                                                {ringkasanPeriode.jumlah_bkk_disalurkan} dokumen
+                                        <div className="rounded-lg border border-border bg-background p-4 space-y-1">
+                                            <p className="text-xs text-muted-foreground">BKK tersalurkan</p>
+                                            <p className="font-mono text-sm font-medium tabular-nums text-foreground">
+                                                {ringkasanPeriode.jumlah_bkk_disalurkan}
                                             </p>
                                         </div>
                                     </div>
 
                                     <Separator />
 
-                                    <div className="grid gap-3 sm:grid-cols-2">
-                                        <div className="rounded-lg border p-3.5 space-y-1">
-                                            <p className="text-xs font-medium text-muted-foreground">
-                                                Total Penghimpunan Sah (Periode Ini)
+                                    <div className="grid gap-4 sm:grid-cols-2">
+                                        <div className="rounded-lg border border-border p-4 space-y-1.5">
+                                            <p className="text-xs text-muted-foreground">
+                                                Penghimpunan periode ini
                                             </p>
-                                            <p className="text-base font-bold tabular-nums text-primary">
+                                            <p className="font-mono text-xl font-medium tabular-nums text-primary">
                                                 {formatRupiah(ringkasanPeriode.total_penghimpunan_uang)}
                                             </p>
                                             <p className="text-xs text-muted-foreground tabular-nums">
-                                                Beras Fitrah: {formatBerasKg(ringkasanPeriode.total_penghimpunan_beras_kg)}
+                                                Beras: {formatBerasKg(ringkasanPeriode.total_penghimpunan_beras_kg)}
                                             </p>
                                         </div>
-                                        <div className="rounded-lg border p-3.5 space-y-1">
-                                            <p className="text-xs font-medium text-muted-foreground">
-                                                Total Penyaluran Final (Disalurkan)
+                                        <div className="rounded-lg border border-border p-4 space-y-1.5">
+                                            <p className="text-xs text-muted-foreground">
+                                                Penyaluran terealisasi
                                             </p>
-                                            <p className="text-base font-bold tabular-nums text-foreground">
+                                            <p className="font-mono text-xl font-medium tabular-nums text-foreground">
                                                 {formatRupiah(ringkasanPeriode.total_penyaluran_uang)}
                                             </p>
                                             <p className="text-xs text-muted-foreground tabular-nums">
-                                                Beras Disalurkan: {formatBerasKg(ringkasanPeriode.total_penyaluran_beras_kg)}
+                                                Beras: {formatBerasKg(ringkasanPeriode.total_penyaluran_beras_kg)}
                                             </p>
                                         </div>
                                     </div>
                                 </>
                             ) : (
                                 <div className="rounded-lg border border-dashed p-6 text-center space-y-2">
-                                    <p className="text-sm font-semibold">
-                                        Belum Ada Periode Ramadhan Aktif
+                                    <p className="text-sm font-medium">
+                                        Belum ada periode Ramadhan aktif
                                     </p>
                                     <p className="text-xs text-muted-foreground">
-                                        Aktifkan satu periode Ramadhan pada menu Master Periode agar perhitungan zakat fitrah dan persentase hak amil berjalan.
+                                        Aktifkan satu periode pada menu Periode Ramadhan untuk memulai pencatatan fitrah.
                                     </p>
                                 </div>
                             )}
                         </CardContent>
                     </Card>
 
-                    <Card className="lg:col-span-5 laz-card-lift">
-                        <CardHeader className="pb-3">
+                    <Card className="lg:col-span-5">
+                        <CardHeader className="pb-4">
                             <div className="flex items-center justify-between gap-2">
-                                <div className="flex items-center gap-2">
-                                    <Scale className="h-5 w-5 text-primary" aria-hidden="true" />
-                                    <CardTitle className="text-base">
-                                        Pengawasan Hak Amil per Kategori Zakat
-                                    </CardTitle>
-                                </div>
-                                <Badge variant="outline">Maks 12,50% / Kategori</Badge>
+                                <CardTitle className="text-lg">
+                                    Pengawasan Hak Amil
+                                </CardTitle>
+                                <span className="font-mono text-xs text-muted-foreground">Maks 12,50%</span>
                             </div>
                             <CardDescription>
-                                Pembagian Hak Amil (ASN-03) dihitung dan dibatasi maksimal 12,50% secara terpisah pada masing-masing kategori dana zakat.
+                                Batas bagian amil dihitung terpisah pada tiap kategori dana zakat
                             </CardDescription>
                         </CardHeader>
-                        <CardContent className="space-y-4">
+                        <CardContent className="space-y-5">
                             {hakAmilPerKategori.length === 0 ? (
-                                <div className="rounded-lg border p-4 space-y-2.5">
+                                <div className="rounded-lg border border-border p-4 space-y-2">
                                     <div className="flex items-center justify-between text-xs">
-                                        <span className="font-semibold">Realisasi Hak Amil (Per Kategori Zakat)</span>
-                                        <span className="font-bold tabular-nums">
-                                            {formatPercentage(amilNumeric)} / Maks 12,50%
+                                        <span className="font-medium">Realisasi Hak Amil</span>
+                                        <span className="font-mono tabular-nums">
+                                            {formatPercentage(amilNumeric)} / 12,50%
                                         </span>
                                     </div>
-                                    <p className="text-[11px] text-muted-foreground">
-                                        Belum ada data penghimpunan kategori zakat pada periode aktif.
+                                    <p className="text-xs text-muted-foreground">
+                                        Belum ada data penghimpunan pada periode aktif.
                                     </p>
                                 </div>
                             ) : (
-                                <div className="space-y-2.5">
+                                <div className="space-y-3">
                                     {hakAmilPerKategori.map((kat) => {
                                         const p = Number(kat.persentase_amil) || 0;
                                         return (
                                             <div
                                                 key={kat.jenis_dana_id}
-                                                className="rounded-lg border bg-muted/20 p-3 space-y-2"
+                                                className="rounded-lg border border-border bg-background p-3.5 space-y-2"
                                             >
                                                 <div className="flex items-center justify-between gap-2 text-xs">
-                                                    <span className="font-semibold truncate">
-                                                        [{kat.kode_dana}] {kat.nama_dana}
+                                                    <span className="font-medium truncate">
+                                                        {kat.nama_dana}
                                                     </span>
-                                                    <span className="font-bold tabular-nums shrink-0">
+                                                    <span className="font-mono tabular-nums shrink-0">
                                                         {formatPercentage(p)} / 12,50%
                                                     </span>
                                                 </div>
@@ -287,25 +276,25 @@ export default function DashboardIndex({
                                                     aria-valuemin={0}
                                                     aria-valuemax={100}
                                                     aria-label={`Persentase hak amil ${kat.nama_dana}`}
-                                                    className="h-2 w-full overflow-hidden rounded-full bg-muted"
+                                                    className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
                                                 >
                                                     <div
                                                         className={
                                                             p >= 12.5
-                                                                ? 'h-full bg-destructive transition-all'
+                                                                ? 'h-full bg-destructive transition-[width] duration-300'
                                                                 : p >= 10
-                                                                  ? 'h-full bg-amber-600 transition-all'
-                                                                  : 'h-full bg-primary transition-all'
+                                                                  ? 'h-full bg-amber-600 transition-[width] duration-300'
+                                                                  : 'h-full bg-primary transition-[width] duration-300'
                                                         }
                                                         style={{
                                                             width: `${Math.min(100, (p / 12.5) * 100)}%`,
                                                         }}
                                                     />
                                                 </div>
-                                                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground tabular-nums">
+                                                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground tabular-nums">
                                                     <span>Terpakai: {formatRupiah(kat.total_amil_rupiah)}</span>
                                                     <span>
-                                                        Sisa Kuota 12,5%: <strong className="text-foreground">{formatRupiah(kat.sisa_kuota_rupiah)}</strong>
+                                                        Sisa: <span className="text-foreground font-medium">{formatRupiah(kat.sisa_kuota_rupiah)}</span>
                                                     </span>
                                                 </div>
                                             </div>
@@ -314,23 +303,17 @@ export default function DashboardIndex({
                                 </div>
                             )}
 
-                            <div className="grid grid-cols-2 gap-3">
-                                <div className="rounded-lg border p-3 space-y-1">
-                                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                                        <ShieldCheck className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                                        <span>Mustahik Layak (&le;365h)</span>
-                                    </div>
-                                    <p className="text-lg font-bold tabular-nums">
-                                        {ringkasanPeriode.jumlah_mustahik_layak} jiwa
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="rounded-lg border border-border p-4 space-y-1">
+                                    <p className="text-xs text-muted-foreground">Mustahik layak</p>
+                                    <p className="font-mono text-xl font-medium tabular-nums">
+                                        {ringkasanPeriode.jumlah_mustahik_layak} KK
                                     </p>
                                 </div>
-                                <div className="rounded-lg border p-3 space-y-1">
-                                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                                        <Users className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-                                        <span>Menunggu Survei</span>
-                                    </div>
-                                    <p className="text-lg font-bold tabular-nums">
-                                        {ringkasanPeriode.jumlah_mustahik_menunggu} jiwa
+                                <div className="rounded-lg border border-border p-4 space-y-1">
+                                    <p className="text-xs text-muted-foreground">Menunggu survei</p>
+                                    <p className="font-mono text-xl font-medium tabular-nums">
+                                        {ringkasanPeriode.jumlah_mustahik_menunggu} KK
                                     </p>
                                 </div>
                             </div>
@@ -338,19 +321,16 @@ export default function DashboardIndex({
                     </Card>
                 </section>
 
-                {/* Tabs: Daftar Saldo Kantong Dana (v_saldo_jenis_dana) & Rekap 8 Asnaf (v_rekap_penyaluran_asnaf) */}
+                {/* Tabs: Daftar Saldo Kantong Dana & Rekap 8 Asnaf */}
                 <Card className="laz-stagger-2">
                     <CardHeader className="space-y-3">
                         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                            <div>
-                                <div className="flex items-center gap-2">
-                                    <Database className="h-5 w-5 text-primary" aria-hidden="true" />
-                                    <CardTitle className="text-lg">
-                                        Posisi Saldo Kantong Dana & Rekap Penyaluran Asnaf
-                                    </CardTitle>
-                                </div>
+                            <div className="space-y-1">
+                                <CardTitle className="text-xl">
+                                    Saldo kantong dana dan rekap Asnaf
+                                </CardTitle>
                                 <CardDescription>
-                                    Rincian saldo uang dan beras tersedia per kantong dana beserta akumulasi penyaluran 8 golongan asnaf.
+                                    Posisi saldo uang dan beras tersedia serta realisasi penyaluran delapan golongan
                                 </CardDescription>
                             </div>
 
@@ -365,7 +345,7 @@ export default function DashboardIndex({
                                     className={isRefreshing ? 'h-4 w-4 animate-spin' : 'h-4 w-4'}
                                     aria-hidden="true"
                                 />
-                                <span>{isRefreshing ? 'Memuat Ulang...' : 'Segarkan Saldo'}</span>
+                                <span>{isRefreshing ? 'Memuat...' : 'Segarkan saldo'}</span>
                             </Button>
                         </div>
                     </CardHeader>

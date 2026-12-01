@@ -1,11 +1,10 @@
 import * as React from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft, Eye, EyeOff, KeyRound, Lock, ShieldCheck, Smartphone } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, KeyRound, Lock, Smartphone } from 'lucide-react';
 import { OfflineBanner } from '@/components/layout/OfflineBanner';
 import { RdbmsAlert } from '@/components/zis/RdbmsAlert';
 import { UserGuideDialog } from '@/components/zis/UserGuideDialog';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,14 +16,6 @@ interface BeforeInstallPromptEvent extends Event {
     prompt: () => Promise<void>;
     userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
-
-const ROLE_LABELS: Record<string, string> = {
-    Admin: 'Administrator DKM',
-    Amil_Penerima: 'Kasir Loket ZIS',
-    Verifikator: 'Tim Survei Mustahik',
-    Staf_Penyaluran: 'Staf Program & BKK',
-    Ketua_DKM: 'Ketua DKM / Penyetuju',
-};
 
 export default function Login() {
     const [installPrompt, setInstallPrompt] = React.useState<BeforeInstallPromptEvent | null>(null);
@@ -143,51 +134,37 @@ export default function Login() {
                 </div>
             </header>
 
-            <main className="mx-auto flex flex-1 w-full max-w-7xl items-center justify-center px-4 py-10 sm:px-6 laz-page-enter">
-                <div className="grid w-full gap-10 lg:grid-cols-12 lg:items-center">
+            <main className="mx-auto flex flex-1 w-full max-w-7xl items-center justify-center px-4 py-12 sm:px-6 laz-page-enter">
+                <div className="grid w-full gap-12 lg:grid-cols-12 lg:items-center">
                     <section className="lg:col-span-6 space-y-6">
-                        <div className="space-y-3">
-                            <Badge variant="success">Portal Operasional Resmi</Badge>
-                            <h1 className="font-serif text-3xl font-medium leading-[1.15] tracking-[-0.015em] sm:text-4xl">
-                                Pengelolaan Zakat Fitrah, Zakat Mal, Infak, dan Wakaf Masjid
+                        <div className="space-y-4 max-w-xl">
+                            <p className="text-sm font-medium text-primary">
+                                Portal panitia zakat
+                            </p>
+                            <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-medium leading-[1.12] tracking-[-0.02em] text-foreground">
+                                Pengelolaan zakat Masjid Istiqamah Rumbai
                             </h1>
-                            <p className="text-sm text-muted-foreground leading-relaxed sm:text-base">
-                                Sistem pelayanan terpadu untuk pencatatan penerimaan loket zakat, verifikasi kelayakan mustahik 8 asnaf, serta persetujuan penyaluran dana secara amanah dan akuntabel.
+                            <p className="text-base text-muted-foreground leading-[1.65]">
+                                Pencatatan penerimaan di loket, verifikasi penerima manfaat, dan persetujuan penyaluran dana zakat.
                             </p>
                         </div>
 
-                        <div className="rounded-xl border bg-card p-5 shadow-2xs space-y-3">
-                            <div className="flex items-center gap-2 text-sm font-semibold">
-                                <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />
-                                <span>Akses Terotorisasi Pengurus & Panitia</span>
-                            </div>
-                            <div className="flex flex-wrap gap-2">
-                                {Object.values(ROLE_LABELS).map((label) => (
-                                    <Badge key={label} variant="secondary">
-                                        {label}
-                                    </Badge>
-                                ))}
-                            </div>
-                            <p className="text-xs text-muted-foreground">
-                                Dilengkapi perlindungan anti-brute-force otomatis. Akun akan dikunci sementara selama 15 menit setelah 5 kali percobaan kata sandi gagal berturut-turut.
-                            </p>
-                        </div>
+                        <p className="max-w-md border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">
+                            Akses khusus pengurus DKM, kasir loket, tim survei, dan staf penyaluran. Hubungi admin sekretariat bila lupa kata sandi.
+                        </p>
                     </section>
 
                     <section className="lg:col-span-6">
-                        <Card className="mx-auto w-full max-w-lg shadow-sm">
-                            <CardHeader className="space-y-1">
-                                <div className="flex items-center justify-between">
-                                    <CardTitle className="text-xl">Masuk Akun Panitia</CardTitle>
-                                    <Lock className="h-4 w-4 text-primary" aria-hidden="true" />
-                                </div>
+                        <Card className="mx-auto w-full max-w-lg">
+                            <CardHeader className="space-y-1.5">
+                                <CardTitle className="text-2xl">Masuk akun panitia</CardTitle>
                                 <CardDescription>
-                                    Gunakan username atau email resmi yang terdaftar di sekretariat DKM.
+                                    Gunakan username atau email terdaftar di sekretariat DKM
                                 </CardDescription>
                             </CardHeader>
 
                             <form onSubmit={handleSubmit} noValidate>
-                                <CardContent className="space-y-4">
+                                <CardContent className="space-y-5">
                                     <RdbmsAlert message={errors.rdbms} />
 
                                     {lockoutRemaining > 0 && (
@@ -309,10 +286,10 @@ export default function Login() {
                 </div>
             </main>
 
-            <footer className="border-t bg-card py-4">
+            <footer className="border-t border-border bg-card py-4">
                 <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-muted-foreground sm:flex-row sm:px-6">
-                    <span>Lembaga Amil Zakat (LAZ) & Panitia Zakat Fitrah Masjid</span>
-                    <span>Akses Terlindungi Enkripsi & Pembatasan Percobaan Login</span>
+                    <span>LAZ Masjid Istiqamah, Rumbai</span>
+                    <span>Portal operasional panitia</span>
                 </div>
             </footer>
         </div>

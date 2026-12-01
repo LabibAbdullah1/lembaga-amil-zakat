@@ -62,7 +62,6 @@ import {
     BookOpen,
     Building2,
     Calculator,
-    CalendarClock,
     Camera,
     CheckCircle2,
     ChevronDown,
@@ -71,26 +70,19 @@ import {
     Clock,
     Database,
     Expand,
-    Eye,
     HandCoins,
     Images,
     KeyRound,
     LayoutDashboard,
     Mail,
     MapPin,
-    Megaphone,
     Menu,
     Minus,
     Phone,
     Plus,
     RefreshCw,
     Search,
-    ShieldCheck,
     Smartphone,
-    Users,
-    Wallet,
-    Wheat,
-    X,
 } from 'lucide-react';
 import * as React from 'react';
 
@@ -127,51 +119,51 @@ const GALERI_KATEGORI_FILTERS = [
 ] as const;
 
 const ASNAF_DESCRIPTIONS: Record<string, string> = {
-    'ASN-01': 'Fakir: Warga yang tidak memiliki harta maupun tenaga untuk memenuhi kebutuhan pokok.',
-    'ASN-02': 'Miskin: Warga yang memiliki penghasilan namun belum mencukupi kebutuhan dasar keluarga.',
-    'ASN-03': 'Amil: Pengurus dan panitia pengelola zakat, dibatasi syariat maksimal 12,50% per kategori.',
-    'ASN-04': 'Mualaf: Saudara baru yang membutuhkan penguatan iman dan dukungan sosial.',
-    'ASN-05': 'Riqab: Pembebasan dari belenggu penindasan atau perbudakan.',
-    'ASN-06': 'Gharimin: Warga yang terlilit utang demi memenuhi kebutuhan hidup yang halal.',
-    'ASN-07': 'Fisabilillah: Pejuang dakwah, pendidikan keislaman, dan kemaslahatan umat.',
-    'ASN-08': 'Ibnu Sabil: Musafir yang kehabisan bekal dalam perjalanan ketaatan.',
+    'ASN-01': 'Warga yang tidak memiliki harta maupun penghasilan untuk kebutuhan pokok.',
+    'ASN-02': 'Warga berpenghasilan rendah yang belum mencukupi kebutuhan dasar keluarga.',
+    'ASN-03': 'Pengurus dan panitia zakat, dibatasi syariat paling tinggi 12,50% per kategori.',
+    'ASN-04': 'Saudara baru yang membutuhkan pendampingan dan dukungan sosial.',
+    'ASN-05': 'Pembebasan dari belenggu penindasan atau jeratan yang membatasi kebebasan.',
+    'ASN-06': 'Warga yang terlilit utang untuk memenuhi kebutuhan hidup yang halal.',
+    'ASN-07': 'Kegiatan dakwah, pendidikan Islam, dan kemaslahatan umat.',
+    'ASN-08': 'Musafir yang kehabisan bekal dalam perjalanan yang baik.',
 };
 
 const PROFIL_PILLARS = [
     {
         id: 'audit',
-        title: 'Pencatatan Terjaga & Dapat Diaudit',
-        subtitle: 'Akuntabilitas Keuangan Zakat',
+        title: 'Pencatatan rapi dan dapat diperiksa',
+        subtitle: 'Akuntabilitas kas',
         summary:
-            'Setiap penerimaan zakat (kwitansi resmi) dan penyaluran dana (Bukti Kas Keluar) dicatat secara otomatis oleh sistem sehingga saldo uang dan beras tidak dapat diubah sembarangan.',
+            'Setiap setoran zakat dan penyaluran tercatat otomatis bersama nomor kwitansi, sehingga saldo uang maupun beras selalu sesuai kondisi lapangan.',
         points: [
-            'Saldo uang dan takaran beras tersinkronisasi otomatis tanpa hitung manual.',
-            'Setiap persetujuan dan pencairan dana tercatat lengkap beserta identitas pengurus.',
-            'Pembatalan kwitansi hanya dapat dilakukan melalui mekanisme koreksi resmi yang tercatat.',
+            'Saldo uang dan stok beras terhitung otomatis pada setiap transaksi.',
+            'Persetujuan penyaluran tercatat jelas bersama nama pengurus terkait.',
+            'Koreksi kwitansi hanya lewat pembatalan resmi yang terekam riwayatnya.',
         ],
     },
     {
         id: 'syariat',
-        title: 'Tepat Sasaran 8 Asnaf & Batas Amil',
-        subtitle: 'Sesuai QS. At-Taubah: 60 & Fatwa MUI',
+        title: 'Tepat sasaran 8 Asnaf dan batas Amil',
+        subtitle: 'Pedoman QS. At-Taubah: 60',
         summary:
-            'Penyaluran hanya diberikan kepada delapan golongan yang berhak menerima zakat. Dana operasional Amil (ASN-03) dijaga ketat agar tidak melampaui batas syariat 12,50%.',
+            'Penyaluran hanya diberikan kepada delapan golongan penerima zakat. Bagian operasional Amil dijaga ketat paling tinggi 12,50% per kategori.',
         points: [
-            'Kelayakan penerima manfaat diverifikasi melalui survei lapangan yang diperbarui tiap tahun.',
-            'Riwayat penerimaan per kepala keluarga dipantau agar bantuan terbagi merata.',
-            'Beras Zakat Fitrah dipastikan habis tersalurkan sebelum Shalat Idul Fitri.',
+            'Penerima manfaat diverifikasi lewat survei lapangan yang diperbarui tiap tahun.',
+            'Riwayat penerimaan per keluarga dipantau agar bantuan terbagi merata.',
+            'Beras Zakat Fitrah disalurkan habis sebelum Shalat Idul Fitri.',
         ],
     },
     {
         id: 'privasi',
-        title: 'Terbuka untuk Publik, Menjaga Privasi',
-        subtitle: 'Transparansi yang Bermartabat',
+        title: 'Terbuka untuk jamaah, menjaga privasi',
+        subtitle: 'Transparansi bermartabat',
         summary:
-            'Jamaah dapat memantau arus dana masuk, saldo tersedia, dan penyaluran secara langsung tanpa membuka identitas pribadi penerima maupun donatur.',
+            'Jamaah dapat memeriksa saldo dan arus penyaluran secara langsung tanpa menampilkan data pribadi warga penerima maupun muzaki.',
         points: [
-            'Nomor induk kependudukan dan nama lengkap penerima disamarkan secara otomatis.',
-            'Rekap penyaluran per golongan Asnaf dan riwayat BKK diperbarui secara langsung.',
-            'Daftar setoran muzaki terbaru ditampilkan dengan tetap melindungi data pribadi.',
+            'NIK dan nama lengkap penerima disamarkan pada tampilan publik.',
+            'Rekap penyaluran per golongan Asnaf diperbarui mengikuti realisasi.',
+            'Riwayat kontribusi jamaah ditampilkan tanpa membuka kontak pribadi.',
         ],
     },
 ] as const;
@@ -369,14 +361,6 @@ export default function TransparansiPublik({
     const tahunMasehiLabel = periodeAktif?.tahun_masehi ?? rekapMuzaki[0]?.tahun_masehi ?? 2026;
     const selectedPillar = PROFIL_PILLARS.find((p) => p.id === activePillarId) ?? PROFIL_PILLARS[0];
 
-    const marqueeItems = [
-        `LAZ Masjid Istiqamah Rumbai, Periode ${tahunHijriahLabel} (${tahunMasehiLabel} M)`,
-        `Ketetapan Zakat Fitrah: ${formatRupiah(tarifFitrah)} atau ${formatBerasKg(takaranBeras)} per jiwa`,
-        `Saldo Zakat Tersedia: ${formatRupiah(agregatPublik.totalSaldoUang)} & ${formatBerasKg(agregatPublik.totalSaldoBeras)}`,
-        `Total Dana Tersalurkan Tahun Berjalan: ${formatRupiah(agregatPublik.totalSalurUang)} kepada ${agregatPublik.totalMustahikTerbantu} mustahik`,
-        'Audit Syariat Terjaga: Hak Amil dibatasi paling tinggi 12,50% per kategori zakat',
-    ];
-
     return (
         <div className="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/25 selection:text-foreground">
             <Head title="LAZ Masjid Istiqamah Rumbai | Portal Transparansi Zakat" />
@@ -438,8 +422,8 @@ export default function TransparansiPublik({
                                 </button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="start" className="w-60 p-1.5 space-y-0.5">
-                                <DropdownMenuLabel className="px-2 py-1 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
-                                    Profil &amp; Dokumentasi
+                                <DropdownMenuLabel className="px-2.5 py-1.5 text-xs font-medium text-muted-foreground">
+                                    Profil dan dokumentasi
                                 </DropdownMenuLabel>
                                 <DropdownMenuItem asChild>
                                     <a
@@ -447,10 +431,10 @@ export default function TransparansiPublik({
                                         onClick={(e) => scrollToSection(e, 'profil')}
                                         className="flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium cursor-pointer"
                                     >
-                                        <Building2 className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                                        <Building2 className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
                                         <div className="flex flex-col">
-                                            <span className="font-semibold text-foreground">01 · Profil &amp; Tata Kelola</span>
-                                            <span className="text-[10px] text-muted-foreground">Struktur panitia &amp; legalitas</span>
+                                            <span className="font-medium text-foreground">Profil lembaga</span>
+                                            <span className="text-[11px] text-muted-foreground">Tata kelola dan prinsip syariat</span>
                                         </div>
                                     </a>
                                 </DropdownMenuItem>
@@ -460,10 +444,10 @@ export default function TransparansiPublik({
                                         onClick={(e) => scrollToSection(e, 'galeri')}
                                         className="flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium cursor-pointer"
                                     >
-                                        <Images className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                                        <Images className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
                                         <div className="flex flex-col">
-                                            <span className="font-semibold text-foreground">02 · Galeri Bukti Penyaluran</span>
-                                            <span className="text-[10px] text-muted-foreground">Dokumentasi kegiatan nyata</span>
+                                            <span className="font-medium text-foreground">Galeri kegiatan</span>
+                                            <span className="text-[11px] text-muted-foreground">Dokumentasi penyaluran nyata</span>
                                         </div>
                                     </a>
                                 </DropdownMenuItem>
@@ -514,9 +498,9 @@ export default function TransparansiPublik({
                                     <ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
                                 </button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="start" className="w-56 p-1.5 space-y-0.5">
-                                <DropdownMenuLabel className="px-2 py-1 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
-                                    Informasi &amp; Syariat
+                            <DropdownMenuContent align="start" className="w-60 p-1.5 space-y-0.5">
+                                <DropdownMenuLabel className="px-2.5 py-1.5 text-xs font-medium text-muted-foreground">
+                                    Layanan dan informasi
                                 </DropdownMenuLabel>
                                 <DropdownMenuItem asChild>
                                     <a
@@ -524,10 +508,10 @@ export default function TransparansiPublik({
                                         onClick={(e) => scrollToSection(e, 'layanan')}
                                         className="flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium cursor-pointer"
                                     >
-                                        <HandCoins className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                                        <HandCoins className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
                                         <div className="flex flex-col">
-                                            <span className="font-semibold text-foreground">05 · Cara Tunaikan ZIS</span>
-                                            <span className="text-[10px] text-muted-foreground">Rekening BSI, QRIS &amp; loket</span>
+                                            <span className="font-medium text-foreground">Cara menunaikan zakat</span>
+                                            <span className="text-[11px] text-muted-foreground">Loket masjid dan jam layanan</span>
                                         </div>
                                     </a>
                                 </DropdownMenuItem>
@@ -536,10 +520,10 @@ export default function TransparansiPublik({
                                         href="/dasar-hukum"
                                         className="flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium cursor-pointer"
                                     >
-                                        <BookOpen className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                                        <BookOpen className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
                                         <div className="flex flex-col">
-                                            <span className="font-semibold text-foreground">Dasar Hukum Syariat</span>
-                                            <span className="text-[10px] text-muted-foreground">QS. At-Taubah &amp; Fatwa MUI</span>
+                                            <span className="font-medium text-foreground">Dasar hukum syariat</span>
+                                            <span className="text-[11px] text-muted-foreground">Dalil Al-Qur&apos;an, Hadits, dan UU</span>
                                         </div>
                                     </Link>
                                 </DropdownMenuItem>
@@ -549,10 +533,10 @@ export default function TransparansiPublik({
                                         onClick={(e) => scrollToSection(e, 'kontak')}
                                         className="flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium cursor-pointer"
                                     >
-                                        <MapPin className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                                        <MapPin className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
                                         <div className="flex flex-col">
-                                            <span className="font-semibold text-foreground">06 · Kontak &amp; Lokasi</span>
-                                            <span className="text-[10px] text-muted-foreground">Sekretariat &amp; Lokasi Masjid</span>
+                                            <span className="font-medium text-foreground">Kontak dan lokasi</span>
+                                            <span className="text-[11px] text-muted-foreground">Sekretariat Masjid Istiqamah</span>
                                         </div>
                                     </a>
                                 </DropdownMenuItem>
@@ -563,10 +547,10 @@ export default function TransparansiPublik({
                                             onClick={handleInstallPwa}
                                             className="flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium cursor-pointer"
                                         >
-                                            <Smartphone className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                                            <Smartphone className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
                                             <div className="flex flex-col">
-                                                <span className="font-semibold text-foreground">Pasang Aplikasi</span>
-                                                <span className="text-[10px] text-muted-foreground">Akses cepat di layar HP</span>
+                                                <span className="font-medium text-foreground">Pasang aplikasi</span>
+                                                <span className="text-[11px] text-muted-foreground">Akses cepat dari layar utama</span>
                                             </div>
                                         </DropdownMenuItem>
                                     </>
@@ -644,86 +628,86 @@ export default function TransparansiPublik({
                                     </SheetHeader>
 
                                     <div className="space-y-1">
-                                        <p className="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                                            Navigasi Berurutan
+                                        <p className="px-3 pb-1.5 text-xs font-medium text-muted-foreground">
+                                            Navigasi
                                         </p>
                                         <a
                                             href="#profil"
                                             onClick={(e) => scrollToSection(e, 'profil')}
                                             className={`flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${
                                                 activeSection === 'profil'
-                                                    ? 'bg-primary text-primary-foreground font-semibold'
+                                                    ? 'bg-primary text-primary-foreground'
                                                     : 'text-foreground hover:bg-muted'
                                             }`}
                                         >
                                             <Building2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                                            <span>01 · Profil &amp; Tata Kelola</span>
+                                            <span>Profil lembaga</span>
                                         </a>
                                         <a
                                             href="#galeri"
                                             onClick={(e) => scrollToSection(e, 'galeri')}
                                             className={`flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${
                                                 activeSection === 'galeri'
-                                                    ? 'bg-primary text-primary-foreground font-semibold'
+                                                    ? 'bg-primary text-primary-foreground'
                                                     : 'text-foreground hover:bg-muted'
                                             }`}
                                         >
                                             <Images className="h-4 w-4 shrink-0" aria-hidden="true" />
-                                            <span>02 · Galeri Bukti Penyaluran</span>
+                                            <span>Galeri kegiatan</span>
                                         </a>
                                         <a
                                             href="#kalkulator"
                                             onClick={(e) => scrollToSection(e, 'kalkulator')}
                                             className={`flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${
                                                 activeSection === 'kalkulator'
-                                                    ? 'bg-primary text-primary-foreground font-semibold'
+                                                    ? 'bg-primary text-primary-foreground'
                                                     : 'text-foreground hover:bg-muted'
                                             }`}
                                         >
                                             <Calculator className="h-4 w-4 shrink-0" aria-hidden="true" />
-                                            <span>03 · Kalkulator Zakat</span>
+                                            <span>Kalkulator zakat</span>
                                         </a>
                                         <a
                                             href="#transparansi"
                                             onClick={(e) => scrollToSection(e, 'transparansi')}
                                             className={`flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${
                                                 activeSection === 'transparansi'
-                                                    ? 'bg-primary text-primary-foreground font-semibold'
+                                                    ? 'bg-primary text-primary-foreground'
                                                     : 'text-foreground hover:bg-muted'
                                             }`}
                                         >
                                             <Database className="h-4 w-4 shrink-0" aria-hidden="true" />
-                                            <span>04 · Transparansi Dana</span>
+                                            <span>Transparansi dana</span>
                                         </a>
                                         <a
                                             href="#layanan"
                                             onClick={(e) => scrollToSection(e, 'layanan')}
                                             className={`flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${
                                                 activeSection === 'layanan'
-                                                    ? 'bg-primary text-primary-foreground font-semibold'
+                                                    ? 'bg-primary text-primary-foreground'
                                                     : 'text-foreground hover:bg-muted'
                                             }`}
                                         >
                                             <HandCoins className="h-4 w-4 shrink-0" aria-hidden="true" />
-                                            <span>05 · Cara Tunaikan ZIS</span>
+                                            <span>Cara menunaikan</span>
                                         </a>
                                         <a
                                             href="#kontak"
                                             onClick={(e) => scrollToSection(e, 'kontak')}
                                             className={`flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${
                                                 activeSection === 'kontak'
-                                                    ? 'bg-primary text-primary-foreground font-semibold'
+                                                    ? 'bg-primary text-primary-foreground'
                                                     : 'text-foreground hover:bg-muted'
                                             }`}
                                         >
                                             <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                                            <span>06 · Kontak &amp; Lokasi</span>
+                                            <span>Kontak dan lokasi</span>
                                         </a>
                                     </div>
 
-                                    <div className="space-y-1 pt-2 border-t border-border">
-                                        <p className="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                                            Syariat &amp; Panduan
+                                    <div className="space-y-1 pt-3 border-t border-border">
+                                        <p className="px-3 pb-1.5 text-xs font-medium text-muted-foreground">
+                                            Syariat dan panduan
                                         </p>
                                         <Link
                                             href="/dasar-hukum"
@@ -778,146 +762,105 @@ export default function TransparansiPublik({
                         </Sheet>
                     </div>
                 </div>
-
-                {/* Strip Pengumuman Berjalan Editorial */}
-                <div className="border-t border-border bg-secondary py-2 overflow-hidden laz-marquee-wrapper">
-                    <div className="laz-marquee-track flex items-center gap-12 text-xs text-muted-foreground whitespace-nowrap">
-                        {[...marqueeItems, ...marqueeItems].map((text, idx) => (
-                            <span key={idx} className="inline-flex items-center gap-2">
-                                <Megaphone className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-                                <span>{text}</span>
-                            </span>
-                        ))}
-                    </div>
-                </div>
             </header>
 
-            <main className="mx-auto flex-1 w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 space-y-20 laz-page-enter">
+            <main className="mx-auto flex-1 w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 space-y-24 laz-page-enter">
                 <RdbmsAlert message={rdbmsError} />
 
-                {/* SECTION 1: Hero Editorial & 4 Kartu KPI Datar */}
-                <section className="grid gap-10 lg:grid-cols-12 lg:items-start">
+                {/* Hero & Ringkasan Saldo */}
+                <section className="grid gap-12 lg:grid-cols-12 lg:items-center">
                     <div className="lg:col-span-7 space-y-6 laz-stagger-1">
-                        <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-primary">
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1">
-                                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span>LAZ Masjid Istiqamah, Rumbai</span>
-                            </span>
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-muted-foreground">
-                                <CalendarClock className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                                <span>
-                                    Periode {tahunHijriahLabel} ({tahunMasehiLabel} M)
-                                </span>
-                            </span>
-                        </div>
+                        <p className="text-sm text-muted-foreground">
+                            LAZ Masjid Istiqamah Rumbai · Periode {tahunHijriahLabel} ({tahunMasehiLabel} M)
+                        </p>
 
-                        <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-medium leading-[1.1] tracking-[-0.02em] text-foreground max-w-3xl">
-                            Menjaga <span className="text-primary">Amanah Zakat</span> Secara Terbuka dan Tepat Sasaran.
+                        <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-medium leading-[1.08] tracking-[-0.025em] text-foreground max-w-2xl">
+                            Transparansi dan layanan <span className="text-primary">zakat</span> Masjid Istiqamah Rumbai
                         </h1>
 
-                        <p className="max-w-3xl text-[17px] leading-[1.75] text-muted-foreground">
-                            Setiap rupiah dan kilogram beras yang Anda tunaikan melalui Masjid Istiqamah Rumbai dicatat secara transparan, diaudit di tingkat basis data, dan disalurkan kepada delapan golongan Asnaf sesuai tuntunan syariat.
+                        <p className="max-w-xl text-base sm:text-lg leading-[1.65] text-muted-foreground">
+                            Pantau saldo kas dan stok beras, hitung kewajiban zakat keluarga, dan lihat bukti penyaluran untuk delapan golongan penerima di Rumbai.
                         </p>
 
                         <div className="flex flex-wrap items-center gap-3 pt-2">
                             <a
                                 href="#kalkulator"
                                 onClick={(e) => scrollToSection(e, 'kalkulator')}
-                                className="inline-flex min-h-[44px] items-center gap-2 rounded bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                                className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
                             >
                                 <Calculator className="h-4 w-4" aria-hidden="true" />
-                                <span>Hitung Zakat Anda</span>
+                                <span>Hitung zakat</span>
                             </a>
                             <a
                                 href="#transparansi"
                                 onClick={(e) => scrollToSection(e, 'transparansi')}
-                                className="inline-flex min-h-[44px] items-center gap-2 rounded border border-primary bg-transparent px-6 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
+                                className="inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary/70 active:scale-[0.98]"
                             >
-                                <Eye className="h-4 w-4" aria-hidden="true" />
-                                <span>Lihat Data Transparansi</span>
+                                <span>Lihat laporan kas</span>
                             </a>
-                            <Link
-                                href="/dasar-hukum"
-                                className="inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:text-primary"
-                            >
-                                <BookOpen className="h-4 w-4" aria-hidden="true" />
-                                <span>Dasar Syariat</span>
-                            </Link>
                         </div>
                     </div>
 
-                    {/* 4 Kartu KPI Datar & Tegas */}
-                    <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 laz-stagger-2">
-                        <div className="rounded-lg border border-border bg-card p-6 space-y-3">
-                            <div className="flex items-center justify-between text-xs text-muted-foreground">
-                                <span>Saldo Zakat (Uang)</span>
-                                <Wallet className="h-4 w-4 text-primary" aria-hidden="true" />
-                            </div>
-                            <p className="font-mono text-xl font-medium tabular-nums text-primary">
+                    {/* 4 Kartu Angka Utama */}
+                    <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-5 laz-stagger-2">
+                        <div className="rounded-xl border border-border bg-card p-6 space-y-2">
+                            <p className="text-xs text-muted-foreground">Saldo zakat uang</p>
+                            <p className="font-mono text-2xl font-medium tabular-nums text-primary">
                                 {formatRupiah(agregatPublik.totalSaldoUang)}
                             </p>
-                            <p className="text-xs leading-relaxed text-muted-foreground">
-                                Siap disalurkan melalui BKK yang disetujui Ketua DKM.
+                            <p className="text-xs text-muted-foreground">
+                                Siap disalurkan
                             </p>
                         </div>
 
-                        <div className="rounded-lg border border-border bg-card p-6 space-y-3">
-                            <div className="flex items-center justify-between text-xs text-muted-foreground">
-                                <span>Saldo Beras Fitrah</span>
-                                <Wheat className="h-4 w-4 text-[#9E5634] dark:text-[#C17A56]" aria-hidden="true" />
-                            </div>
-                            <p className="font-mono text-xl font-medium tabular-nums text-foreground">
+                        <div className="rounded-xl border border-border bg-card p-6 space-y-2">
+                            <p className="text-xs text-muted-foreground">Stok beras fitrah</p>
+                            <p className="font-mono text-2xl font-medium tabular-nums text-foreground">
                                 {formatBerasKg(agregatPublik.totalSaldoBeras)}
                             </p>
-                            <p className="text-xs leading-relaxed text-muted-foreground">
-                                Wajib habis tersalurkan sebelum Shalat Idul Fitri.
+                            <p className="text-xs text-muted-foreground">
+                                Disalurkan sebelum Idul Fitri
                             </p>
                         </div>
 
-                        <div className="rounded-lg border border-border bg-card p-6 space-y-3">
-                            <div className="flex items-center justify-between text-xs text-muted-foreground">
-                                <span>Tersalurkan ({tahunMasehiLabel})</span>
-                                <HandCoins className="h-4 w-4 text-emerald-700 dark:text-[#4ADE80]" aria-hidden="true" />
-                            </div>
-                            <p className="font-mono text-xl font-medium tabular-nums text-foreground">
+                        <div className="rounded-xl border border-border bg-card p-6 space-y-2">
+                            <p className="text-xs text-muted-foreground">Tersalurkan ({tahunMasehiLabel})</p>
+                            <p className="font-mono text-2xl font-medium tabular-nums text-foreground">
                                 {formatRupiah(agregatPublik.totalSalurUang)}
                             </p>
-                            <p className="text-xs leading-relaxed text-muted-foreground">
-                                Akumulasi BKK berstatus Disalurkan pada tahun berjalan.
+                            <p className="text-xs text-muted-foreground">
+                                Total penyaluran tahun berjalan
                             </p>
                         </div>
 
-                        <div className="rounded-lg border border-border bg-card p-6 space-y-3">
-                            <div className="flex items-center justify-between text-xs text-muted-foreground">
-                                <span>Mustahik Terbantu</span>
-                                <Users className="h-4 w-4 text-primary" aria-hidden="true" />
-                            </div>
-                            <p className="font-mono text-xl font-medium tabular-nums text-foreground">
+                        <div className="rounded-xl border border-border bg-card p-6 space-y-2">
+                            <p className="text-xs text-muted-foreground">Mustahik terbantu</p>
+                            <p className="font-mono text-2xl font-medium tabular-nums text-foreground">
                                 {agregatPublik.totalMustahikTerbantu} KK
                             </p>
-                            <p className="text-xs leading-relaxed text-muted-foreground">
-                                Penerima manfaat terverifikasi di Rumbai dan sekitarnya.
+                            <p className="text-xs text-muted-foreground">
+                                Penerima terverifikasi di Rumbai
                             </p>
                         </div>
                     </div>
                 </section>
 
-                {/* SECTION 2: Profil & Pilar Pengelolaan Interaktif */}
-                <LazySection id="profil" className="scroll-mt-32 space-y-8">
-                    <div className="space-y-3 max-w-3xl">
-                        <p className="font-mono text-xs uppercase tracking-wider text-primary">
-                            01 · Profil &amp; Tata Kelola
+                {/* Profil & Pilar Pengelolaan */}
+                <LazySection id="profil" className="scroll-mt-28 space-y-10">
+                    <div className="space-y-3 max-w-2xl">
+                        <p className="text-sm font-medium text-primary">
+                            Profil lembaga
                         </p>
-                        <h2 className="font-serif text-3xl sm:text-[32px] font-medium leading-[1.2] text-foreground">
-                            Prinsip Pengelolaan Zakat Masjid Istiqamah, Rumbai
+                        <h2 className="font-serif text-3xl sm:text-4xl font-medium leading-[1.15] text-foreground">
+                            Prinsip pengelolaan zakat Masjid Istiqamah
                         </h2>
-                        <p className="text-[17px] leading-[1.75] text-muted-foreground">
-                            Kami menggabungkan ketelitian pencatatan akuntansi syariat dengan keterbukaan laporan agar setiap muzaki memperoleh kepastian bahwa amanahnya sampai kepada yang berhak.
+                        <p className="text-base leading-[1.65] text-muted-foreground">
+                            Pencatatan rapi dan laporan terbuka agar setiap muzaki yakin amanahnya sampai kepada yang berhak.
                         </p>
                     </div>
 
                     <div className="grid gap-6 lg:grid-cols-12">
-                        <div className="lg:col-span-5 flex flex-col gap-3">
+                        <div className="lg:col-span-5 flex flex-col gap-4">
                             {PROFIL_PILLARS.map((pillar) => {
                                 const isSelected = pillar.id === activePillarId;
                                 return (
@@ -925,15 +868,15 @@ export default function TransparansiPublik({
                                         key={pillar.id}
                                         type="button"
                                         onClick={() => setActivePillarId(pillar.id)}
-                                        className={`w-full rounded-lg border p-5 text-left transition-colors ${isSelected
+                                        className={`w-full rounded-xl border p-5 text-left transition-colors ${isSelected
                                             ? 'border-primary bg-card'
-                                            : 'border-border bg-background hover:border-muted-foreground hover:bg-card/60'
+                                            : 'border-border bg-background hover:bg-card/70'
                                             }`}
                                     >
-                                        <p className="font-mono text-[11px] text-primary">
+                                        <p className="text-xs text-muted-foreground">
                                             {pillar.subtitle}
                                         </p>
-                                        <p className="mt-1 font-serif text-lg font-medium text-foreground">
+                                        <p className="mt-1.5 font-serif text-lg font-medium text-foreground">
                                             {pillar.title}
                                         </p>
                                     </button>
@@ -941,25 +884,24 @@ export default function TransparansiPublik({
                             })}
                         </div>
 
-                        <div className="lg:col-span-7 rounded-lg border border-border bg-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
-                            <div className="space-y-4">
-                                <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-mono text-primary">
-                                    <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                                    <span>{selectedPillar.subtitle}</span>
-                                </div>
+                        <div className="lg:col-span-7 rounded-xl border border-border bg-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                            <div className="space-y-3">
+                                <p className="text-xs font-medium text-primary">
+                                    {selectedPillar.subtitle}
+                                </p>
                                 <h3 className="font-serif text-2xl font-medium text-foreground">
                                     {selectedPillar.title}
                                 </h3>
-                                <p className="max-w-3xl text-[16px] leading-[1.75] text-foreground/90">
+                                <p className="max-w-xl text-base leading-[1.7] text-muted-foreground">
                                     {selectedPillar.summary}
                                 </p>
                             </div>
 
-                            <ul className="space-y-2.5 border-t border-border pt-5">
+                            <ul className="space-y-3 border-t border-border pt-6">
                                 {selectedPillar.points.map((pt, idx) => (
-                                    <li key={idx} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                                    <li key={idx} className="flex items-start gap-3 text-sm leading-relaxed text-foreground/90">
                                         <CheckCircle2
-                                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-[#4ADE80]"
+                                            className="mt-0.5 h-4 w-4 shrink-0 text-primary"
                                             aria-hidden="true"
                                         />
                                         <span>{pt}</span>
@@ -970,114 +912,106 @@ export default function TransparansiPublik({
                     </div>
                 </LazySection>
 
-                {/* SECTION: Galeri Dokumentasi Penyaluran & Bukti Kegiatan Nyata */}
-                <LazySection id="galeri" className="scroll-mt-32 space-y-8" minHeightClass="min-h-[400px]">
+                {/* Galeri Dokumentasi Kegiatan */}
+                <LazySection id="galeri" className="scroll-mt-28 space-y-8" minHeightClass="min-h-[400px]">
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                        <div className="space-y-3 max-w-3xl">
-                            <p className="font-mono text-xs uppercase tracking-wider text-primary">
-                                02 · Bukti Kegiatan &amp; Penyaluran Nyata
+                        <div className="space-y-3 max-w-2xl">
+                            <p className="text-sm font-medium text-primary">
+                                Dokumentasi kegiatan
                             </p>
-                            <h2 className="font-serif text-3xl sm:text-[32px] font-medium leading-[1.2] text-foreground">
-                                Dokumentasi Penyaluran ZIS &amp; Layanan Amil
+                            <h2 className="font-serif text-3xl sm:text-4xl font-medium leading-[1.15] text-foreground">
+                                Penyaluran zakat dan layanan amil
                             </h2>
-                            <p className="text-[17px] leading-[1.75] text-muted-foreground">
-                                Bukti visual amanah zakat, infak, dan sedekah jamaah yang telah disalurkan langsung kepada mustahik yang berhak serta aktivitas operasional amil di Masjid Istiqamah Rumbai.
+                            <p className="text-base leading-[1.65] text-muted-foreground">
+                                Foto penyerahan bantuan kepada mustahik serta aktivitas penerimaan zakat di Masjid Istiqamah Rumbai.
                             </p>
                         </div>
-                        <div className="flex flex-wrap items-center gap-2 shrink-0">
-                            <Badge variant="outline" className="px-3 py-1.5 text-xs font-mono">
-                                {filteredGaleri.length} Dokumentasi Tampil
-                            </Badge>
+                        <div className="flex flex-wrap items-center gap-3 shrink-0">
+                            <span className="text-xs font-mono text-muted-foreground tabular-nums">
+                                {filteredGaleri.length} dokumentasi
+                            </span>
                             {isAdmin && (
-                                <Button asChild size="sm" variant="secondary" className="h-8 gap-1.5 text-xs">
+                                <Button asChild size="sm" variant="outline">
                                     <Link href="/master/galeri">
-                                        <Camera className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                                        <span>Kelola Galeri (Admin)</span>
+                                        <Camera className="h-4 w-4" aria-hidden="true" />
+                                        <span>Kelola galeri</span>
                                     </Link>
                                 </Button>
                             )}
                         </div>
                     </div>
 
-                    {/* Filter Kategori Galeri Interaktif */}
-                    <div className="flex flex-wrap items-center gap-2 border-b border-border pb-3">
-                        {GALERI_KATEGORI_FILTERS.map((kat) => (
-                            <button
-                                key={kat.key}
-                                type="button"
-                                onClick={() => setGaleriKategori(kat.key)}
-                                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
-                                    galeriKategori === kat.key
-                                        ? 'bg-primary text-primary-foreground font-semibold shadow-2xs'
-                                        : 'border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground'
-                                }`}
-                            >
-                                <span>{kat.label}</span>
-                                <span className="text-[10px] opacity-80">
-                                    (
-                                    {kat.key === 'SEMUA'
-                                        ? galeriKegiatan.length
-                                        : galeriKegiatan.filter((g) => g.kategori === kat.key).length}
-                                    )
-                                </span>
-                            </button>
-                        ))}
+                    {/* Filter Kategori Galeri */}
+                    <div className="flex flex-wrap items-center gap-2 border-b border-border pb-4">
+                        {GALERI_KATEGORI_FILTERS.map((kat) => {
+                            const count =
+                                kat.key === 'SEMUA'
+                                    ? galeriKegiatan.length
+                                    : galeriKegiatan.filter((g) => g.kategori === kat.key).length;
+                            return (
+                                <button
+                                    key={kat.key}
+                                    type="button"
+                                    onClick={() => setGaleriKategori(kat.key)}
+                                    className={`inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-xs font-medium transition-colors ${
+                                        galeriKategori === kat.key
+                                            ? 'bg-primary text-primary-foreground'
+                                            : 'border border-border bg-card text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
+                                    }`}
+                                >
+                                    <span>{kat.label}</span>
+                                    <span className="font-mono text-[11px] opacity-80 tabular-nums">
+                                        {count}
+                                    </span>
+                                </button>
+                            );
+                        })}
                     </div>
 
                     {/* Grid Kartu Dokumentasi Visual */}
                     {filteredGaleri.length === 0 ? (
-                        <div className="rounded-lg border border-dashed border-border bg-card/50 p-12 text-center space-y-3">
-                            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-                                <Images className="h-6 w-6" aria-hidden="true" />
-                            </div>
-                            <p className="font-serif text-base font-medium text-foreground">
-                                Belum ada dokumentasi untuk kategori ini
+                        <div className="rounded-xl border border-dashed border-border bg-card/50 p-12 text-center space-y-2">
+                            <p className="font-serif text-lg font-medium text-foreground">
+                                Belum ada dokumentasi pada kategori ini
                             </p>
-                            <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+                            <p className="text-sm text-muted-foreground max-w-sm mx-auto">
                                 Pilih kategori lain di atas untuk melihat bukti penyaluran lainnya.
                             </p>
                         </div>
                     ) : (
                         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                             {filteredGaleri.map((item) => (
-                                <div
+                                <button
                                     key={item.id}
+                                    type="button"
                                     onClick={() => openLightbox(item)}
-                                    role="button"
-                                    tabIndex={0}
-                                    onKeyDown={(e) => {
-                                        if (e.key === 'Enter' || e.key === ' ') {
-                                            e.preventDefault();
-                                            openLightbox(item);
-                                        }
-                                    }}
-                                    className="group relative cursor-pointer overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:border-primary/60 hover:shadow-md flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-ring"
+                                    className="group relative overflow-hidden rounded-xl border border-border bg-card text-left transition-colors hover:border-primary/60 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-ring"
                                 >
-                                    <div>
+                                    <div className="w-full">
                                         <div className="relative aspect-video w-full overflow-hidden bg-muted">
                                             <img
                                                 src={item.gambar_url}
                                                 alt={item.judul}
+                                                width={640}
+                                                height={360}
                                                 loading="lazy"
-                                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                                className="h-full w-full object-cover"
                                             />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-end justify-between p-3 text-white">
-                                                <span className="text-xs font-medium flex items-center gap-1">
+                                            <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex items-end justify-between p-3 text-white">
+                                                <span className="text-xs font-medium flex items-center gap-1.5">
                                                     <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-                                                    Lihat Foto
+                                                    Lihat foto
                                                 </span>
-                                                <span className="text-[11px] font-mono bg-black/40 px-2 py-0.5 rounded">
+                                                <span className="text-[11px] font-mono">
                                                     {formatTanggalIndonesia(item.tanggal_kegiatan)}
                                                 </span>
                                             </div>
-                                            <div className="absolute top-2.5 left-2.5">
-                                                <Badge variant="secondary" className="shadow-xs backdrop-blur-xs bg-background/90 text-foreground font-medium text-[10px]">
-                                                    {KATEGORI_LABEL_MAP[item.kategori] ?? item.kategori}
-                                                </Badge>
-                                            </div>
                                         </div>
 
-                                        <div className="p-4 space-y-2">
+                                        <div className="p-5 space-y-2">
+                                            <p className="text-xs text-muted-foreground">
+                                                {KATEGORI_LABEL_MAP[item.kategori] ?? item.kategori}
+                                            </p>
                                             <h3 className="font-serif text-base font-medium text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
                                                 {item.judul}
                                             </h3>
@@ -1089,64 +1023,61 @@ export default function TransparansiPublik({
                                         </div>
                                     </div>
 
-                                    <div className="p-4 pt-0 border-t border-border/50 text-[11px] text-muted-foreground flex items-center justify-between gap-2">
-                                        <span className="flex items-center gap-1 truncate">
-                                            <MapPin className="h-3 w-3 text-primary shrink-0" aria-hidden="true" />
-                                            <span className="truncate">{item.lokasi ?? 'Masjid Istiqamah'}</span>
-                                        </span>
+                                    <div className="w-full px-5 py-3.5 border-t border-border text-xs text-muted-foreground flex items-center justify-between gap-2">
+                                        <span className="truncate">{item.lokasi ?? 'Masjid Istiqamah'}</span>
                                         {Number(item.jumlah_penerima) > 0 && (
-                                            <span className="font-medium text-foreground font-mono shrink-0">
-                                                {item.jumlah_penerima} Jiwa
+                                            <span className="font-mono text-foreground shrink-0 tabular-nums">
+                                                {item.jumlah_penerima} jiwa
                                             </span>
                                         )}
                                     </div>
-                                </div>
+                                </button>
                             ))}
                         </div>
                     )}
                 </LazySection>
 
-                {/* SECTION 3: Kalkulator Zakat Interaktif */}
-                <LazySection id="kalkulator" className="scroll-mt-32 space-y-8">
-                    <div className="space-y-3 max-w-3xl">
-                        <p className="font-mono text-xs uppercase tracking-wider text-primary">
-                            03 · Simulasi Mandiri
+                {/* Kalkulator Zakat */}
+                <LazySection id="kalkulator" className="scroll-mt-28 space-y-8">
+                    <div className="space-y-3 max-w-2xl">
+                        <p className="text-sm font-medium text-primary">
+                            Kalkulator zakat
                         </p>
-                        <h2 className="font-serif text-3xl sm:text-[32px] font-medium leading-[1.2] text-foreground">
-                            Kalkulator Zakat Fitrah &amp; Zakat Profesi
+                        <h2 className="font-serif text-3xl sm:text-4xl font-medium leading-[1.15] text-foreground">
+                            Hitung zakat fitrah dan zakat profesi
                         </h2>
-                        <p className="text-[17px] leading-[1.75] text-muted-foreground">
-                            Hitung estimasi kewajiban zakat keluarga Anda sebelum menunaikannya di loket resmi Masjid Istiqamah Rumbai.
+                        <p className="text-base leading-[1.65] text-muted-foreground">
+                            Perkirakan besaran kewajiban zakat keluarga Anda sebelum datang ke loket masjid.
                         </p>
                     </div>
 
                     <div className="grid gap-6 lg:grid-cols-2">
                         {/* Kalkulator Zakat Fitrah */}
-                        <div className="rounded-lg border border-border bg-card p-6 space-y-5">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div>
-                                    <h3 className="text-lg font-semibold text-foreground">
-                                        Zakat Fitrah Ramadhan
+                        <div className="rounded-xl border border-border bg-card p-6 space-y-6">
+                            <div className="flex flex-wrap items-start justify-between gap-3">
+                                <div className="space-y-1">
+                                    <h3 className="font-serif text-xl font-medium text-foreground">
+                                        Zakat fitrah Ramadhan
                                     </h3>
-                                    <p className="text-xs text-muted-foreground">
-                                        Ketetapan {tahunHijriahLabel}: {formatRupiah(tarifFitrah)} atau {formatBerasKg(takaranBeras)} per jiwa.
+                                    <p className="text-sm text-muted-foreground">
+                                        {formatRupiah(tarifFitrah)} atau {formatBerasKg(takaranBeras)} per jiwa ({tahunHijriahLabel})
                                     </p>
                                 </div>
-                                <div className="inline-flex rounded border border-border bg-background p-0.5">
+                                <div className="inline-flex rounded-lg border border-border bg-background p-1">
                                     <button
                                         type="button"
                                         onClick={() => setModeFitrah('uang')}
-                                        className={`rounded px-3 py-1.5 text-xs font-medium transition-colors ${modeFitrah === 'uang'
+                                        className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${modeFitrah === 'uang'
                                             ? 'bg-primary text-primary-foreground'
                                             : 'text-muted-foreground hover:text-foreground'
                                             }`}
                                     >
-                                        Tunai / QRIS
+                                        Uang
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setModeFitrah('beras')}
-                                        className={`rounded px-3 py-1.5 text-xs font-medium transition-colors ${modeFitrah === 'beras'
+                                        className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${modeFitrah === 'beras'
                                             ? 'bg-primary text-primary-foreground'
                                             : 'text-muted-foreground hover:text-foreground'
                                             }`}
@@ -1156,19 +1087,19 @@ export default function TransparansiPublik({
                                 </div>
                             </div>
 
-                            <div className="space-y-3">
+                            <div className="space-y-4">
                                 <div className="flex items-center justify-between">
                                     <Label htmlFor="kalk_jiwa" className="text-sm text-foreground">
-                                        Jumlah Jiwa dalam Keluarga
+                                        Jumlah jiwa dalam keluarga
                                     </Label>
                                     <div className="flex items-center gap-2">
                                         <button
                                             type="button"
                                             aria-label="Kurangi jumlah jiwa"
                                             onClick={() => setJiwaKalkulator((v) => Math.max(1, v - 1))}
-                                            className="flex h-9 w-9 items-center justify-center rounded border border-border bg-background text-foreground hover:border-primary"
+                                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground hover:bg-secondary/70"
                                         >
-                                            <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                                            <Minus className="h-4 w-4" aria-hidden="true" />
                                         </button>
                                         <Input
                                             id="kalk_jiwa"
@@ -1181,15 +1112,15 @@ export default function TransparansiPublik({
                                                     Math.max(1, Math.min(30, Number.parseInt(e.target.value, 10) || 1))
                                                 )
                                             }
-                                            className="h-9 w-16 border-border bg-background text-center font-mono text-sm text-foreground"
+                                            className="h-9 w-16 rounded-lg border-border bg-background text-center font-mono text-sm text-foreground"
                                         />
                                         <button
                                             type="button"
                                             aria-label="Tambah jumlah jiwa"
                                             onClick={() => setJiwaKalkulator((v) => Math.min(30, v + 1))}
-                                            className="flex h-9 w-9 items-center justify-center rounded border border-border bg-background text-foreground hover:border-primary"
+                                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground hover:bg-secondary/70"
                                         >
-                                            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                                            <Plus className="h-4 w-4" aria-hidden="true" />
                                         </button>
                                     </div>
                                 </div>
@@ -1205,11 +1136,11 @@ export default function TransparansiPublik({
                                 />
                             </div>
 
-                            <div className="rounded border border-border bg-background p-4 space-y-2">
+                            <div className="rounded-lg border border-border bg-background p-5 space-y-2">
                                 <div className="flex items-center justify-between text-xs text-muted-foreground">
-                                    <span>Estimasi Zakat Fitrah ({jiwaKalkulator} jiwa)</span>
+                                    <span>Estimasi zakat ({jiwaKalkulator} jiwa)</span>
                                     <span className="font-mono text-primary">
-                                        {modeFitrah === 'uang' ? 'Konversi Rupiah' : 'Takaran Beras'}
+                                        {modeFitrah === 'uang' ? 'Uang' : 'Beras'}
                                     </span>
                                 </div>
                                 <p className="font-mono text-2xl font-medium tabular-nums text-foreground">
@@ -1218,7 +1149,7 @@ export default function TransparansiPublik({
                                         : formatBerasKg(jiwaKalkulator * takaranBeras)}
                                 </p>
                                 <p className="text-xs text-muted-foreground">
-                                    Alternatif setara:{' '}
+                                    Setara:{' '}
                                     {modeFitrah === 'uang'
                                         ? formatBerasKg(jiwaKalkulator * takaranBeras)
                                         : formatRupiah(jiwaKalkulator * tarifFitrah)}
@@ -1227,27 +1158,23 @@ export default function TransparansiPublik({
                         </div>
 
                         {/* Kalkulator Zakat Profesi */}
-                        <div className="rounded-lg border border-border bg-card p-6 space-y-5">
-                            <div>
-                                <h3 className="text-lg font-semibold text-foreground">
-                                    Zakat Profesi &amp; Penghasilan (2,5%)
+                        <div className="rounded-xl border border-border bg-card p-6 space-y-6">
+                            <div className="space-y-1">
+                                <h3 className="font-serif text-xl font-medium text-foreground">
+                                    Zakat profesi (2,5%)
                                 </h3>
-                                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                                    Acuan nisab resmi berdasarkan{' '}
-                                    <strong className="text-foreground font-medium">SK Ketua BAZNAS RI Nomor 15 Tahun 2026</strong>{' '}
-                                    dan Fatwa MUI No. 3/2003: setara 85 gram emas atau sebesar{' '}
-                                    <strong className="text-foreground font-medium">Rp91.681.728 per tahun</strong>{' '}
-                                    (<strong>{formatRupiah(nishabBulananReferensi)} per bulan</strong>).
+                                <p className="text-sm text-muted-foreground leading-relaxed">
+                                    Nisab SK BAZNAS RI No. 15/2026 setara 85 gram emas: Rp91.681.728/tahun ({formatRupiah(nishabBulananReferensi)}/bulan).
                                 </p>
                             </div>
 
                             <div className="space-y-2">
                                 <div className="flex items-center justify-between">
                                     <Label htmlFor="kalk_penghasilan" className="text-sm text-foreground">
-                                        Total Penghasilan Bersih per Bulan (Rp)
+                                        Penghasilan bersih per bulan (Rp)
                                     </Label>
-                                    <span className="text-[11px] text-muted-foreground font-mono">
-                                        Nisab: {formatRupiah(nishabBulananReferensi)}/bln
+                                    <span className="text-xs text-muted-foreground font-mono tabular-nums">
+                                        Nisab {formatRupiah(nishabBulananReferensi)}
                                     </span>
                                 </div>
                                 <Input
@@ -1258,45 +1185,45 @@ export default function TransparansiPublik({
                                     step={500000}
                                     value={penghasilanBulanan}
                                     onChange={(e) => setPenghasilanBulanan(e.target.value)}
-                                    className="border-border bg-background font-mono text-base text-foreground focus-visible:border-primary"
+                                    className="h-10 rounded-lg border-border bg-background font-mono text-base text-foreground focus-visible:border-primary"
                                 />
                             </div>
 
-                            <div className="rounded border border-border bg-background p-4 space-y-2">
-                                <div className="flex items-center justify-between text-xs">
-                                    <span className="text-muted-foreground">Status Kewajiban Zakat</span>
+                            <div className="rounded-lg border border-border bg-background p-5 space-y-2">
+                                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <span className="text-muted-foreground">Status kewajiban</span>
                                     <span
-                                        className={`font-mono font-bold ${wajibZakatProfesi ? 'text-emerald-800 dark:text-[#4ADE80]' : 'text-amber-950 dark:text-[#FBBF24]'
+                                        className={`font-medium ${wajibZakatProfesi ? 'text-emerald-700 dark:text-[#4cc38a]' : 'text-amber-800 dark:text-amber-300'
                                             }`}
                                     >
-                                        {wajibZakatProfesi ? 'Mencapai Nisab (Wajib Zakat 2,5%)' : 'Belum Mencapai Nisab (Disarankan Infak)'}
+                                        {wajibZakatProfesi ? 'Mencapai nisab (2,5%)' : 'Belum mencapai nisab'}
                                     </span>
                                 </div>
                                 <p className="font-mono text-2xl font-medium tabular-nums text-primary">
                                     {formatRupiah(zakatProfesiBulanan)}
                                 </p>
-                                <p className="text-xs text-muted-foreground">
+                                <p className="text-xs text-muted-foreground leading-relaxed">
                                     {wajibZakatProfesi
-                                        ? 'Dikelola sepanjang tahun sebagai dana Zakat Profesi (ZKT-PRF).'
-                                        : `Penghasilan di bawah nisab bulanan (${formatRupiah(nishabBulananReferensi)}) belum terkena kewajiban zakat mal, namun tetap dianjurkan bersedekah/infak sukarela.`}
+                                        ? 'Dapat ditunaikan setiap bulan atau diakumulasikan setahun sekali.'
+                                        : 'Penghasilan di bawah nisab bulanan belum wajib zakat, namun tetap dapat bersedekah sukarela.'}
                                 </p>
                             </div>
                         </div>
                     </div>
                 </LazySection>
 
-                {/* SECTION 4: Portal Data Transparansi Real-Time (Lazy Mounted on Scroll) */}
-                <LazySection id="transparansi" className="scroll-mt-32 space-y-6" minHeightClass="min-h-[360px]">
+                {/* Laporan Transparansi Dana & Penyaluran */}
+                <LazySection id="transparansi" className="scroll-mt-28 space-y-8" minHeightClass="min-h-[360px]">
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                        <div className="space-y-2 max-w-3xl">
-                            <p className="font-mono text-xs uppercase tracking-wider text-primary">
-                                03 · Data Publik Terverifikasi
+                        <div className="space-y-3 max-w-2xl">
+                            <p className="text-sm font-medium text-primary">
+                                Laporan transparansi
                             </p>
-                            <h2 className="font-serif text-3xl sm:text-[32px] font-medium leading-[1.2] text-foreground">
-                                Laporan Transparansi Dana &amp; Penyaluran
+                            <h2 className="font-serif text-3xl sm:text-4xl font-medium leading-[1.15] text-foreground">
+                                Posisi saldo dan riwayat penyaluran
                             </h2>
-                            <p className="text-sm leading-[1.7] text-muted-foreground">
-                                Data bersumber langsung dari laporan resmi read-only masjid dengan penyamaran identitas mustahik dan muzaki. Data penyaluran ditampilkan berdasarkan tahun berjalan ({tahunMasehiLabel} M / {tahunHijriahLabel}).
+                            <p className="text-base leading-[1.65] text-muted-foreground">
+                                Ringkasan dana masuk dan penyaluran tahun {tahunMasehiLabel} M ({tahunHijriahLabel}) dengan identitas penerima yang disamarkan.
                             </p>
                         </div>
 
@@ -1306,47 +1233,47 @@ export default function TransparansiPublik({
                             size="sm"
                             disabled={isRefreshing}
                             onClick={handleRefreshData}
-                            className="min-h-[40px] shrink-0 rounded border-primary bg-transparent text-primary hover:bg-primary/10"
+                            className="h-10 shrink-0"
                         >
                             <RefreshCw
                                 className={isRefreshing ? 'h-4 w-4 animate-spin' : 'h-4 w-4'}
                                 aria-hidden="true"
                             />
-                            <span>{isRefreshing ? 'Memuat...' : 'Segarkan Data'}</span>
+                            <span>{isRefreshing ? 'Memuat...' : 'Segarkan data'}</span>
                         </Button>
                     </div>
 
-                    <div className="rounded-lg border border-border bg-card p-4 sm:p-6">
+                    <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
                         <Tabs defaultValue="saldo">
-                            <TabsList className="flex flex-wrap h-auto gap-1 bg-background p-1 border border-border">
+                            <TabsList className="flex flex-wrap h-auto gap-1 bg-background p-1 border border-border rounded-lg">
                                 <TabsTrigger
                                     value="saldo"
-                                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground"
+                                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground rounded-md"
                                 >
-                                    Saldo Kantong Dana ({saldoDana.length})
+                                    Saldo dana ({saldoDana.length})
                                 </TabsTrigger>
                                 <TabsTrigger
                                     value="asnaf"
-                                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground"
+                                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground rounded-md"
                                 >
-                                    Distribusi 8 Asnaf ({rekapAsnaf.length})
+                                    8 Asnaf ({rekapAsnaf.length})
                                 </TabsTrigger>
                                 <TabsTrigger
                                     value="penyaluran"
-                                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground"
+                                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground rounded-md"
                                 >
-                                    Riwayat Penyaluran ({laporanPenyaluranPublik.length})
+                                    Riwayat penyaluran ({laporanPenyaluranPublik.length})
                                 </TabsTrigger>
                                 <TabsTrigger
                                     value="muzaki"
-                                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground"
+                                    className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground rounded-md"
                                 >
-                                    Rekap Muzaki ({rekapMuzaki.length})
+                                    Kontribusi muzaki ({rekapMuzaki.length})
                                 </TabsTrigger>
                             </TabsList>
 
                             {/* TAB 1: Saldo Kantong Dana */}
-                            <TabsContent value="saldo" className="space-y-4 pt-5">
+                            <TabsContent value="saldo" className="space-y-4 pt-6">
                                 <div className="grid gap-3 sm:grid-cols-12">
                                     <div className="sm:col-span-8">
                                         <Label htmlFor="cari_dana_publik" className="sr-only">
@@ -1360,10 +1287,10 @@ export default function TransparansiPublik({
                                             <Input
                                                 id="cari_dana_publik"
                                                 type="search"
-                                                placeholder="Cari kode atau nama kantong dana..."
+                                                placeholder="Cari kode atau nama dana"
                                                 value={cariDana}
                                                 onChange={(e) => setCariDana(e.target.value)}
-                                                className="border-border bg-background pl-9 text-foreground placeholder:text-muted-foreground focus-visible:border-primary"
+                                                className="rounded-lg border-border bg-background pl-9 text-foreground placeholder:text-muted-foreground focus-visible:border-primary"
                                             />
                                         </div>
                                     </div>
@@ -1373,13 +1300,13 @@ export default function TransparansiPublik({
                                             onValueChange={setFilterKategoriDana}
                                         >
                                             <SelectTrigger
-                                                aria-label="Filter Kategori Utama"
-                                                className="border-border bg-background text-foreground"
+                                                aria-label="Filter kategori dana"
+                                                className="rounded-lg border-border bg-background text-foreground"
                                             >
-                                                <SelectValue placeholder="Semua Kategori" />
+                                                <SelectValue placeholder="Semua kategori" />
                                             </SelectTrigger>
                                             <SelectContent className="border-border bg-card text-foreground">
-                                                <SelectItem value="SEMUA">Semua Kategori Dana</SelectItem>
+                                                <SelectItem value="SEMUA">Semua kategori dana</SelectItem>
                                                 <SelectItem value="Zakat">Dana Zakat</SelectItem>
                                                 <SelectItem value="Infak_Sedekah">Infak &amp; Sedekah</SelectItem>
                                                 <SelectItem value="Wakaf">Dana Wakaf</SelectItem>
@@ -1389,19 +1316,19 @@ export default function TransparansiPublik({
                                 </div>
 
                                 {filteredSaldoDana.length === 0 ? (
-                                    <div className="rounded-lg border border-dashed border-border p-8 text-center text-xs text-muted-foreground">
-                                        Tidak ada kantong dana yang cocok dengan filter pencarian.
+                                    <div className="rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+                                        Tidak ada kantong dana yang cocok dengan pencarian.
                                     </div>
                                 ) : (
                                     <div className="rounded-lg border border-border overflow-x-auto">
                                         <Table>
                                             <TableHeader className="bg-background">
                                                 <TableRow className="border-border hover:bg-transparent">
-                                                    <TableHead className="text-muted-foreground">Kode &amp; Kantong Dana</TableHead>
-                                                    <TableHead className="text-muted-foreground">Induk &amp; Sifat</TableHead>
+                                                    <TableHead className="text-muted-foreground">Kantong dana</TableHead>
+                                                    <TableHead className="text-muted-foreground">Induk dan sifat</TableHead>
                                                     <TableHead className="text-muted-foreground">Kategori</TableHead>
-                                                    <TableHead className="text-right text-muted-foreground">Saldo Uang</TableHead>
-                                                    <TableHead className="text-right text-muted-foreground">Saldo Beras</TableHead>
+                                                    <TableHead className="text-right text-muted-foreground">Saldo uang</TableHead>
+                                                    <TableHead className="text-right text-muted-foreground">Saldo beras</TableHead>
                                                 </TableRow>
                                             </TableHeader>
                                             <TableBody>
@@ -1416,7 +1343,7 @@ export default function TransparansiPublik({
                                                             </p>
                                                         </TableCell>
                                                         <TableCell className="text-xs text-muted-foreground">
-                                                            <p>{row.induk_dana ?? 'INDUK UTAMA'}</p>
+                                                            <p>{row.induk_dana ?? 'Induk utama'}</p>
                                                             {row.sifat_dana && (
                                                                 <span className="font-mono text-[11px] text-muted-foreground">
                                                                     {row.sifat_dana}
@@ -1424,7 +1351,7 @@ export default function TransparansiPublik({
                                                             )}
                                                         </TableCell>
                                                         <TableCell>
-                                                            <span className="inline-block rounded border border-border bg-background px-2 py-0.5 text-xs text-foreground">
+                                                            <span className="inline-block rounded-md border border-border bg-background px-2.5 py-0.5 text-xs text-foreground">
                                                                 {(row.kategori_utama as KategoriUtamaDana).replace('_', ' ')}
                                                             </span>
                                                         </TableCell>
@@ -1443,16 +1370,14 @@ export default function TransparansiPublik({
                             </TabsContent>
 
                             {/* TAB 2: Distribusi 8 Asnaf */}
-                            <TabsContent value="asnaf" className="space-y-4 pt-5">
-                                <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-border bg-background px-3.5 py-2.5 text-xs">
-                                    <span className="text-muted-foreground">
-                                        Realisasi penyaluran 8 golongan Asnaf berdasarkan tahun berjalan.
-                                    </span>
-                                    <span className="font-mono text-primary">
-                                        Tahun {tahunMasehiLabel} M ({tahunHijriahLabel})
+                            <TabsContent value="asnaf" className="space-y-4 pt-6">
+                                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                                    <span>Realisasi penyaluran berdasarkan delapan golongan penerima</span>
+                                    <span className="font-mono text-foreground">
+                                        {tahunMasehiLabel} M ({tahunHijriahLabel})
                                     </span>
                                 </div>
-                                <div className="grid gap-3 md:grid-cols-2">
+                                <div className="grid gap-4 md:grid-cols-2">
                                     {rekapAsnaf.map((asnaf) => {
                                         const nominal = Number(asnaf.total_nominal_disalurkan) || 0;
                                         const porsi =
@@ -1462,37 +1387,34 @@ export default function TransparansiPublik({
                                         return (
                                             <div
                                                 key={asnaf.kode_asnaf}
-                                                className="rounded-lg border border-border bg-background p-4 space-y-3"
+                                                className="rounded-xl border border-border bg-background p-5 space-y-3"
                                             >
                                                 <div className="flex items-start justify-between gap-2">
                                                     <div>
-                                                        <p className="font-mono text-xs text-primary">
-                                                            {asnaf.kode_asnaf}
-                                                        </p>
                                                         <h3 className="font-serif text-lg font-medium text-foreground">
                                                             {asnaf.nama_asnaf}
                                                         </h3>
+                                                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                                                            {ASNAF_DESCRIPTIONS[asnaf.kode_asnaf] ?? ''}
+                                                        </p>
                                                     </div>
-                                                    <span className="rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-xs text-foreground">
+                                                    <span className="font-mono text-xs text-muted-foreground shrink-0 tabular-nums">
                                                         {asnaf.jumlah_mustahik_terbantu} KK
                                                     </span>
                                                 </div>
-                                                <p className="text-xs leading-relaxed text-muted-foreground">
-                                                    {ASNAF_DESCRIPTIONS[asnaf.kode_asnaf] ?? ''}
-                                                </p>
-                                                <div className="space-y-1">
-                                                    <div className="flex justify-between text-[11px] font-mono text-muted-foreground">
-                                                        <span>Porsi Nominal</span>
+                                                <div className="space-y-1.5">
+                                                    <div className="flex justify-between text-xs font-mono text-muted-foreground tabular-nums">
+                                                        <span>Porsi</span>
                                                         <span className="text-primary">{formatPercentage(porsi)}</span>
                                                     </div>
                                                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-card">
                                                         <div
-                                                            className="h-full bg-primary transition-all duration-500"
+                                                            className="h-full bg-primary transition-[width] duration-300"
                                                             style={{ width: `${Math.min(100, porsi)}%` }}
                                                         />
                                                     </div>
                                                 </div>
-                                                <div className="flex items-center justify-between border-t border-border pt-2.5 text-xs">
+                                                <div className="flex items-center justify-between border-t border-border pt-3 text-xs">
                                                     <span className="font-mono font-medium tabular-nums text-primary">
                                                         {formatRupiah(asnaf.total_nominal_disalurkan)}
                                                     </span>
@@ -1506,42 +1428,40 @@ export default function TransparansiPublik({
                                 </div>
                             </TabsContent>
 
-                            {/* TAB 3: Riwayat Penyaluran BKK (Masked) */}
-                            <TabsContent value="penyaluran" className="space-y-4 pt-5">
-                                <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-border bg-background px-3.5 py-2.5 text-xs">
-                                    <span className="text-muted-foreground">
-                                        Riwayat penyaluran BKK resmi tahun berjalan (terurut dari yang terbaru).
+                            {/* TAB 3: Riwayat Penyaluran */}
+                            <TabsContent value="penyaluran" className="space-y-4 pt-6">
+                                <div className="flex flex-wrap items-center justify-between gap-3">
+                                    <div className="relative w-full max-w-md">
+                                        <Search
+                                            className="absolute left-3 top-3 h-4 w-4 text-muted-foreground"
+                                            aria-hidden="true"
+                                        />
+                                        <Input
+                                            type="search"
+                                            aria-label="Cari riwayat penyaluran"
+                                            placeholder="Cari nomor dokumen, program, atau golongan"
+                                            value={cariPenyaluran}
+                                            onChange={(e) => setCariPenyaluran(e.target.value)}
+                                            className="rounded-lg border-border bg-background pl-9 text-foreground placeholder:text-muted-foreground focus-visible:border-primary"
+                                        />
+                                    </div>
+                                    <span className="font-mono text-xs text-muted-foreground">
+                                        Tahun {tahunMasehiLabel} M
                                     </span>
-                                    <span className="font-mono text-primary">Tahun {tahunMasehiLabel} M</span>
-                                </div>
-
-                                <div className="relative max-w-md">
-                                    <Search
-                                        className="absolute left-3 top-3 h-4 w-4 text-muted-foreground"
-                                        aria-hidden="true"
-                                    />
-                                    <Input
-                                        type="search"
-                                        aria-label="Cari Riwayat Penyaluran BKK"
-                                        placeholder="Cari No. BKK, program, atau golongan asnaf..."
-                                        value={cariPenyaluran}
-                                        onChange={(e) => setCariPenyaluran(e.target.value)}
-                                        className="border-border bg-background pl-9 text-foreground placeholder:text-muted-foreground focus-visible:border-primary"
-                                    />
                                 </div>
 
                                 {filteredPenyaluran.length === 0 ? (
-                                    <div className="rounded-lg border border-dashed border-border p-8 text-center text-xs text-muted-foreground">
-                                        Belum ada riwayat penyaluran BKK yang cocok dengan pencarian Anda.
+                                    <div className="rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+                                        Belum ada riwayat penyaluran yang cocok dengan pencarian.
                                     </div>
                                 ) : (
                                     <div className="max-h-96 overflow-y-auto rounded-lg border border-border">
                                         <Table>
                                             <TableHeader className="sticky top-0 z-10 bg-background">
                                                 <TableRow className="border-border hover:bg-transparent">
-                                                    <TableHead className="text-muted-foreground">No. BKK &amp; Tanggal</TableHead>
-                                                    <TableHead className="text-muted-foreground">Program &amp; Sumber Dana</TableHead>
-                                                    <TableHead className="text-muted-foreground">Mustahik (Tersamar)</TableHead>
+                                                    <TableHead className="text-muted-foreground">Dokumen dan tanggal</TableHead>
+                                                    <TableHead className="text-muted-foreground">Program dan dana</TableHead>
+                                                    <TableHead className="text-muted-foreground">Penerima</TableHead>
                                                     <TableHead className="text-right text-muted-foreground">Uang</TableHead>
                                                     <TableHead className="text-right text-muted-foreground">Beras</TableHead>
                                                 </TableRow>
@@ -1561,7 +1481,7 @@ export default function TransparansiPublik({
                                                             <p className="text-xs font-medium text-foreground">
                                                                 {row.nama_program}
                                                             </p>
-                                                            <p className="text-[11px] text-muted-foreground">
+                                                            <p className="text-xs text-muted-foreground">
                                                                 {row.sumber_dana ?? row.nama_dana ?? '-'} · {row.golongan_asnaf ?? row.nama_asnaf ?? '-'}
                                                             </p>
                                                         </TableCell>
@@ -1569,7 +1489,7 @@ export default function TransparansiPublik({
                                                             <p className="text-xs font-medium text-foreground">
                                                                 {row.nama_mustahik_masked}
                                                             </p>
-                                                            <p className="font-mono text-[11px] text-muted-foreground">
+                                                            <p className="font-mono text-xs text-muted-foreground">
                                                                 {row.nik_mustahik_masked} · {row.alamat_rt_rw || '-'}
                                                             </p>
                                                         </TableCell>
@@ -1587,10 +1507,10 @@ export default function TransparansiPublik({
                                 )}
                             </TabsContent>
 
-                            {/* TAB 4: Rekap Kontribusi Muzaki (Terbaru, Tanpa Setoran) */}
-                            <TabsContent value="muzaki" className="pt-5">
+                            {/* TAB 4: Rekap Kontribusi Muzaki */}
+                            <TabsContent value="muzaki" className="pt-6">
                                 {rekapMuzaki.length === 0 ? (
-                                    <div className="rounded-lg border border-dashed border-border p-8 text-center text-xs text-muted-foreground">
+                                    <div className="rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
                                         Belum ada rekap penghimpunan muzaki pada periode berjalan.
                                     </div>
                                 ) : (
@@ -1599,9 +1519,9 @@ export default function TransparansiPublik({
                                             <TableHeader className="sticky top-0 z-10 bg-background">
                                                 <TableRow className="border-border hover:bg-transparent">
                                                     <TableHead className="text-muted-foreground">Periode</TableHead>
-                                                    <TableHead className="text-muted-foreground">Muzaki (NIK Tersamar)</TableHead>
-                                                    <TableHead className="text-right text-muted-foreground">Total Uang</TableHead>
-                                                    <TableHead className="text-right text-muted-foreground">Total Beras</TableHead>
+                                                    <TableHead className="text-muted-foreground">Muzaki</TableHead>
+                                                    <TableHead className="text-right text-muted-foreground">Total uang</TableHead>
+                                                    <TableHead className="text-right text-muted-foreground">Total beras</TableHead>
                                                 </TableRow>
                                             </TableHeader>
                                             <TableBody>
@@ -1614,7 +1534,7 @@ export default function TransparansiPublik({
                                                             <p className="text-xs font-medium text-foreground">
                                                                 {String(m.nama_muzaki_masked ?? m.nama_muzaki ?? m.nama_lengkap ?? 'Muzaki')}
                                                             </p>
-                                                            <p className="font-mono text-[11px] text-muted-foreground">
+                                                            <p className="font-mono text-xs text-muted-foreground">
                                                                 {m.nik_muzaki_masked ?? m.nik_masked ?? '-'}
                                                             </p>
                                                         </TableCell>
@@ -1635,84 +1555,120 @@ export default function TransparansiPublik({
                     </div>
                 </LazySection>
 
-                {/* SECTION 5: Light Editorial Section (#FAF8F5) - Cara Menunaikan Zakat */}
-                <LazySection id="layanan" className="scroll-mt-32">
-                    <div className="rounded-lg bg-secondary/80 border border-border p-6 sm:p-10 text-foreground space-y-8">
-                        <div className="space-y-3 max-w-3xl">
-                            <p className="font-mono text-xs uppercase tracking-wider text-primary">
-                                04 · Layanan Jamaah
-                            </p>
-                            <h2 className="font-serif text-3xl sm:text-[32px] font-medium leading-[1.2] text-foreground">
-                                Tiga Langkah Menunaikan Zakat di Masjid Istiqamah, Rumbai
-                            </h2>
-                            <p className="text-[16px] leading-[1.7] text-muted-foreground">
-                                Proses penerimaan dirancang ringkas, didampingi amil resmi, dan langsung menghasilkan bukti kwitansi digital maupun cetak.
-                            </p>
-                        </div>
+                {/* Layanan Jamaah: Komposisi Asimetris 2 Kolom (Alur + Informasi Loket) */}
+                <LazySection id="layanan" className="scroll-mt-28">
+                    <div className="rounded-2xl bg-secondary/70 border border-border p-6 sm:p-10 text-foreground">
+                        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+                            <div className="lg:col-span-7 space-y-8">
+                                <div className="space-y-3 max-w-xl">
+                                    <p className="text-sm font-medium text-primary">
+                                        Cara menunaikan zakat
+                                    </p>
+                                    <h2 className="font-serif text-3xl sm:text-4xl font-medium leading-[1.15] text-foreground">
+                                        Layanan langsung di loket Masjid Istiqamah
+                                    </h2>
+                                    <p className="text-base leading-[1.65] text-muted-foreground">
+                                        Penunaian didampingi langsung oleh amil di meja loket agar niat, data keluarga, dan kwitansi tercatat jelas.
+                                    </p>
+                                </div>
 
-                        <div className="grid gap-6 md:grid-cols-3">
-                            <div className="rounded-lg border border-border bg-card p-6 space-y-3">
-                                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 font-mono text-xs font-medium text-primary">
-                                    01
-                                </span>
-                                <h3 className="font-serif text-xl font-medium text-foreground">
-                                    Datang ke Loket atau Konsultasi
-                                </h3>
-                                <p className="text-sm leading-[1.7] text-muted-foreground">
-                                    Kunjungi loket LAZ di teras utama Masjid Istiqamah Rumbai atau hubungi amil penerima untuk konsultasi nishab zakat mal dan fitrah keluarga.
-                                </p>
+                                <ol className="divide-y divide-border border-t border-border">
+                                    <li className="py-5 flex items-start gap-4">
+                                        <span className="font-mono text-sm text-primary pt-0.5 tabular-nums">01</span>
+                                        <div className="space-y-1">
+                                            <h3 className="font-serif text-lg font-medium text-foreground">
+                                                Datang ke loket atau konsultasi nisab
+                                            </h3>
+                                            <p className="text-sm leading-relaxed text-muted-foreground">
+                                                Temui amil di teras utama Masjid Istiqamah Rumbai untuk konfirmasi jumlah jiwa fitrah atau hitungan zakat mal.
+                                            </p>
+                                        </div>
+                                    </li>
+                                    <li className="py-5 flex items-start gap-4">
+                                        <span className="font-mono text-sm text-primary pt-0.5 tabular-nums">02</span>
+                                        <div className="space-y-1">
+                                            <h3 className="font-serif text-lg font-medium text-foreground">
+                                                Penyerahan dan ijab kabul bersama amil
+                                            </h3>
+                                            <p className="text-sm leading-relaxed text-muted-foreground">
+                                                Pembayaran dapat dilakukan dengan uang tunai, beras, transfer, atau pindai QRIS langsung di meja amil, lalu dilanjutkan doa bersama.
+                                            </p>
+                                        </div>
+                                    </li>
+                                    <li className="pt-5 flex items-start gap-4">
+                                        <span className="font-mono text-sm text-primary pt-0.5 tabular-nums">03</span>
+                                        <div className="space-y-1">
+                                            <h3 className="font-serif text-lg font-medium text-foreground">
+                                                Terima kwitansi cetak atau WhatsApp
+                                            </h3>
+                                            <p className="text-sm leading-relaxed text-muted-foreground">
+                                                Anda menerima kwitansi resmi beserta tautan PDF melalui WhatsApp dan setoran langsung masuk ke laporan publik ini.
+                                            </p>
+                                        </div>
+                                    </li>
+                                </ol>
                             </div>
 
-                            <div className="rounded-lg border border-border bg-card p-6 space-y-3">
-                                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 font-mono text-xs font-medium text-primary">
-                                    02
-                                </span>
-                                <h3 className="font-serif text-xl font-medium text-foreground">
-                                    Verifikasi Data &amp; Ijab Kabul
-                                </h3>
-                                <p className="text-sm leading-[1.7] text-muted-foreground">
-                                    Amil mencatat jumlah jiwa atau besaran zakat mal Anda melalui metode tunai, transfer, QRIS, maupun beras, dilanjutkan dengan niat dan doa bersama.
-                                </p>
-                            </div>
+                            <div className="lg:col-span-5 rounded-xl border border-border bg-card p-6 sm:p-8 space-y-6">
+                                <div className="space-y-1.5">
+                                    <h3 className="font-serif text-xl font-medium text-foreground">
+                                        Informasi loket masjid
+                                    </h3>
+                                    <p className="text-sm text-muted-foreground">
+                                        Melayani zakat fitrah, zakat profesi, dan zakat perniagaan.
+                                    </p>
+                                </div>
 
-                            <div className="rounded-lg border border-border bg-card p-6 space-y-3">
-                                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 font-mono text-xs font-medium text-primary">
-                                    03
-                                </span>
-                                <h3 className="font-serif text-xl font-medium text-foreground">
-                                    Terima Kwitansi &amp; Pantau Penyaluran
-                                </h3>
-                                <p className="text-sm leading-[1.7] text-muted-foreground">
-                                    Anda menerima kwitansi resmi bernomor unik (KWZ-*) dan seluruh setoran otomatis terpantau pada portal transparansi ini.
-                                </p>
+                                <div className="space-y-4 text-sm text-muted-foreground border-t border-border pt-5">
+                                    <div className="flex items-start gap-3">
+                                        <MapPin className="mt-0.5 h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
+                                        <span>Kompleks Masjid Istiqamah, Kec. Rumbai, Kota Pekanbaru, Riau 28265</span>
+                                    </div>
+                                    <div className="flex items-center gap-3">
+                                        <Clock className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
+                                        <span>Setiap hari, 08.00 - 21.00 WIB</span>
+                                    </div>
+                                    <div className="flex items-center gap-3">
+                                        <Phone className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
+                                        <span className="font-mono text-xs text-foreground">+62 812-7500-0001</span>
+                                    </div>
+                                </div>
+
+                                <div className="border-t border-border pt-5">
+                                    <Button asChild variant="outline" className="w-full justify-between">
+                                        <Link href="/dasar-hukum">
+                                            <span>Pelajari dasar hukum syariat</span>
+                                            <BookOpen className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                                        </Link>
+                                    </Button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </LazySection>
 
-                {/* Lightbox Modal Dialog: Penampil Foto Resolusi Penuh & Detail Interaktif */}
+                {/* Lightbox Modal Dialog */}
                 <Dialog open={Boolean(activeFotoModal)} onOpenChange={(open) => !open && setActiveFotoModal(null)}>
-                    <DialogContent className="max-w-3xl max-h-[92vh] overflow-y-auto p-4 sm:p-6 bg-card border-border">
+                    <DialogContent className="max-w-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 bg-card border-border rounded-xl">
                         {activeFotoModal && (
-                            <div className="space-y-4">
-                                <div className="space-y-1.5 border-b border-border pb-3">
+                            <div className="space-y-5">
+                                <div className="space-y-1.5 border-b border-border pb-4">
                                     <div className="flex items-center justify-between gap-2">
-                                        <Badge variant="default" className="text-xs">
+                                        <Badge variant="secondary" className="text-xs">
                                             {KATEGORI_LABEL_MAP[activeFotoModal.kategori] ?? activeFotoModal.kategori}
                                         </Badge>
-                                        <span className="text-xs font-mono text-muted-foreground">
-                                            Foto {activeFotoIndex + 1} dari {filteredGaleri.length}
+                                        <span className="text-xs font-mono text-muted-foreground tabular-nums">
+                                            {activeFotoIndex + 1} / {filteredGaleri.length}
                                         </span>
                                     </div>
                                     <DialogTitle className="font-serif text-xl sm:text-2xl font-medium text-foreground leading-snug">
                                         {activeFotoModal.judul}
                                     </DialogTitle>
                                     <DialogDescription className="text-xs text-muted-foreground">
-                                        Dokumentasi resmi kegiatan penyaluran dan transparansi LAZ Masjid Istiqamah
+                                        Dokumentasi kegiatan LAZ Masjid Istiqamah Rumbai
                                     </DialogDescription>
                                 </div>
 
-                                {/* Frame Gambar dengan Navigasi Next/Prev */}
                                 <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black/90 flex items-center justify-center border border-border">
                                     <img
                                         src={activeFotoModal.gambar_url}
@@ -1720,70 +1676,58 @@ export default function TransparansiPublik({
                                         className="max-h-full max-w-full object-contain"
                                     />
 
-                                    {/* Tombol Foto Sebelumnya */}
                                     {filteredGaleri.length > 1 && (
                                         <button
                                             type="button"
                                             onClick={prevFoto}
-                                            aria-label="Lihat Foto Sebelumnya"
-                                            className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/90 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-md"
+                                            aria-label="Lihat foto sebelumnya"
+                                            className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg bg-black/65 text-white hover:bg-black/90 focus:outline-none focus:ring-2 focus:ring-primary transition-colors"
                                         >
-                                            <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+                                            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                                         </button>
                                     )}
 
-                                    {/* Tombol Foto Berikutnya */}
                                     {filteredGaleri.length > 1 && (
                                         <button
                                             type="button"
                                             onClick={nextFoto}
-                                            aria-label="Lihat Foto Berikutnya"
-                                            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/90 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-md"
+                                            aria-label="Lihat foto berikutnya"
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg bg-black/65 text-white hover:bg-black/90 focus:outline-none focus:ring-2 focus:ring-primary transition-colors"
                                         >
-                                            <ChevronRight className="h-6 w-6" aria-hidden="true" />
+                                            <ChevronRight className="h-5 w-5" aria-hidden="true" />
                                         </button>
                                     )}
                                 </div>
 
-                                {/* Informasi Rincian */}
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-lg border border-border bg-background text-xs">
-                                    <div className="flex items-center gap-2">
-                                        <CalendarClock className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-                                        <div className="min-w-0">
-                                            <p className="text-muted-foreground text-[10px]">Tanggal Pelaksanaan</p>
-                                            <p className="font-medium text-foreground truncate">
-                                                {formatTanggalIndonesia(activeFotoModal.tanggal_kegiatan)}
-                                            </p>
-                                        </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-lg border border-border bg-background text-xs">
+                                    <div className="space-y-0.5">
+                                        <p className="text-muted-foreground">Tanggal</p>
+                                        <p className="font-medium text-foreground">
+                                            {formatTanggalIndonesia(activeFotoModal.tanggal_kegiatan)}
+                                        </p>
                                     </div>
-                                    <div className="flex items-center gap-2">
-                                        <MapPin className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-                                        <div className="min-w-0">
-                                            <p className="text-muted-foreground text-[10px]">Lokasi Kegiatan</p>
-                                            <p className="font-medium text-foreground truncate">
-                                                {activeFotoModal.lokasi ?? 'Masjid Istiqamah, Rumbai'}
-                                            </p>
-                                        </div>
+                                    <div className="space-y-0.5">
+                                        <p className="text-muted-foreground">Lokasi</p>
+                                        <p className="font-medium text-foreground">
+                                            {activeFotoModal.lokasi ?? 'Masjid Istiqamah, Rumbai'}
+                                        </p>
                                     </div>
-                                    <div className="flex items-center gap-2">
-                                        <Users className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-                                        <div className="min-w-0">
-                                            <p className="text-muted-foreground text-[10px]">Penerima Manfaat</p>
-                                            <p className="font-medium text-foreground font-mono truncate">
-                                                {Number(activeFotoModal.jumlah_penerima) > 0
-                                                    ? `${activeFotoModal.jumlah_penerima} Jiwa Mustahik`
-                                                    : 'Terdata di BKK'}
-                                            </p>
-                                        </div>
+                                    <div className="space-y-0.5">
+                                        <p className="text-muted-foreground">Penerima</p>
+                                        <p className="font-medium text-foreground font-mono tabular-nums">
+                                            {Number(activeFotoModal.jumlah_penerima) > 0
+                                                ? `${activeFotoModal.jumlah_penerima} jiwa`
+                                                : 'Tercatat pada laporan'}
+                                        </p>
                                     </div>
                                 </div>
 
                                 {activeFotoModal.deskripsi && (
-                                    <div className="space-y-1">
-                                        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
-                                            Catatan Penyaluran &amp; Manfaat
+                                    <div className="space-y-1.5">
+                                        <p className="text-xs font-medium text-muted-foreground">
+                                            Catatan kegiatan
                                         </p>
-                                        <p className="text-xs leading-relaxed text-foreground/90 bg-muted/30 p-3 rounded-md border border-border">
+                                        <p className="text-sm leading-relaxed text-foreground/90">
                                             {activeFotoModal.deskripsi}
                                         </p>
                                     </div>
@@ -1794,9 +1738,9 @@ export default function TransparansiPublik({
                 </Dialog>
             </main>
 
-            {/* Footer Informatif & Kontak Person */}
-            <footer id="kontak" className="scroll-mt-32 border-t border-border bg-secondary">
-                <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+            {/* Footer */}
+            <footer id="kontak" className="scroll-mt-28 border-t border-border bg-secondary/60">
+                <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
                     <div className="grid gap-10 md:grid-cols-12">
                         <div className="md:col-span-5 space-y-4">
                             <div className="flex items-center gap-3">
@@ -1806,95 +1750,89 @@ export default function TransparansiPublik({
                                     width={36}
                                     height={36}
                                     loading="lazy"
-                                    className="h-9 w-9 object-contain rounded border border-border bg-card p-0.5"
+                                    className="h-9 w-9 object-contain rounded-lg border border-border bg-card p-0.5"
                                 />
                                 <div>
                                     <p className="font-serif text-lg font-medium text-foreground">
                                         LAZ Masjid Istiqamah, Rumbai
                                     </p>
                                     <p className="text-xs text-muted-foreground">
-                                        Unit Pengumpul Zakat &amp; Zakat Fitrah Resmi
+                                        Unit Pengumpul Zakat Masjid
                                     </p>
                                 </div>
                             </div>
-                            <p className="max-w-[420px] text-xs leading-[1.75] text-muted-foreground">
-                                Mengelola amanah Zakat Fitrah, Zakat Profesi, dan Zakat Perniagaan jamaah secara transparan, akuntabel, dan berlandaskan syariat Islam serta UU No. 23 Tahun 2011.
+                            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+                                Pengelolaan Zakat Fitrah, Zakat Profesi, dan Zakat Perniagaan jamaah sesuai tuntunan syariat dan UU No. 23 Tahun 2011.
                             </p>
                         </div>
 
-                        <div className="md:col-span-4 space-y-3 text-xs">
-                            <p className="font-mono uppercase tracking-wider text-primary">
-                                Kontak Person &amp; Sekretariat
+                        <div className="md:col-span-4 space-y-3 text-sm">
+                            <p className="font-medium text-foreground">
+                                Sekretariat dan loket
                             </p>
-                            <div className="space-y-2.5 text-muted-foreground">
-                                <p className="flex items-start gap-2">
-                                    <MapPin className="mt-0.5 h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                            <div className="space-y-2.5 text-xs text-muted-foreground">
+                                <p className="flex items-start gap-2.5">
+                                    <MapPin className="mt-0.5 h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
                                     <span>Kompleks Masjid Istiqamah, Kec. Rumbai, Kota Pekanbaru, Riau 28265</span>
                                 </p>
-                                <p className="flex items-center gap-2">
-                                    <Phone className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-                                    <span>+62 812-7500-0001 (Sekretariat LAZ / WhatsApp)</span>
+                                <p className="flex items-center gap-2.5">
+                                    <Phone className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
+                                    <span>+62 812-7500-0001 (WhatsApp Sekretariat)</span>
                                 </p>
-                                <p className="flex items-center gap-2">
-                                    <Mail className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                                <p className="flex items-center gap-2.5">
+                                    <Mail className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
                                     <span>laz.istiqamah.rumbai@masjid.id</span>
                                 </p>
-                                <p className="flex items-center gap-2">
-                                    <Clock className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-                                    <span>Layanan Loket: Setiap Hari 08.00 – 21.00 WIB</span>
+                                <p className="flex items-center gap-2.5">
+                                    <Clock className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
+                                    <span>Setiap hari, 08.00 - 21.00 WIB</span>
                                 </p>
                             </div>
                         </div>
 
-                        <div className="md:col-span-3 space-y-3 text-xs">
-                            <p className="font-mono uppercase tracking-wider text-primary">
-                                Tautan Cepat
+                        <div className="md:col-span-3 space-y-3 text-sm">
+                            <p className="font-medium text-foreground">
+                                Navigasi
                             </p>
-                            <ul className="space-y-2 text-muted-foreground">
+                            <ul className="space-y-2 text-xs text-muted-foreground">
                                 {NAV_ITEMS.map((item) => (
                                     <li key={item.id}>
                                         <a
                                             href={`#${item.id}`}
                                             onClick={(e) => scrollToSection(e, item.id)}
-                                            className="hover:text-primary transition-colors"
+                                            className="hover:text-foreground transition-colors"
                                         >
                                             {item.label}
                                         </a>
                                     </li>
                                 ))}
                                 <li>
-                                    <Link href="/dasar-hukum" className="hover:text-primary transition-colors">
-                                        Dasar Hukum &amp; Dalil Syariat
+                                    <Link href="/dasar-hukum" className="hover:text-foreground transition-colors">
+                                        Dasar hukum syariat
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href={isAuthenticated ? '/dashboard' : '/login'} className="hover:text-primary transition-colors">
-                                        {isAuthenticated ? 'Masuk ke Beranda Panitia' : 'Portal Login Pengurus'}
+                                    <Link href={isAuthenticated ? '/dashboard' : '/login'} className="hover:text-foreground transition-colors">
+                                        {isAuthenticated ? 'Beranda panitia' : 'Masuk panitia'}
                                     </Link>
                                 </li>
                             </ul>
                         </div>
                     </div>
 
-                    <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-border pt-6 text-[11px] text-muted-foreground sm:flex-row">
-                        <p>
-                            © {tahunMasehiLabel} LAZ Masjid Istiqamah, Rumbai. Seluruh hak cipta dilindungi.
-                        </p>
-                        <p className="inline-flex items-center gap-1.5 font-mono">
-                            <Database className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                            <span>Data terproteksi</span>
-                        </p>
+                    <div className="mt-12 border-t border-border pt-6 text-xs text-muted-foreground">
+                        <p>© {tahunMasehiLabel} LAZ Masjid Istiqamah, Rumbai</p>
                     </div>
                 </div>
             </footer>
 
-            {/* Tombol Kembali ke Atas (Smooth Scroll) */}
+            {/* Tombol Kembali ke Atas */}
             {showBackToTop && (
                 <button
                     type="button"
                     aria-label="Kembali ke atas halaman"
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-primary bg-background/95 text-primary backdrop-blur-xs transition-colors hover:bg-primary hover:text-primary-foreground"
+                    className="fixed bottom-6 right-6 z-40 flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card text-foreground shadow-xs transition-colors hover:bg-secondary"
                 >
                     <ArrowUp className="h-4 w-4" aria-hidden="true" />
                 </button>

@@ -164,68 +164,45 @@ export default function ErrorPage({ status = 404, pesan }: ErrorProps) {
                 </div>
             </header>
 
-            {/* Konten Utama Pesan Error User-Friendly */}
-            <main className="mx-auto flex-1 w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16 flex flex-col justify-center laz-page-enter space-y-12">
-                <div className="rounded-2xl border border-border bg-card p-6 sm:p-10 shadow-xs space-y-8">
-                    {/* Badge Kode Status & Ikon */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-6">
-                        <div className="flex items-center gap-3.5">
-                            <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-border bg-background shadow-2xs shrink-0">
-                                {currentError.ikon}
-                            </div>
-                            <div>
-                                <div className="flex items-center gap-2">
-                                    <span className="font-mono text-xs font-bold text-primary tracking-wider">
-                                        KODE HTTP {currentError.kode}
-                                    </span>
-                                    <Badge
-                                        variant={
-                                            status === 404
-                                                ? 'outline'
-                                                : status === 403 || status === 401
-                                                  ? 'warning'
-                                                  : 'destructive'
-                                        }
-                                    >
-                                        {currentError.labelBadge}
-                                    </Badge>
-                                </div>
-                                <h1 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-foreground mt-1">
-                                    {currentError.judul}
-                                </h1>
-                            </div>
+            {/* Konten Utama Pesan Error */}
+            <main className="mx-auto flex-1 w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20 flex flex-col justify-center laz-page-enter space-y-12">
+                <div className="rounded-xl border border-border bg-card p-6 sm:p-10 space-y-8">
+                    <div className="flex items-start gap-4 border-b border-border pb-6">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-border bg-background shrink-0">
+                            {currentError.ikon}
                         </div>
-
-                        <div className="text-right hidden sm:block">
-                            <p className="text-xs text-muted-foreground font-mono">
-                                Sistem Informasi ZIS
-                            </p>
-                            <p className="text-[11px] text-muted-foreground">
-                                Masjid Istiqamah Rumbai
-                            </p>
+                        <div className="space-y-1.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-xs text-primary">
+                                    Kesalahan {currentError.kode}
+                                </span>
+                                <Badge
+                                    variant={
+                                        status === 404
+                                            ? 'outline'
+                                            : status === 403 || status === 401
+                                              ? 'warning'
+                                              : 'destructive'
+                                    }
+                                >
+                                    {currentError.labelBadge}
+                                </Badge>
+                            </div>
+                            <h1 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
+                                {currentError.judul}
+                            </h1>
                         </div>
                     </div>
 
-                    {/* Penjelasan User-Friendly */}
-                    <div className="space-y-4 max-w-3xl">
-                        <p className="text-base sm:text-[17px] leading-relaxed text-muted-foreground">
-                            {currentError.deskripsi}
-                        </p>
+                    <p className="max-w-2xl text-base leading-[1.7] text-muted-foreground">
+                        {currentError.deskripsi}
+                    </p>
 
-                        <div className="rounded-lg border border-border/80 bg-muted/30 p-3.5 text-xs text-muted-foreground leading-relaxed flex items-start gap-2.5">
-                            <ShieldAlert className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                            <span>
-                                <strong>Panduan Akses:</strong> Jika Anda adalah muzaki atau masyarakat umum yang ingin melihat laporan kas atau menghitung zakat, silakan pilih menu di bawah. Jika Anda adalah panitia amil zakat, pastikan Anda telah masuk dengan peran yang sesuai.
-                            </span>
-                        </div>
-                    </div>
-
-                    {/* Tombol Aksi Utama */}
-                    <div className="flex flex-wrap items-center gap-3 pt-2">
-                        <Button asChild size="lg" className="h-11 px-5 gap-2">
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                        <Button asChild size="lg">
                             <Link href="/">
                                 <Home className="h-4 w-4" aria-hidden="true" />
-                                <span>Kembali ke Beranda Transparansi</span>
+                                <span>Kembali ke beranda</span>
                             </Link>
                         </Button>
 
@@ -234,10 +211,9 @@ export default function ErrorPage({ status = 404, pesan }: ErrorProps) {
                             variant="outline"
                             size="lg"
                             onClick={handleGoBack}
-                            className="h-11 px-5 gap-2"
                         >
                             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                            <span>Halaman Sebelumnya</span>
+                            <span>Halaman sebelumnya</span>
                         </Button>
 
                         {(status === 419 || status === 500 || status === 503) && (
@@ -246,103 +222,79 @@ export default function ErrorPage({ status = 404, pesan }: ErrorProps) {
                                 variant="secondary"
                                 size="lg"
                                 onClick={handleReload}
-                                className="h-11 px-5 gap-2"
                             >
                                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                                <span>Muat Ulang Halaman</span>
+                                <span>Muat ulang</span>
                             </Button>
                         )}
 
                         {(status === 403 || status === 401) && (
-                            <Button asChild variant="secondary" size="lg" className="h-11 px-5 gap-2">
+                            <Button asChild variant="secondary" size="lg">
                                 <Link href="/login">
                                     <KeyRound className="h-4 w-4" aria-hidden="true" />
-                                    <span>Ganti Akun Masuk</span>
+                                    <span>Ganti akun</span>
                                 </Link>
                             </Button>
                         )}
                     </div>
                 </div>
 
-                {/* Alternatif Jalur Navigasi Bantuan (Pintu Masuk Terpopuler) */}
+                {/* Jalur Navigasi Alternatif */}
                 <div className="space-y-4">
-                    <div className="flex items-center gap-2">
-                        <Compass className="h-4 w-4 text-primary" aria-hidden="true" />
-                        <h2 className="text-sm font-semibold tracking-tight text-foreground uppercase tracking-wider font-mono">
-                            Jelajahi Menu Utama yang Tersedia
-                        </h2>
-                    </div>
+                    <h2 className="font-serif text-xl font-medium text-foreground">
+                        Menu utama portal
+                    </h2>
 
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         <Link
                             href="/#transparansi"
-                            className="group rounded-xl border border-border bg-card p-4 transition-all hover:border-primary/50 hover:bg-card/80 shadow-2xs space-y-1.5"
+                            className="group rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/60 space-y-2"
                         >
-                            <div className="flex items-center justify-between">
-                                <Database className="h-4 w-4 text-primary" aria-hidden="true" />
-                                <span className="text-[10px] font-mono text-muted-foreground group-hover:text-primary transition-colors">
-                                    04 · Terbuka
-                                </span>
-                            </div>
-                            <p className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
-                                Transparansi Dana
+                            <Database className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" aria-hidden="true" />
+                            <p className="font-medium text-sm text-foreground">
+                                Transparansi dana
                             </p>
-                            <p className="text-xs text-muted-foreground leading-snug">
-                                Laporan saldo kas 3 level, 8 asnaf, dan rekapitulasi penyaluran.
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                                Saldo kas, stok beras, dan rekap penyaluran 8 Asnaf.
                             </p>
                         </Link>
 
                         <Link
                             href="/#kalkulator"
-                            className="group rounded-xl border border-border bg-card p-4 transition-all hover:border-primary/50 hover:bg-card/80 shadow-2xs space-y-1.5"
+                            className="group rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/60 space-y-2"
                         >
-                            <div className="flex items-center justify-between">
-                                <Calculator className="h-4 w-4 text-primary" aria-hidden="true" />
-                                <span className="text-[10px] font-mono text-muted-foreground group-hover:text-primary transition-colors">
-                                    03 · Mandiri
-                                </span>
-                            </div>
-                            <p className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
-                                Kalkulator Zakat
+                            <Calculator className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" aria-hidden="true" />
+                            <p className="font-medium text-sm text-foreground">
+                                Kalkulator zakat
                             </p>
-                            <p className="text-xs text-muted-foreground leading-snug">
-                                Simulasi zakat fitrah & mal nisab BAZNAS 2026.
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                                Hitung zakat fitrah dan zakat profesi nisab 2026.
                             </p>
                         </Link>
 
                         <Link
                             href="/dasar-hukum"
-                            className="group rounded-xl border border-border bg-card p-4 transition-all hover:border-primary/50 hover:bg-card/80 shadow-2xs space-y-1.5"
+                            className="group rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/60 space-y-2"
                         >
-                            <div className="flex items-center justify-between">
-                                <BookOpen className="h-4 w-4 text-primary" aria-hidden="true" />
-                                <span className="text-[10px] font-mono text-muted-foreground group-hover:text-primary transition-colors">
-                                    Fiqih & UU
-                                </span>
-                            </div>
-                            <p className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
-                                Dasar Hukum Syariat
+                            <BookOpen className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" aria-hidden="true" />
+                            <p className="font-medium text-sm text-foreground">
+                                Dasar hukum syariat
                             </p>
-                            <p className="text-xs text-muted-foreground leading-snug">
-                                Landasan QS. At-Taubah, Fatwa MUI, & UU No. 23/2011.
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                                Dalil QS. At-Taubah, Fatwa MUI, dan UU Zakat.
                             </p>
                         </Link>
 
                         <Link
                             href="/#layanan"
-                            className="group rounded-xl border border-border bg-card p-4 transition-all hover:border-primary/50 hover:bg-card/80 shadow-2xs space-y-1.5"
+                            className="group rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/60 space-y-2"
                         >
-                            <div className="flex items-center justify-between">
-                                <HandCoins className="h-4 w-4 text-primary" aria-hidden="true" />
-                                <span className="text-[10px] font-mono text-muted-foreground group-hover:text-primary transition-colors">
-                                    05 · Loket
-                                </span>
-                            </div>
-                            <p className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
-                                Cara Tunaikan ZIS
+                            <HandCoins className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" aria-hidden="true" />
+                            <p className="font-medium text-sm text-foreground">
+                                Cara menunaikan
                             </p>
-                            <p className="text-xs text-muted-foreground leading-snug">
-                                Rekening resmi BSI, loket sekretariat, & kontak panitia.
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                                Lokasi loket, jam layanan, dan kontak sekretariat.
                             </p>
                         </Link>
                     </div>

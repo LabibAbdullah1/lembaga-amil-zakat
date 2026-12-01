@@ -62,8 +62,6 @@ interface NavItemConfig {
     href: string;
     icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
     roles: PeranPengguna[];
-    available: boolean;
-    sprintNote?: string;
 }
 
 const NAV_ITEMS: NavItemConfig[] = [
@@ -74,7 +72,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/dashboard',
         icon: LayoutDashboard,
         roles: ['Admin', 'Amil_Penerima', 'Verifikator', 'Staf_Penyaluran', 'Ketua_DKM'],
-        available: true,
     },
     {
         key: 'loket',
@@ -83,7 +80,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/loket',
         icon: HandCoins,
         roles: ['Admin', 'Amil_Penerima'],
-        available: true,
     },
     {
         key: 'muzaki',
@@ -92,7 +88,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/muzaki',
         icon: Users,
         roles: ['Admin', 'Amil_Penerima'],
-        available: true,
     },
     {
         key: 'mustahik',
@@ -101,7 +96,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/mustahik',
         icon: CheckCircle2,
         roles: ['Admin', 'Verifikator', 'Staf_Penyaluran', 'Ketua_DKM'],
-        available: true,
     },
     {
         key: 'penyaluran',
@@ -110,7 +104,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/penyaluran',
         icon: FileSpreadsheet,
         roles: ['Admin', 'Staf_Penyaluran', 'Ketua_DKM'],
-        available: true,
     },
     {
         key: 'master-periode',
@@ -119,7 +112,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/master/periode',
         icon: CalendarClock,
         roles: ['Admin'],
-        available: true,
     },
     {
         key: 'master-dana',
@@ -128,7 +120,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/master/jenis-dana',
         icon: FolderTree,
         roles: ['Admin'],
-        available: true,
     },
     {
         key: 'master-program',
@@ -137,7 +128,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/master/program',
         icon: ShieldAlert,
         roles: ['Admin'],
-        available: true,
     },
     {
         key: 'master-pengguna',
@@ -146,7 +136,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/master/pengguna',
         icon: UserCog,
         roles: ['Admin'],
-        available: true,
     },
     {
         key: 'master-galeri',
@@ -155,7 +144,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/master/galeri',
         icon: Images,
         roles: ['Admin'],
-        available: true,
     },
     {
         key: 'laporan',
@@ -164,7 +152,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/laporan',
         icon: BarChart3,
         roles: ['Admin', 'Ketua_DKM'],
-        available: true,
     },
     {
         key: 'audit',
@@ -173,7 +160,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/audit',
         icon: History,
         roles: ['Admin', 'Ketua_DKM'],
-        available: true,
     },
     {
         key: 'dasar-hukum',
@@ -182,7 +168,6 @@ const NAV_ITEMS: NavItemConfig[] = [
         href: '/dasar-hukum',
         icon: BookOpen,
         roles: ['Admin', 'Amil_Penerima', 'Verifikator', 'Staf_Penyaluran', 'Ketua_DKM'],
-        available: true,
     },
 ];
 
@@ -262,12 +247,12 @@ export default function AuthenticatedLayout({
             <OfflineBanner />
 
             <div className="flex flex-1 items-start">
-                {/* Sidebar Navigasi Desktop (Sticky setinggi layar, desain modern & simetris) */}
+                {/* Sidebar Navigasi Desktop */}
                 <aside
                     aria-label="Navigasi Utama"
                     className={cn(
-                        'hidden md:sticky md:top-0 md:flex md:h-screen md:flex-col border-r border-border bg-card/95 backdrop-blur-xs transition-all duration-200 shrink-0 relative z-40',
-                        sidebarCollapsed ? 'md:w-[76px]' : 'md:w-64'
+                        'hidden md:sticky md:top-0 md:flex md:h-screen md:flex-col border-r border-border bg-card transition-[width] duration-200 shrink-0 relative z-40',
+                        sidebarCollapsed ? 'md:w-[72px]' : 'md:w-64'
                     )}
                 >
                     <button
@@ -275,7 +260,7 @@ export default function AuthenticatedLayout({
                         aria-expanded={!sidebarCollapsed}
                         aria-label={sidebarCollapsed ? 'Perluas sidebar navigasi' : 'Ciutkan sidebar navigasi'}
                         onClick={() => setSidebarCollapsed((prev) => !prev)}
-                        className="absolute -right-3.5 top-[18px] z-50 inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-xs hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-colors"
+                        className="absolute -right-3.5 top-4 z-50 inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-colors"
                     >
                         {sidebarCollapsed ? (
                             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -294,7 +279,7 @@ export default function AuthenticatedLayout({
                             href="/dashboard"
                             className="flex items-center gap-2.5 overflow-hidden focus:outline-none focus:ring-2 focus:ring-ring rounded-lg p-1"
                         >
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-card border border-border shadow-2xs">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-background border border-border">
                                 <img
                                     src="/icons/icon-192x192.png"
                                     alt="Logo Yayasan Istiqamah Rumbai Pesisir"
@@ -305,30 +290,33 @@ export default function AuthenticatedLayout({
                             </div>
                             {!sidebarCollapsed && (
                                 <div className="min-w-0">
-                                    <p className="text-sm font-bold tracking-tight truncate">
+                                    <p className="text-sm font-semibold tracking-tight truncate text-foreground">
                                         LAZ Istiqamah
                                     </p>
-                                    <p className="text-[11px] font-medium text-muted-foreground truncate">
-                                        Rumbai • {user?.peran.replace('_', ' ')}
+                                    <p className="text-xs text-muted-foreground truncate">
+                                        {user?.peran.replace('_', ' ')}
                                     </p>
                                 </div>
                             )}
                         </Link>
                     </div>
 
-                    <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
-                        {groups.map((groupName) => {
+                    <nav className="flex-1 overflow-y-auto px-3 py-4">
+                        {groups.map((groupName, groupIndex) => {
                             const itemsInGroup = roleItems.filter((item) => item.group === groupName);
                             if (itemsInGroup.length === 0) return null;
 
                             return (
-                                <div key={groupName} className="space-y-1">
+                                <div
+                                    key={groupName}
+                                    className={cn('space-y-1', groupIndex > 0 && 'mt-6')}
+                                >
                                     {!sidebarCollapsed ? (
-                                        <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-foreground/70">
+                                        <p className="px-3 pb-2 text-xs font-medium text-muted-foreground">
                                             {groupName}
                                         </p>
                                     ) : (
-                                        <Separator className="my-2" />
+                                        groupIndex > 0 && <Separator className="my-3" />
                                     )}
                                     {itemsInGroup.map((item) => {
                                         const Icon = item.icon;
@@ -341,11 +329,11 @@ export default function AuthenticatedLayout({
                                                 aria-current={active ? 'page' : undefined}
                                                 title={sidebarCollapsed ? item.label : undefined}
                                                 className={cn(
-                                                    'group relative flex h-10 items-center gap-3 rounded-xl text-sm transition-all focus:outline-none focus:ring-2 focus:ring-ring',
+                                                    'flex h-9 items-center gap-2.5 rounded-lg text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-ring',
                                                     active
-                                                        ? 'bg-primary text-primary-foreground font-semibold shadow-xs'
-                                                        : 'font-medium text-foreground/80 hover:bg-accent/70 hover:text-accent-foreground',
-                                                    sidebarCollapsed ? 'mx-auto w-10 justify-center px-0' : 'px-3'
+                                                        ? 'bg-accent text-accent-foreground font-medium'
+                                                        : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground',
+                                                    sidebarCollapsed ? 'mx-auto w-9 justify-center px-0' : 'px-3'
                                                 )}
                                             >
                                                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -358,25 +346,20 @@ export default function AuthenticatedLayout({
                         })}
                     </nav>
 
-                    <div className="border-t p-3">
+                    <div className="border-t border-border p-3">
                         {!sidebarCollapsed ? (
-                            <div className="rounded-xl border bg-muted/40 p-3 space-y-1.5">
-                                <div className="flex items-center justify-between gap-2">
-                                    <span className="text-xs font-bold truncate text-foreground">
-                                        {user?.nama_lengkap}
-                                    </span>
-                                    <Badge variant="success" className="text-[10px] shrink-0">
-                                        {user?.peran.replace('_', ' ')}
-                                    </Badge>
-                                </div>
-                                <p className="text-[11px] text-muted-foreground truncate">
+                            <div className="rounded-lg bg-secondary/60 px-3 py-2.5 space-y-0.5">
+                                <p className="text-xs font-medium truncate text-foreground">
+                                    {user?.nama_lengkap}
+                                </p>
+                                <p className="text-xs text-muted-foreground truncate">
                                     {user?.email}
                                 </p>
                             </div>
                         ) : (
                             <div
                                 title={`${user?.nama_lengkap} (${user?.peran.replace('_', ' ')})`}
-                                className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-xs font-bold text-primary"
+                                className="mx-auto flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-xs font-medium text-primary"
                             >
                                 {(user?.nama_lengkap ?? 'P').charAt(0).toUpperCase()}
                             </div>
@@ -433,9 +416,9 @@ export default function AuthenticatedLayout({
                                             title="Klik untuk melihat rincian Hak Amil (Maks 12,50%) per Kategori Zakat"
                                             className="flex h-9 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-xs text-foreground hover:bg-muted/70 transition-colors"
                                         >
-                                            <Scale className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
+                                            <Scale className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
                                             <span className="text-muted-foreground hidden lg:inline">
-                                                Hak Amil (Per Kategori):
+                                                Hak Amil
                                             </span>
                                             <Badge
                                                 variant={
@@ -453,11 +436,11 @@ export default function AuthenticatedLayout({
                                     </DropdownMenuTrigger>
                                     <DropdownMenuContent align="end" className="w-80 p-3 space-y-2.5">
                                         <div>
-                                            <p className="text-xs font-bold text-foreground">
-                                                Realisasi Hak Amil (ASN-03) per Kategori Zakat
+                                            <p className="text-xs font-medium text-foreground">
+                                                Realisasi Hak Amil per kategori zakat
                                             </p>
-                                            <p className="text-[11px] text-muted-foreground">
-                                                Batas maksimal 12,50% dihitung terpisah pada setiap kategori dana zakat.
+                                            <p className="text-xs text-muted-foreground">
+                                                Batas 12,50% dihitung terpisah pada tiap kategori dana zakat.
                                             </p>
                                         </div>
                                         <DropdownMenuSeparator />
@@ -472,11 +455,11 @@ export default function AuthenticatedLayout({
                                                     return (
                                                         <div
                                                             key={kat.jenis_dana_id}
-                                                            className="rounded-lg border bg-muted/30 p-2 text-xs space-y-1"
+                                                            className="rounded-lg border bg-muted/30 p-2.5 text-xs space-y-1"
                                                         >
                                                             <div className="flex items-center justify-between gap-2">
-                                                                <span className="font-semibold truncate">
-                                                                    [{kat.kode_dana}] {kat.nama_dana}
+                                                                <span className="font-medium truncate">
+                                                                    {kat.nama_dana}
                                                                 </span>
                                                                 <Badge
                                                                     variant={
@@ -486,14 +469,14 @@ export default function AuthenticatedLayout({
                                                                               ? 'warning'
                                                                               : 'success'
                                                                     }
-                                                                    className="tabular-nums text-[10px]"
+                                                                    className="tabular-nums text-[11px]"
                                                                 >
                                                                     {formatPercentage(p)} / 12,50%
                                                                 </Badge>
                                                             </div>
                                                             <div className="flex items-center justify-between text-[11px] text-muted-foreground tabular-nums">
                                                                 <span>Terpakai: {formatRupiah(kat.total_amil_rupiah)}</span>
-                                                                <span>Sisa Kuota: {formatRupiah(kat.sisa_kuota_rupiah)}</span>
+                                                                <span>Sisa: {formatRupiah(kat.sisa_kuota_rupiah)}</span>
                                                             </div>
                                                         </div>
                                                     );
@@ -511,7 +494,7 @@ export default function AuthenticatedLayout({
                                         onClick={handleInstallPwa}
                                     >
                                         <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-                                        <span className="hidden sm:inline">Install PWA</span>
+                                        <span className="hidden sm:inline">Pasang aplikasi</span>
                                     </Button>
                                 )}
 
@@ -561,7 +544,7 @@ export default function AuthenticatedLayout({
                         </div>
                     </header>
 
-                    <main className="flex-1 w-full px-4 py-6 sm:px-6 lg:px-8 space-y-6 laz-page-enter">
+                    <main className="mx-auto flex-1 w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 space-y-8 laz-page-enter">
                         <RdbmsAlert message={errors?.rdbms} />
                         {children}
                     </main>
@@ -571,27 +554,11 @@ export default function AuthenticatedLayout({
             {/* Bottom Navigation Bar Mobile (< 768px) + Sheet Menu Drawer */}
             <nav
                 aria-label="Navigasi Bawah Mobile"
-                className="fixed bottom-0 inset-x-0 z-40 flex h-16 items-center justify-around border-t bg-card px-2 md:hidden"
+                className="fixed bottom-0 inset-x-0 z-40 flex h-16 items-center justify-around border-t border-border bg-card px-2 md:hidden"
             >
                 {mobilePrimaryItems.map((item) => {
                     const Icon = item.icon;
                     const active = isRouteActive(item.href);
-
-                    if (!item.available) {
-                        return (
-                            <button
-                                key={item.key}
-                                type="button"
-                                onClick={() =>
-                                    toast.info(`${item.label} dijadwalkan pada ${item.sprintNote}.`)
-                                }
-                                className="flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-md px-1 text-[11px] text-muted-foreground/70"
-                            >
-                                <Icon className="h-4 w-4" aria-hidden="true" />
-                                <span className="truncate max-w-16">{item.label.split(' ')[0]}</span>
-                            </button>
-                        );
-                    }
 
                     return (
                         <Link
@@ -599,10 +566,10 @@ export default function AuthenticatedLayout({
                             href={item.href}
                             aria-current={active ? 'page' : undefined}
                             className={cn(
-                                'flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-md px-1 text-[11px] transition-colors',
+                                'flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-[11px] transition-colors',
                                 active
-                                    ? 'font-bold text-primary'
-                                    : 'font-medium text-muted-foreground hover:text-foreground'
+                                    ? 'font-medium text-primary'
+                                    : 'text-muted-foreground hover:text-foreground'
                             )}
                         >
                             <Icon className="h-4 w-4" aria-hidden="true" />
@@ -616,7 +583,7 @@ export default function AuthenticatedLayout({
                         <button
                             type="button"
                             aria-label="Buka menu navigasi lengkap"
-                            className="flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-md px-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+                            className="flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
                         >
                             <Menu className="h-4 w-4" aria-hidden="true" />
                             <span>Menu</span>
@@ -625,9 +592,9 @@ export default function AuthenticatedLayout({
                     <SheetContent side="right" className="flex flex-col justify-between overflow-y-auto">
                         <div className="space-y-4">
                             <SheetHeader>
-                                <SheetTitle>Menu Panitia SI-LAZ</SheetTitle>
+                                <SheetTitle>Menu Panitia</SheetTitle>
                                 <SheetDescription>
-                                    Masuk sebagai {user?.nama_lengkap} ({user?.peran})
+                                    {user?.nama_lengkap} ({user?.peran.replace('_', ' ')})
                                 </SheetDescription>
                             </SheetHeader>
 
@@ -635,7 +602,7 @@ export default function AuthenticatedLayout({
 
                             {periodeAktif && (
                                 <div className="rounded-lg border bg-accent/40 p-3 space-y-1 text-xs">
-                                    <p className="font-semibold text-accent-foreground">
+                                    <p className="font-medium text-accent-foreground">
                                         Periode Ramadhan {periodeAktif.tahun_hijriah} H ({periodeAktif.tahun_masehi})
                                     </p>
                                     <p className="text-muted-foreground tabular-nums">
@@ -645,26 +612,10 @@ export default function AuthenticatedLayout({
                                 </div>
                             )}
 
-                            <div className="space-y-2">
+                            <div className="space-y-1">
                                 {roleItems.map((item) => {
                                     const Icon = item.icon;
                                     const active = isRouteActive(item.href);
-
-                                    if (!item.available) {
-                                        return (
-                                            <div
-                                                key={item.key}
-                                                aria-disabled="true"
-                                                className="flex h-11 items-center justify-between rounded-md border border-dashed px-3 text-xs text-muted-foreground"
-                                            >
-                                                <span className="flex items-center gap-2.5">
-                                                    <Icon className="h-4 w-4" aria-hidden="true" />
-                                                    <span>{item.label}</span>
-                                                </span>
-                                                <Badge variant="secondary">{item.sprintNote}</Badge>
-                                            </div>
-                                        );
-                                    }
 
                                     return (
                                         <Link
@@ -672,10 +623,10 @@ export default function AuthenticatedLayout({
                                             href={item.href}
                                             onClick={() => setMobileDrawerOpen(false)}
                                             className={cn(
-                                                'flex h-11 items-center gap-2.5 rounded-md px-3 text-sm',
+                                                'flex h-11 items-center gap-2.5 rounded-lg px-3 text-sm transition-colors',
                                                 active
-                                                    ? 'bg-accent font-semibold text-accent-foreground'
-                                                    : 'font-medium text-foreground hover:bg-muted'
+                                                    ? 'bg-accent font-medium text-accent-foreground'
+                                                    : 'text-foreground hover:bg-muted'
                                             )}
                                         >
                                             <Icon className="h-4 w-4" aria-hidden="true" />
@@ -686,11 +637,11 @@ export default function AuthenticatedLayout({
                             </div>
                         </div>
 
-                        <div className="space-y-3 pt-4 border-t">
+                        <div className="space-y-3 pt-4 border-t border-border">
                             <UserGuideDialog
                                 currentRole={user?.peran ?? 'Admin'}
                                 triggerVariant="secondary"
-                                triggerLabel="Buka Panduan Peran Tugas"
+                                triggerLabel="Buka panduan tugas"
                             />
                             {installPrompt && (
                                 <Button
@@ -700,7 +651,7 @@ export default function AuthenticatedLayout({
                                     onClick={handleInstallPwa}
                                 >
                                     <Smartphone className="h-4 w-4" aria-hidden="true" />
-                                    <span>Install Aplikasi di HP</span>
+                                    <span>Pasang aplikasi di HP</span>
                                 </Button>
                             )}
                             <Button
@@ -710,7 +661,7 @@ export default function AuthenticatedLayout({
                                 onClick={handleLogout}
                             >
                                 <LogOut className="h-4 w-4" aria-hidden="true" />
-                                <span>Keluar Sesi</span>
+                                <span>Keluar</span>
                             </Button>
                         </div>
                     </SheetContent>

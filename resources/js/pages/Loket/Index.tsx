@@ -339,35 +339,35 @@ export default function LoketIndex({
 
     return (
         <AuthenticatedLayout
-            title="Loket Penerimaan Zakat Fitrah & Zakat Mal"
-            subtitle="Pencatatan cepat penerimaan zakat fitrah (uang/beras) dan zakat mal beserta cetak kwitansi resmi"
+            title="Loket Penerimaan Zakat"
+            subtitle="Pencatatan setoran zakat fitrah dan zakat mal beserta kwitansi resmi"
         >
             <Head title="Loket Penerimaan Zakat" />
 
-            <div className="space-y-6">
+            <div className="space-y-8">
                 <RdbmsAlert message={rdbmsError} />
 
                 {/* Banner Notifikasi & Tautan Cepat WhatsApp */}
                 {flash?.notif_wa && (
-                    <div className="rounded-xl border border-emerald-600/30 bg-emerald-50/80 dark:bg-emerald-950/40 p-4 space-y-3 shadow-2xs">
+                    <div className="rounded-xl border border-emerald-600/30 bg-emerald-50/70 dark:bg-emerald-950/30 p-5 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <div className="flex items-center gap-3">
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-2xs">
-                                    <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white">
+                                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                                 </div>
                                 <div>
-                                    <p className="text-sm font-bold text-foreground">
-                                        Kwitansi {flash.notif_wa.no_kwitansi} Berhasil Dicatat!
+                                    <p className="text-sm font-medium text-foreground">
+                                        Kwitansi {flash.notif_wa.no_kwitansi} tersimpan
                                     </p>
                                     <p className="text-xs text-muted-foreground">
-                                        Muzaki: <strong className="text-foreground">{flash.notif_wa.nama_muzaki}</strong>{' '}
-                                        {flash.notif_wa.hp_muzaki ? `(${flash.notif_wa.hp_muzaki})` : '(Tanpa Nomor HP)'}
+                                        {flash.notif_wa.nama_muzaki}{' '}
+                                        {flash.notif_wa.hp_muzaki ? `(${flash.notif_wa.hp_muzaki})` : '(tanpa nomor HP)'}
                                     </p>
                                 </div>
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
                                 {flash.notif_wa.wa_url && (
-                                    <Button asChild size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5 h-9">
+                                    <Button asChild size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white">
                                         <a href={flash.notif_wa.wa_url} target="_blank" rel="noopener noreferrer">
                                             <MessageSquare className="h-4 w-4" aria-hidden="true" />
                                             <span>Buka WhatsApp</span>
@@ -375,7 +375,7 @@ export default function LoketIndex({
                                     </Button>
                                 )}
                                 {flash.notif_wa.id && (
-                                    <Button asChild variant="outline" size="sm" className="h-9 gap-1.5">
+                                    <Button asChild variant="outline" size="sm">
                                         <a href={`/loket/${flash.notif_wa.id}/pdf`} target="_blank" rel="noopener noreferrer">
                                             <FileDown className="h-4 w-4" aria-hidden="true" />
                                             <span>Cetak PDF</span>
@@ -385,30 +385,23 @@ export default function LoketIndex({
                             </div>
                         </div>
                         {flash.notif_wa.wa_status?.message && (
-                            <p className="text-[11px] text-muted-foreground border-t border-emerald-200/50 dark:border-emerald-900/50 pt-2">
-                                Status Gateway Otomatis:{' '}
-                                <span className="font-medium text-foreground">{flash.notif_wa.wa_status.message}</span>
+                            <p className="text-xs text-muted-foreground border-t border-emerald-200/50 dark:border-emerald-900/50 pt-2">
+                                Status WhatsApp: <span className="text-foreground">{flash.notif_wa.wa_status.message}</span>
                             </p>
                         )}
                     </div>
                 )}
 
                 <div className="grid gap-6 lg:grid-cols-12">
-                    {/* Form Entri Cepat Loket POS Masjid */}
+                    {/* Form Entri Cepat Loket */}
                     <section className="lg:col-span-5">
                         <Card>
                             <CardHeader>
-                                <div className="flex items-center justify-between gap-2">
-                                    <div className="flex items-center gap-2">
-                                        <HandCoins className="h-5 w-5 text-primary" aria-hidden="true" />
-                                        <CardTitle className="text-base">
-                                            Form Setoran Zakat Fitrah & Mal
-                                        </CardTitle>
-                                    </div>
-                                    <Badge variant="success">Khusus Zakat</Badge>
-                                </div>
+                                <CardTitle className="text-lg">
+                                    Catat setoran zakat
+                                </CardTitle>
                                 <CardDescription>
-                                    Pilih Muzaki untuk mengisi otomatis jumlah jiwa keluarga dan saran nominal zakat fitrah.
+                                    Pilih muzaki untuk mengisi otomatis jumlah jiwa dan saran nominal fitrah
                                 </CardDescription>
                             </CardHeader>
 
@@ -650,29 +643,25 @@ export default function LoketIndex({
                     <section className="lg:col-span-7">
                         <Card>
                             <CardHeader>
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <div>
-                                        <CardTitle className="text-base">
-                                            Riwayat Kwitansi Penghimpunan ({pagination?.total ?? 0})
-                                        </CardTitle>
-                                        <CardDescription>
-                                            Daftar kwitansi penerimaan sah dan riwayat pembatalan (void) beserta unduhan bukti cetak PDF.
-                                        </CardDescription>
-                                    </div>
-                                </div>
+                                <CardTitle className="text-lg">
+                                    Riwayat kwitansi ({pagination?.total ?? 0})
+                                </CardTitle>
+                                <CardDescription>
+                                    Kwitansi sah dan riwayat pembatalan beserta cetak PDF atau kirim WhatsApp
+                                </CardDescription>
                             </CardHeader>
 
                             <CardContent className="space-y-4">
-                                <div className="grid gap-2.5 sm:grid-cols-12">
+                                <div className="grid gap-3 sm:grid-cols-12">
                                     <div className="sm:col-span-6">
                                         <Label htmlFor="cari-kwitansi" className="sr-only">
-                                            Cari No. Kwitansi atau Nama Muzaki
+                                            Cari nomor kwitansi atau nama muzaki
                                         </Label>
                                         <div className="relative">
                                             <Search
                                                 className={
                                                     isSearchingRiwayat
-                                                        ? 'absolute left-3 top-3.5 h-4 w-4 text-primary animate-pulse'
+                                                        ? 'absolute left-3 top-3.5 h-4 w-4 text-primary'
                                                         : 'absolute left-3 top-3.5 h-4 w-4 text-muted-foreground'
                                                 }
                                                 aria-hidden="true"
